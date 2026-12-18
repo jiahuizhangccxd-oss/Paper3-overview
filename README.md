@@ -8,22 +8,24 @@
 
 | 文档 | 用途 |
 | --- | --- |
+| [Stage 3A 综述大纲 V1.1](paper/outline.md) | 查看工作题名、三个研究问题、八章安排与图表计划 |
+| [Stage 3A 选题核查](literature/review_comparison.md#stage-3a) | 逐项对照已有综述，检查贡献和改写条件 |
+| [研究问题与 HUST 基准复算](analysis/research_gaps.md) | 对照实验判据，查看 D01 的 16 个迁移方向 |
 | [Stage 2C 证据缺口补检](analysis/stage2c.md) | 查看哪些问题由补检推进，哪些仍缺同协议对照 |
 | [Stage 2C 轴承四格结果](tables/stage2c_fd.csv) | 复查源端偏移增强与 BN、Tent 的交互，含[复算脚本](analysis/reproduce_stage2c.py) |
 | [Stage 2B 核查报告](analysis/stage2b.md) | 阅读 10 篇核心研究的协议、分组结果和证据缺口 |
 | [Stage 2B 数值对照](tables/stage2b_comparisons.csv) | 按研究、任务、指标和参照复算 323 条差值 |
 | [Stage 2A 证据分析](analysis/stage2a.md) | 阅读三个问题的判断、原表复算和 50 篇逐篇记录 |
 | [引言初稿](paper/draft/main.md) | 阅读研究动机、范围及三个研究问题 |
-| [已有综述对照](literature/review_comparison.md) | 核对选题重叠、证据来源与待补工作 |
-| [综述大纲 V1.0](paper/outline.md) | 查看章节安排和每章需要回答的问题 |
 | [检索与筛选方案](literature/search_strategy.md) | 复核检索范围、证据分层与纳入条件 |
 | [文献矩阵](tables/literature_matrix.csv) | 对照设备、模态、数据访问条件与评价协议 |
-| [研究问题](analysis/research_gaps.md) | 查找支持或反驳各项假设的证据 |
 | [参考文献库](references/references.bib) | 保存核对过的题录 |
 
 ## 当前进度
 
-Stage 2C 补检增加 9 项研究，累计 65 项原始研究候选、8 篇综述，共 73 条题录。文献矩阵按协议拆分后有 70 行，按 study_id 去重。候选尚未计入正式系统综述统计。大纲 V1.0 和引言初稿保持原样。
+Stage 3A 已完成定向综述对照与大纲 V1.1，保留 [V1.0](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/b0204f15b6e5b0837077344222532629afac98b4/paper/outline.md) 及引言正文。新增 6 篇综述、1 项 HUST 电机声振基准 D01，累计 66 项原始研究候选、14 篇综述，共 80 条题录。矩阵按协议拆为 72 行，按 study_id 去重。各历史阶段的数量保持当轮口径。
+
+当前可论证的贡献是区分不同模态对照的含义、在同一目标流上追踪适应损益、分离训练起点与适应增益。正式数据库检索及全文筛选尚未完成。下一步按[检索方案](literature/search_strategy.md#stage-3a)逐库导出和去重，优先核实会改变三个问题判断的实验。
 
 已从单通道轴承公开结果重建普通训练与偏移增强各自搭配冻结和适应的对照。多物理模态下的独立逐类比较、适应前后逐类变化和专门 DG 的成组对照仍待核。Stage 2A 初筛 50 篇，Stage 2B 定向回查 10 篇。P 为部分证据，X 为跨领域成组对照，B 为方法或协议参考。
 

@@ -220,3 +220,40 @@ D = ("test-time adaptation" OR "test time adaptation" OR "test-time training" OR
 | Q63 | 网页 | 3 | `"test-time adaptation" "FD" "Paderborn" bearing classification source-only "per-class" test time series adaptation benchmark confusion matrices` |
 
 </details>
+
+## Stage 3A
+
+2026-12-18　[选题重叠核查](review_comparison.md#stage-3a) · [HUST 基准复算](../analysis/research_gaps.md)
+
+本轮进行公开网页定向检索，以发现与拟稿重叠的综述、能挑战贡献主张的原始基准及题录版本为目的。22 次查询按返回的可识别展示记录计数，含重复、目录和非研究条目，受排序及单次返回上限影响。另回查作者稿、期刊页面和 NeurIPS 目录。尚未作正式逐库导出或逐条排除，展示数不作为筛选分母。
+
+- S1–S11、S15、S20 交叉检查机械融合、DG、在线 TTA 和部署协议。新增 Kibrete2024Sensor、Wang2026Industrial、Wang2025OTTA 和 Liu2026Deployment，复核首轮综述的覆盖。
+- S16、S18、S19 核实 Wang2026MSDF 与 Qiao2026Robots 题录和摘要。六篇新增综述进入对照页和题录库，均不计入原始研究矩阵。
+- S5–S6、S12–S14、S17、S21–S22 查模态贡献、基准、训练起点和选择性适应。D01 的 HUST 声振表可直接检验本文的训练比较边界，故增列一个 study_id、两个 protocol_id。S22 和[会议目录](https://neurips.cc/Downloads/2026)核对同名条目，数值按 [arXiv 作者稿](https://arxiv.org/abs/2605.06643)表 2、10，不重复计数。D01 的 P 表示部分证据，RQ3 只有冻结列。[可穿戴多模态适应](https://arxiv.org/abs/2610.07499)留作跨领域机制线索，本轮未计入机械基准或综述。
+
+| 编号 | 展示数 | 实际查询 |
+| --- | ---: | --- |
+| S1 | 12 | `"multimodal" "domain generalization" "test-time adaptation" "fault diagnosis" survey review 2026 industrial equipment rotating machinery fusion` |
+| S2 | 12 | `"multimodal fault diagnosis" survey review industrial multimodal fusion modalities mechanical fault diagnosis missing modality quality evaluation domain generalization 2026` |
+| S3 | 12 | `"test-time adaptation" "fault diagnosis" survey machinery 2026 review industrial condition monitoring source free continual test-time adaptation review taxonomy` |
+| S4 | 12 | `"domain generalization" "test-time adaptation" multimodal survey generalization reliability bias imbalance modality contribution survey review 2026` |
+| S5 | 12 | `survey multimodal learning "modality imbalance" dominance generalization performance unimodal gains evaluation fusion review 2026` |
+| S6 | 12 | `"test-time adaptation" "domain generalization" evaluation benchmark source training interplay gains class-wise metrics online test-time adaptation survey 2026` |
+| S7 | 12 | `多模态 故障诊断 综述 域泛化 多源信息融合 跨工况 可靠性 旋转机械 智能诊断 2026 测试时自适应` |
+| S8 | 12 | `2026 survey industrial mechanical multi-sensor fusion intelligent fault diagnosis rotating machinery domain shifts reliability generalization review multimodal deep learning rotating machinery survey bearing motors fault diagnosis` |
+| S9 | 12 | `"a review" "multimodal" "machinery fault diagnosis" multimodal information fusion reliability vibration sensors cross-domain rotating machines review 2026 survey electrical mechanical multi-sensor` |
+| S10 | 12 | `"test-time adaptation" "domain generalization" "survey" "fault diagnosis" machinery PHM generalized fault diagnosis nonstationary intelligent fault diagnosis cross-domain TTA review time-varying condition 2026` |
+| S11 | 12 | `"review" "domain generalization" "test-time adaptation" hybrid at deployment domain shifts engineering 2026 taxonomy 4 axes "deployment constraints"` |
+| S12 | 12 | `"modality imbalance" "a survey" balanced multimodal learning dominance unimodal bias discrepancy generalization multimodal learning benchmark 2026` |
+| S13 | 12 | `multimodal generalization evaluation unimodal modality contribution dominance synergy complementarity multimodal learning benchmark per-class multimodal gain metrics modality gap survey 2026` |
+| S14 | 12 | `online test time adaptation pretraining impact domain generalization "source models" test-time adaptation "benchmark" gain source training strategies DG initialization 2026` |
+| S15 | 12 | `故障诊断 多模态 故障诊断 研究综述 跨域 多传感器 域泛化 在线自适应 振动 声学 2026 综述 可靠性 机器人` |
+| S16 | 12 | `"A review on the application of multi-source data fusion" diagnosis rotating machinery "ae6fd6" taxonomy review fusion` |
+| S17 | 2 | `"Are We Making Progress in Multimodal Domain Generalization" Comprehensive Benchmark Study unimodal contributions domain generalization site:neurips.cc OR site:arxiv.org OR site:openreview.net` |
+| S18 | 12 | `"A review on the application of multi-source data fusion in fault diagnosis of rotating machinery" 222001 authors` |
+| S19 | 12 | `"Intelligent Maintenance Review for Robots" multimodal information deep diagnosis embodied artificial intelligence authors DOI Lei 2026` |
+| S20 | 12 | `"multimodal" "fault diagnosis" "test time adaptation" multimodal generalization survey review 2026 industrial vibration condition recognition comprehensive machine reliability fusion "modality" sensors review protocol` |
+| S21 | 12 | `"test-time adaptation" "multimodal" multimodal test-time adaptation survey "unimodal" online benchmark source training modality gap transfer evaluation unimodal performance gain fusion 2026` |
+| S22 | 2 | `"Are We Making Progress in Multimodal Domain Generalization?" Dong MMDG-Bench HUST site:arxiv.org OR site:openreview.net OR site:neurips.cc OR site:proceedings.mlr.press` |
+
+**进入正式检索前。** 使用首轮与本轮综述向前、向后追溯，对摘要级项目先取全文。将 D01 用作检索召回检查，其题名未包含故障诊断，需补查跨任务基准、数据集名称与引用链。补查多模态或多传感器同义词，并检查只在实验节交代声振输入的论文。逐库另存完整策略、导出批次和去重关系，当前定向候选与正式结果逐项对照。

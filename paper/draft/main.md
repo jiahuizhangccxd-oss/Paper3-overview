@@ -1,6 +1,6 @@
 # 多模态工业故障诊断中的域泛化与测试时适应
 
-> 中文工作稿 · 引言初稿 · 依据[大纲 V1.0](../outline.md)。方括号内的引文键对应[参考文献库](../../references/references.bib)。检索范围和证据等级见[综述对照表](../../literature/review_comparison.md)。
+> 中文工作稿 · 引言初稿 · 依据[大纲 V1.0](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/b0204f15b6e5b0837077344222532629afac98b4/paper/outline.md)。当前规划见[大纲 V1.1](../outline.md)。方括号内的引文键对应[参考文献库](../../references/references.bib)。检索范围和证据等级见[综述对照表](../../literature/review_comparison.md)。
 
 ## 1 引言
 
