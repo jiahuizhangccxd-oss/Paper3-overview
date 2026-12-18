@@ -333,3 +333,80 @@ W、S 也须运行不强制模态词的 A 与 C、A 与 D 组合。另用 HUST M
 2. 先规范 DOI（去前缀、空白、大小写），再以 arXiv 编号归并片段。按规范题名比对首作者及版本。不同实验同一来源不自动归并，疑似扩展版保留映射。
 3. 一项工作在筛选表占一行。key 为已有 study_id 或暂用的 IEEE / arXiv 编号，positions 保留所有入口，X01.n 为首屏序位，Lk.n 为第 k 式片段序位。alt 保留辅助链接。seed 为 V1.1 的 66 项原始研究，14 篇既有综述只用于选题对照。
 4. 全文补齐后，在文献矩阵按协议记录物理输入、首次目标访问、标签用途、比较组、计分和重置时点。未报告、未取得与不适用分开。最终纳入数按工作去重，筛选数与协议行数分列。各库未齐前不填正式流程图。
+
+## Stage 3B-2　既有候选的定向全文追查（2026-12-19）
+
+从[原始表](../tables/stage3b_screening.csv)抽出 decision 为 F 或 U 的全部 33 个 key。按 DOI、出版商页面、作者稿、机构库、已取得的正式版和公开实现回查。先核对全文方法及表图，再把信号采集、模型输入、目标访问、选模、计分时点和可配对对照分开登记。仅有摘要时沿用前轮可核信息。未新增独立数据库批次，不以网页检索排序或片段数量计数。
+
+[复核表](../tables/stage3b2_review.csv)按 key 关联原记录，保留位置和原判。access 区分全文、预览、摘要，附加代码表示静态阅读。disposition 只记录当前证据用途，边界参照可限于一个公开实现。具体版本、代码提交与分母见[复核报告](../analysis/stage3b2.md)。未获得可用正文不等于实验缺失。Web of Science、Scopus 和 IEEE 剩余条目的待办状态保持不变。
+
+<details>
+<summary>公开网页定向查找用语（按检索编号顺序，另有按标识符直接访问）</summary>
+
+```text
+"A multimodal domain generalization bearing fault diagnosis method based on acoustic-vibration fusion" pdf
+"Multi-modal cross-domain mixed fusion model with dual disentanglement for fault diagnosis under unseen working conditions" arxiv
+"Are We Making Progress in Multimodal Domain Generalization? A Comprehensive Benchmark Study" arxiv
+"Domain Generalization Fault Diagnosis of Rotating Machinery Based on Multimodal Ensemble Learning" pdf
+"Evidential deep learning-based multi-modal domain generalization for fault diagnosis of permanent magnet synchronous motors" pdf
+"Robust machinery fault diagnosis via prototype-guided domain generalization and imbalance-aware test-time adaptation" pdf
+"A continual test-time domain adaptation method for online machinery fault diagnosis under dynamic operating conditions" pdf
+"A Unified Multimodal Domain Generalization Framework for Fault Diagnosis Under Class Imbalance and Distribution Shifts" pdf
+"Multimodal Adaptive Signal Fusion for Domain Generalization in Imbalanced Few-Shot Rotating Machinery Fault Diagnosis" pdf
+"Replay-guided Test-time Adaptation for Fault Diagnosis Under Unseen Operating Conditions" arxiv
+"Fault Diagnosis of Dynamic Systems Under Unknown Operating Conditions: A Condition-Guided Selective Adaptation Approach" arxiv
+"Online Adaptive Fault Diagnosis With Test-Time Domain Adaptation" pdf
+"Cloud-Edge Test-Time Adaptation for Cross-Domain Online Machinery Fault Diagnosis via Customized Contrastive Learning" pdf
+"A Subspace Collaborative Continual Test-time Adaptation Framework for Online Fault Diagnosis in Non-stationary Data Streams" pdf
+"Online Dynamic Fault Diagnosis for Rotating Machinery under Source-Free Streaming Test-Time Adaptation" pdf
+"DiagConTA: Continual Test-Time Domain Adaptation for Industrial Fault Diagnosis Under Dynamic Working Conditions" pdf
+"Decoupling Physical and Statistical Shifts in Cross-Domain Fault Diagnosis Using a Wavelet Scale-Equivariant Network With Test-Time Adaptation" pdf
+"Causal Contrastive Disentanglement for Domain Generalization in Multi-Sensor Fault Diagnosis" pdf
+"A Novel Sensor Heterogeneous Federated Domain Generalization Method Based on Prototype Contrastive Learning for Intelligent Fault Diagnosis" pdf
+"Enhancing Domain Generalization in Rotating Machinery Fault Diagnosis Through Diffusion Model-Based Data Augmentation" pdf
+"Causality-Aware Multi-Sensor Fusion for Explainable Fault Diagnosis of IoT-Enabled Equipment Under Operating-Regime Shift" pdf
+"STraTA-Factory: A Dual-Domain Fusion Method for Industrial Time-Series Fault Detection" pdf
+"An Auxiliary Branch Semisupervised Domain Generalization Network for Unseen Working Conditions Bearing Fault Diagnosis" pdf
+"Enhancing Bearing Fault Diagnosis in Real Damages: A Hybrid Multidomain Generalization Network for Feature Comparison" pdf
+"Intelligent Fault Identification Based on Multisource Domain Generalization Towards Actual Diagnosis Scenario" pdf
+"A Time-Frequency-Condition Multimodal Fusion Foundation Model for Universal Rotating-Machinery Fault Diagnosis under Multi-Element Heterogeneous Scenarios" arxiv
+"Compound Fault Diagnosis for Train Transmission Systems Using Deep Learning with Fourier-enhanced Representation" arxiv
+"Multimodal unified generalization and translation" MUGTN filetype:pdf site:polimi.it
+"PADG" "prototype-guided domain generalization" testing vibration unbalanced github fault diagnosis Wang input dataset signals
+"Evidential deep learning-based multi-modal" vibration current fault DG dataset github Wan signal modalities
+"A continual test-time domain adaptation method" vibration fault dataset github Tian CTDA bearing
+"DiagConTA" fault diagnosis dataset vibration github code filetype:pdf
+"subspace collaborative" SC-CTTA fault diagnosis dataset signals code github bearing
+"Online adaptive fault diagnosis with test-time domain adaptation" vibration gearbox dataset github Wu TTA fault
+"Cloud-Edge Test-Time Adaptation" dataset input vibration github DtCC machinery
+"Sensor Heterogeneous Federated Domain Generalization" fault vibration sensors input PDF
+"Causality-Aware Multi-Sensor Fusion" CAMF dataset vibration ablation github bearing motor publicly
+"Causal Contrastive Disentanglement for Domain Generalization in Multi-Sensor Fault Diagnosis" Xu Ding TR 3764282 pdf
+"multimodal domain generalization bearing" Zhang Zhao acoustic vibration ae6de4 "dataset" filetype:pdf
+"Intelligent Fault Identification Based on Multisource" site:edu.cn OR filetype:pdf bearing Zheng vibration motor
+"Online Dynamic Fault Diagnosis" ODFD code github vibration streaming test time adaptation Jia source-free
+site:papers.ssrn.com "6264500" "vibration" dataset current acoustic signals experiment
+site:papers.ssrn.com "5142091" vibration signal experiment "fault" domain gearbox machinery
+"Evidential Deep Learning-Based Multi-Modal" site:papers.ssrn.com "dataset" acoustic current experiments results table PMSM
+"A Continual Test-Time Domain Adaptation Method" site:papers.ssrn.com experiment bearing vibration Table adaptation signal sensor
+"Multimodal unified generalization" site:re.public.polimi.it "M1" T12 M4 Table 7 MUGTN
+"multi-modal domain generalization" "IMDGFD" vibration current paderborn time frequency fusion signals
+"M-ASFD" "LPMEs" signal fault multimodal frequency vibration Li vibration signal domain generalization decomposition
+"Intelligent Fault Identification Based on Multisource Domain Generalization" "vibration signals" Zheng bearing source PDF github
+"A Novel Sensor Heterogeneous" fault "heterogeneity" federated vibration data site:github.com OR site:arxiv.org
+"Multi-Condition Fault Diagnosis" "six-channel" "torque" "current" gearbox Zeyi Liu motor test 6 channels raw data Chen github fault diagnosis CGSA
+"3691586" DiagConTA "fault" model prototype data abstract site:ieeexplore.ieee.org OR site:eurekamag.com OR site:github.com OR site:booksci.cn
+"DiagConTA" "restoration" "source" "prototype" continual test time code on Github vibration
+"Domain Generalization" "Ding" "3764282" fault diagnosis "Mamba" causal bearing dataset dataset site:ieeexplore.ieee.org OR site:eurekamag.com OR site:researchgate.net
+"Enhancing domain generalization in rotating machinery" diffusion "fault" site:arxiv.org OR site:github.com OR site:ieeexplore.ieee.org OR site:hal.science
+"Enhancing Bearing Fault Diagnosis in Real Damages" "vibration" Paderborn testbench PDF dataset
+"An Auxiliary Branch Semisupervised" vibration signal data bearing unseen working condition dataset "domain" code
+"MCC5-THU" "CGSA" condition-guided diagnosis code implementation data current vibration six channels github
+"Replay-guided Test-time Adaptation" gearbox motor "vibration" code implementation github "current" Wang data
+"A Unified Multimodal Domain Generalization Framework" "IMDGFD" data acquisition sensor PU current sensor signal fault pdf dataset code github
+"EviMGDN" vibration current pmsm github acoustic "dataset" fault diagnosis open repository data signals
+"A Subspace Collaborative" "code" online fault diagnosis bearing SC-CTTA github motor
+"Multimodal Adaptive Signal Fusion" "LPMEs" frequency input vibration transfer Github MASFD modes subbands
+```
+
+</details>
