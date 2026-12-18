@@ -122,3 +122,101 @@ D = ("test-time adaptation" OR "test time adaptation" OR "test-time training" OR
 - reference_pct 与 comparison_pct 为原文点估计，0–1 量纲乘 100，统一保留两位小数以便复算。delta_pp = comparison_pct − reference_pct。Error 和 ECE 越低越好，Acc、Cumulative Acc、Recall 和 Dice 越高越好。未据显示精度推断统计显著性。A07 表 10–11 比较不同训练条件。A15 Fig4–6 指原文对单次运行的图文描述，不能和多次均值配对。
 - 复算步骤为先按协议和指标分组，再按 stratum 配对。A02 用 Full 相对 Vibration 的 T1–4、T5–7、T8–9 分组均值。A03 各任务对照同设备较强的固定单模态，均值差用原表平均列。A16 对同一更新方式的 36 条差值等权平均，比较两种更新时按同一 stratum 对齐。A45–47 在同研究、同数据集或器官上从各自的 delta_pp 相减，常规参照分别为 ERM†、ERM、NNUNET。
 - 本轮核查了数值差、分组计数、重复键以及文献与题录的对应关系。正式纳入前仍需核实原始划分、选模、版本差异和逐次配对不确定性。
+
+## Stage 2C
+
+2026-12-18 · [判断及出处](../analysis/stage2c.md) · [复算结果](../tables/stage2c_fd.csv)
+
+**问题与范围。** 从 2B 的三个缺口反向检索。第一轮找实验单位和对照名，如 confusion matrices、single sensor、per-class、source only。第二轮按数据集、方法名、作者代码、机构库与补充材料回查，另搜 adaptive generalization、TTDA、AdaBN 和时序标准化。主要范围为 2020 年至本轮检索日，C06 是回溯早期归一化方法的例外。按 DOI、标题及作者核对已有 64 条题录。对论文、预印本、代码及索引只建一条研究记录。仅有代码且没有可核对论文的 ProCAT 单列。
+
+60 次公开网页检索与 3 次 arXiv 全文索引检索共返回 689 条展示项，含重复、片段、无关页面和题录复查。按查询返回的来源标识逐项计数，单次请求上限为 12 项，Q36 空结果也保留。直接打开论文、查代码和读取结果文件不计入该数。没有逐条独立双筛，也未完成 Web of Science、Scopus、IEEE Xplore 原生数据库的系统检索。不能由展示项数计算纳入率或判定领域空白。
+
+**定向选择。** 优先查看可能改变既有判断的对照，保留有相反结果、协议易混淆或有公开原始结果的边界研究。新建 9 条题录、14 条协议行。原 56 项候选中有 7 行补充核实字段。A 编号仍沿用 Stage 2A 的初筛分级，历史报告中计数以当时版本为准。C 行的 P 代表部分证据，B 为方法或协议参考，未取得的对照不填为零。下表是选入分析的路径，查询编号仅限本节。
+
+| 编号 | 入口查询 | 证据状态与核查位置 |
+| --- | --- | --- |
+| C01 | Q26 | [期刊正文](https://www.mdpi.com/2079-9292/15/8/1631)表 6–8、图 9，分自建负载和公开转速两行 |
+| C02 | Q29 | [期刊正文](https://www.mdpi.com/1424-8220/26/12/3829)表 6、8、11 及补充清单，压缩包待核，分工况与编号两行 |
+| C03 | Q27 | [机构库全文](https://www.diva-portal.org/smash/get/diva2%3A1984957/FULLTEXT01.pdf)表 4、6–9 |
+| C04 | Q19、Q58 | [作者稿](https://arxiv.org/html/2510.15547v1)图 5–6 和[期刊索引](https://eurekamag.com/research/102/892/102892795.php)合并 |
+| C05 | Q16、Q22、Q60 | [会议原文](https://papers.phmsociety.org/index.php/phme/article/download/4021/2404)表 3–4，和 A27 按不同文章记录 |
+| C06 | Q44 | [期刊原文](https://doi.org/10.3390/s17020425)算法 1 和图 9 |
+| C07 | Q07、Q09 | [题录](https://www.scilit.com/publications/792f93c398e5b4f3f6537060e6408bc6)及[索引摘要](https://eurekamag.com/research/107/498/107498418.php)，全文未知 |
+| C08 | Q23、Q36–38、Q55、Q61 | [出版社预览](https://www.sciencedirect.com/science/article/abs/pii/S095219762602587X)与公开训练、测试代码，完整消融未知 |
+| C09 | Q40、Q59、Q62 | [预印本](https://arxiv.org/abs/2612.03549)、附录 D、作者 v1.0.0 结果与代码，分四种流顺序 |
+| 旧候选 | Q04、Q06–07、Q14、Q24、Q32–35、Q50、Q52、Q57、Q60 | PADG、CTDA、A01、A03、A20–A27 等，具体限制见报告。A03 从原文提供的仓库直接追溯。Q32 未取到 Zhang2026AV 的可核实验全表 |
+
+**缺口判别。** 若新增文献或作者数据提供了旧检索没有的实测对照，记录为覆盖不足。若已见表格、代码入口或得分文件仅有部分比较，明确缺失维度并限定证据载体。缺正文、补充包或具体实验配置时，相应内容仍记为未知。混淆矩阵能给出单个模型的逐类指标，不能独立恢复两个模型逐样本是否同时正确。无对照与已测但结果为零分开记录。
+
+**C09 配对。** 上游结果以 dataset=FD、backbone=CNN、method=NO_ADAPT、train_norm=src、hp=default、batch_size=16 过滤。用 order、scenario、seed、aug、rule 唯一定位 4 × 10 × 3 × 2 × 3 = 720 行，未将方法名中同样带 src 的 DANN 当成源端 DG。冻结为 rule=none，适应为 bn_batch 或 tent。每次用同一流和起点的分数相减。interaction 表示增强组净增益减普通组净增益，adapted_gap 表示增强组终点减普通组终点。类别真值用于合成顺序及评估。方向和种子均有依赖，不作独立试验计数。按作者表 35 保留一位小数核对 BN 的四个共同单元格，冻结均值不跨种子批次借用。
+
+<details>
+<summary>63 条实际检索式及返回展示项数</summary>
+
+| 编号 | 渠道 | 项数 | 检索式 |
+| --- | --- | ---: | --- |
+| Q01 | 网页 | 12 | `"vibration" "current" "confusion matrices" bearing fault single sensor Paderborn operating conditions different loads current alone` |
+| Q02 | 网页 | 12 | `"acoustic" "vibration" fault diagnosis "confusion matrices" single sensor varying speeds classification fusion "under different" diagnosis motor gearbox` |
+| Q03 | 网页 | 12 | `"confusion matrices" "vibration" "sound" "unimodal" motor fault diagnosis UOEMD varying speed microphone` |
+| Q04 | 网页 | 12 | `"fault diagnosis" "test-time adaptation" confusion matrices bearing online adaptation class-wise Tent baseline fault type` |
+| Q05 | 网页 | 12 | `"test-time adaptation" "fault diagnosis" "domain generalization" ablation bearing machinery TTA "source-only" ERM` |
+| Q06 | 网页 | 8 | `"prototype-guided domain generalization" "imbalance-aware" fault diagnosis PDF ablation PADG github` |
+| Q07 | 网页 | 12 | `"continual test-time domain adaptation" Tian "diagnosis" PDF github machinery adaptation dynamic CTDA ablation` |
+| Q08 | 网页 | 12 | `故障诊断 "测试时自适应" 轴承 混淆矩阵 在线 自适应 测试阶段 域泛化` |
+| Q09 | 网页 | 12 | `"DiagConTA" "fault" continual test time adaptation industrial fault diagnosis source code` |
+| Q10 | 网页 | 6 | `"fault diagnosis" "test-time" "bearing" site:arxiv.org test time adaptation online streams gearbox` |
+| Q11 | 网页 | 12 | `"test-time" "domain generalization" condition monitoring diagnosis "TTA" vibration mechanical -survey -review domain shift` |
+| Q12 | 网页 | 12 | `"test-time training" bearing intelligent fault diagnosis generalization "test-time" loads self-supervised rotation adaptation motor` |
+| Q13 | 网页 | 12 | `"test time" "domain generalization" test-time generalization adaptive generalization machinery fault diagnosis target recalibration unseen batch normalization` |
+| Q14 | 网页 | 12 | `"fault diagnosis" vibration "test-time adaptation" site:github.com machinery bearings online adaptation generalization` |
+| Q15 | 网页 | 12 | `"test-time" "fault diagnosis" "confusion matrix" continuous online condition monitoring gearbox site:mdpi.com` |
+| Q16 | 网页 | 12 | `"test-time adaptation" "fault diagnosis" filetype:pdf class-wise bearing diagnosis online class imbalance` |
+| Q17 | 全文索引 | 12 | `"test-time adaptation" "fault diagnosis"` |
+| Q18 | 全文索引 | 12 | `"domain generalization" "test-time" "fault diagnosis"` |
+| Q19 | 全文索引 | 12 | `"bearing" "multimodal" "fault diagnosis" vibration acoustic` |
+| Q20 | 网页 | 12 | `"multimodal" "test-time adaptation" "fault diagnosis" vibration electrical motor fault detection "online" multimodal TTA sensor` |
+| Q21 | 网页 | 12 | `"domain generalization" "test-time" fault diagnosis unseen machinery adaptive batch normalization inference recalibration test-time normalization single domain bearing (DG) -survey` |
+| Q22 | 网页 | 12 | `"test-time" "fault diagnosis" "test-time adaptation" bearing pdf site:openreview.net OR site:papers.phmsociety.org OR site:arxiv.org OR site:zenodo.org` |
+| Q23 | 网页 | 12 | `"domain generalization" online test-time adaptation "fault diagnosis" mechanical equipment test-time training generalizable adaptation DGFD PADG github industrial rotating new operating conditions` |
+| Q24 | 网页 | 12 | `"test-time domain adaptation" "fault diagnosis" machinery bearings online "tent" adaptive batch normalization 2026 -review -survey -tian` |
+| Q25 | 网页 | 12 | `"bearing" "test time adaptation" motor "fault diagnosis" unseen "tent" entropy test time training adaptive generalization -review -survey` |
+| Q26 | 网页 | 12 | `"UOEMD" cross speed motor faults vibration acoustic signals "confusion" single signal accelerometer multimodal unseen` |
+| Q27 | 网页 | 12 | `"sound signals" "vibration signals" "confusion matrices" gearbox classification different loads fault rotation speed acoustic vibration data condition monitoring comparison` |
+| Q28 | 网页 | 12 | `"vibration" "acoustic" "fault diagnosis" "single-modal" "cross-condition" different speeds multimodal confusion matrices load` |
+| Q29 | 网页 | 12 | `"motor current" "vibration" fault "confusion matrices" under different load conditions single modality classification induction motor bearing fusion detection vibration vs current` |
+| Q30 | 网页 | 12 | `"fault diagnosis" "vibration" "acoustic" motor multimodal "unseen" test under different speeds MUGTN same class recall classification vibration signal alone` |
+| Q31 | 网页 | 12 | `"振动信号" "声信号" 单模态 混淆矩阵 不同工况 故障诊断 声振 变工况` |
+| Q32 | 网页 | 12 | `"acoustic–vibration fusion" "domain generalization" bearing Zhang ae6de4 ablation code pdf` |
+| Q33 | 网页 | 12 | `"imbalance-aware test-time adaptation" PADG code github machinery supplementary materials Zenodo .pdf -sciencedirect` |
+| Q34 | 网页 | 12 | `"adaptation" "TTA" continual domain generalization test time single domain test-time training fault diagnosis "DG" site:sciencedirect.com machinery -survey -vision` |
+| Q35 | 网页 | 12 | `"A test-time adaptation method using evidential deep learning" github ablation tta pdf fault diagnosis code` |
+| Q36 | 网页 | 0 | `"Adaptive generalization" "active perception" Zhao SGTA site:re.public.polimi.it` |
+| Q37 | 网页 | 10 | `"adaptive generalization" "active perception" SGTA ablation test-time PEM fault diagnosis filetype:pdf` |
+| Q38 | 网页 | 12 | `"fault diagnosis" "domain generalization" "test-time" online "PEM" active learning adaptation SGTA Domain generalization TTA source model rotating domain generalization and adaptation co-design` |
+| Q39 | 网页 | 12 | `"test-time adaptation" "fault diagnosis" bearings site:re.public.polimi.it OR site:ira.lib.polyu.edu.hk OR site:arxiv.org OR site:openreview.net OR site:zenodo.org online detection vibration test time` |
+| Q40 | 网页 | 12 | `"test-time" "fault diagnosis" bearing github Tian EDL-TTA continual IM machinery source only fine-tuning CTDA "github.com"` |
+| Q41 | 网页 | 3 | `"test-time" rotating "fault diagnosis" "domain generalization" generalized fault diagnosis "adaptation" online meta source data "test time training" deployment site:ieeexplore.ieee.org OR site:sciencedirect.com` |
+| Q42 | 网页 | 8 | `"Cross-domain" "vibration-only" "acoustic-only" diagnostic accuracy unseen "fault" vibration noise generalization single modality comparison motor bearing fault dataset` |
+| Q43 | 网页 | 12 | `"industrial" "multimodal" fault diagnosis "test-time adaptation" bearing gearbox motor multimodal online test time fusion multimodal sensor based diagnostic mechanical fault diagnosis TTDA` |
+| Q44 | 网页 | 12 | `"AdaBN" "WDCNN" "without" with and without AdaBN bearing diagnosis CNN different models domain adaptation "AdaBN" data augmentation transfer` |
+| Q45 | 网页 | 12 | `"with AdaBN" "without AdaBN" rolling bearing fault diagnosis accuracy domain generalization AdaBN batch normalization "baseline" ablation study DANN` |
+| Q46 | 网页 | 12 | `"test-time normalization" fault diagnosis bearings "domain generalization" test time statistics "fault diagnosis" adaptive BN multi-source online` |
+| Q47 | 网页 | 12 | `"Adaptive batch normalization" "domain generalization" fault diagnosis "AdaBN" cross-domain bearing method unseen "ablation" domain generalization test data generalization` |
+| Q48 | 网页 | 12 | `"fault diagnosis" "test-time" "adaptation" "class-wise" source-free diagnosis online streams imbalance bearing "confusion" class-specific imbalance source only 2026 CTTA label shift classification` |
+| Q49 | 网页 | 10 | `"test-time adaptation" "fault diagnosis" "bearing" "stream" class-imbalanced industrial fault diagnosis continual TTDA TTA site:researchgate.net OR site:sciencedirect.com OR site:eurekamag.com` |
+| Q50 | 网页 | 11 | `"Online Dynamic Fault Diagnosis for Rotating Machinery" test-time source-free "streaming" method code pdf` |
+| Q51 | 网页 | 12 | `"fault diagnosis" "test-time" rotating machine "online test-time adaptation" 2026 continual bearings "domain shift" MCC5 TTA source-free fault diagnosis dynamic industrial data` |
+| Q52 | 网页 | 12 | `"A Subspace Collaborative Continual" fault SCCTTA code pdf github` |
+| Q53 | 网页 | 12 | `"multimodal" "time adaptation" machine fault diagnosis multimodal test-time adaptation vibration bearing motor online "multimodal fault diagnosis" -survey` |
+| Q54 | 网页 | 10 | `"UOEMD-VAFCVS" "confusion matrix" motor vibration "current" sound single modality Github three-phase motors operating conditions dataset` |
+| Q55 | 网页 | 12 | `"Adaptive generalization" "116303" Politecnico Milano IRIS 2026 abstract adaptive generalization SGTA supplementary cross-domain fault diagnosis downloads` |
+| Q56 | 网页 | 12 | `"test-time adaptation" fault diagnosis bearing "without" comparison follow shift SGTA TEM "bearing" prior shift -survey site:arxiv.org OR site:sciencedirect.com OR site:eurekamag.com OR site:ieeexplore.ieee.org` |
+| Q57 | 网页 | 12 | `"cross-condition" "confusion matrices" single-modality motor bearing acoustic vibration unseen "domain generalization" modality fusion shift record wise github "fault diagnosis"` |
+| Q58 | 网页 | 12 | `"Hypergraph Contrastive Sensor Fusion for Multimodal Fault Diagnosis in Induction Motors" DOI journal Usman Ali MM-HCAN` |
+| Q59 | 网页 | 12 | `"The Hidden Adapter" Simhaa time series 2612.03549 arxiv domain adaption github FD` |
+| Q60 | 网页 | 12 | `"TARD" "evolving operating conditions" "Sun" 112135 TAAD pump multiphase flow test time adaptation extension` |
+| Q61 | 网页 | 2 | `"Adaptive generalization" "SGTA" "PEM" fault diagnosis ablation "SGTA" CHAOZHAO-1 filetype:pdf domain testing` |
+| Q62 | 网页 | 6 | `"Paderborn" "The Hidden Adapter" github 2612.03549 "fault diagnosis" Simhaa` |
+| Q63 | 网页 | 3 | `"test-time adaptation" "FD" "Paderborn" bearing classification source-only "per-class" test time series adaptation benchmark confusion matrices` |
+
+</details>
