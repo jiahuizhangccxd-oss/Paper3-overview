@@ -108,3 +108,17 @@ D = ("test-time adaptation" OR "test time adaptation" OR "test-time training" OR
 | Q68 | 3 | `"Logit-Adjusted Test-Time Adaptation under Partial Class Imbalance" WACV author` |
 
 </details>
+
+## Stage 2B
+
+2026-12-18 · [核查报告与原文入口](../analysis/stage2b.md) · [数值对照](../tables/stage2b_comparisons.csv)
+
+从已有候选中按问题定向取样。A02、A03、A07、A15 用于对照独立单模态与融合。A16–A18 用于核实源样本、更新时序和评价单位。A45–A47 用于复算不同训练方法的适应增益。通过机构库、出版社、会议和 arXiv 回查正文、表图及相关附录。按题名与作者补查 A03、A46 的全文入口。A03 图 10 仅取得图文转录，表内有行和疑点，待人工查看原始图像。没有新增题录，未做三库系统检索或双人独立筛选。
+
+### 对照表读法
+
+- 323 行是本轮选取的数值比较，含原表均值、子组及共享参照。不能作为独立样本、论文数量或完整实验清单。按 study_id 连接 BibTeX 和文献矩阵，stage_id 沿用 A 编号。protocol_id 在数值表内区分比较类型，主矩阵保留逐篇初筛粒度。
+- location 的 T 表示表号，Fig 表示图号。stratum 的 Mean 直接使用论文平均列，勿与子组合算。A16 依次为故障注入时点、故障类型、负载。UC 为未见负载，KC 为已见负载。A47 器官代码沿用期刊表 1。
+- reference_pct 与 comparison_pct 为原文点估计，0–1 量纲乘 100，统一保留两位小数以便复算。delta_pp = comparison_pct − reference_pct。Error 和 ECE 越低越好，Acc、Cumulative Acc、Recall 和 Dice 越高越好。未据显示精度推断统计显著性。A07 表 10–11 比较不同训练条件。A15 Fig4–6 指原文对单次运行的图文描述，不能和多次均值配对。
+- 复算步骤为先按协议和指标分组，再按 stratum 配对。A02 用 Full 相对 Vibration 的 T1–4、T5–7、T8–9 分组均值。A03 各任务对照同设备较强的固定单模态，均值差用原表平均列。A16 对同一更新方式的 36 条差值等权平均，比较两种更新时按同一 stratum 对齐。A45–47 在同研究、同数据集或器官上从各自的 delta_pp 相减，常规参照分别为 ERM†、ERM、NNUNET。
+- 本轮核查了数值差、分组计数、重复键以及文献与题录的对应关系。正式纳入前仍需核实原始划分、选模、版本差异和逐次配对不确定性。
