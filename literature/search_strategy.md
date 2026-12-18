@@ -257,3 +257,79 @@ D = ("test-time adaptation" OR "test time adaptation" OR "test-time training" OR
 | S22 | 2 | `"Are We Making Progress in Multimodal Domain Generalization?" Dong MMDG-Bench HUST site:arxiv.org OR site:openreview.net OR site:neurips.cc OR site:proceedings.mlr.press` |
 
 **进入正式检索前。** 使用首轮与本轮综述向前、向后追溯，对摘要级项目先取全文。将 D01 用作检索召回检查，其题名未包含故障诊断，需补查跨任务基准、数据集名称与引用链。补查多模态或多传感器同义词，并检查只在实验节交代声振输入的论文。逐库另存完整策略、导出批次和去重关系，当前定向候选与正式结果逐项对照。
+
+## Stage 3B
+
+2026-12-18 · [阶段报告](../analysis/stage3b.md) · [逐条筛选表](../tables/stage3b_screening.csv) · [检索前基线](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/9181e3289352a42f667b75db671d61a968f3c39d/tables/literature_matrix.csv)
+
+### 本轮执行日志
+
+| 批次 | 平台和字段 | 状态 | 可核数量 |
+| --- | --- | --- | --- |
+| X01 | [IEEE Xplore Command Search](https://ieeexplore.ieee.org/search/advanced/command)，All Metadata | 已提交。结果页显示 1–25 / 40，按页面默认顺序逐篇读取首屏文献页的摘要、DOI 和出版年。第二页报错，随后页面重载被浏览器策略阻止 | 40 条命中，25 条已转录，余 15 条未取得。无原始批量导出 |
+| W | [Web of Science Core Collection](https://www.webofscience.com/wos/woscc/basic-search) | 到达 Clarivate 登录页，未执行 | 未知 |
+| S | [Scopus](https://www.scopus.com/search/form.uri?display=basic) | 当前会话显示 Site Unavailable，未执行 | 未知 |
+| L1–L3 | arXiv 全文索引，按相关度返回片段 | 每式上限 12 条，按论文编号归并。与三库检索分列 | 36 个片段，23 个 arXiv 编号 |
+
+**X01 实际式。** 首轮将 DG 和适应放在同一次查询，未加设备、年份、语言或文献类型过滤。设备和主时间窗在筛选时检查。All Metadata 的覆盖与题名摘要关键词不完全相同。本式没有覆盖所有术语变体，独立记录其结果。
+
+```text
+("All Metadata":"fault diagnosis" OR "All Metadata":"fault classification" OR "All Metadata":"fault detection") AND ("All Metadata":"domain generalization" OR "All Metadata":"domain generalisation" OR "All Metadata":"test-time adaptation" OR "All Metadata":"test time adaptation" OR "All Metadata":"test-time training" OR "All Metadata":"online adaptation") AND ("All Metadata":multimodal OR "All Metadata":"multi-modal" OR "All Metadata":multisensor OR "All Metadata":"multi-sensor" OR "All Metadata":"sensor fusion" OR ("All Metadata":vibration AND ("All Metadata":acoustic OR "All Metadata":sound OR "All Metadata":current)))
+```
+
+**补充检索。** 以下为实际提交的相关度查询。引号保留原样，返回片段允许一篇多次出现。结果页次序随索引变化，按筛选表中的 positions 字段追溯当次顺序。
+
+- L1　`"fault diagnosis" "domain generalization" "vibration" "acoustic" multimodal machinery`
+- L2　`"fault diagnosis" "test-time adaptation" motor gearbox bearing vibration machinery online`
+- L3　`"multimodal" "test-time adaptation" "fault diagnosis" industrial vibration multimodal machinery sensors`
+
+另外使用以下定向查证式寻找上述条目的版本和可读全文。只核已发现的工作，不把查证过程中展示的其他结果并入本轮分母。
+
+- `"Robust Fault Detection in Mechanical Multimodal Time Series" generalization unseen conditions evaluation setup table`
+- `"A Novel Transfer Learning Method Utilizing Acoustic and Vibration Signals" source target domain independent vibration Table`
+- `"Multimodal Adaptive Signal Fusion" vibration frequency mode decomposition LPME Li 3643024`
+- `"Domain Generalization Fault Diagnosis of Rotating Machinery Based on Multimodal Ensemble Learning" Xiao vibration acoustic PDF`
+- `"A Unified Multimodal Domain Generalization Framework" PU BJTU IMDGFD current vibration channels`
+- `"Causality-Aware Multi-Sensor Fusion" CAMF sensors machine dataset cross-regime shift`
+- `"STraTA-Factory" Guo 11281134 authors data online "fault detection"`
+- `"Causal Contrastive Disentanglement" multi-sensor Ding 3764282 bearing Reliability datasets`
+- `"A Unified Multimodal Domain Generalization Framework" 3711645 Peng Jian 96.43`
+- `"Multi-Condition Fault Diagnosis of Dynamic Systems" Han 3571516 doi 2412.19497`
+- `"Multimodal Domain Generalization for Inter-Turn Short-Circuit" "same stator" 3688793`
+
+### 待执行的三库补齐方案
+
+以下为检索草案，尚未在相应界面验证。主窗为 2020 年起至执行日，出版年与最早在线日期分记，早期奠基研究经引文回溯另列。执行时在界面选择年份，不以 DOI 字符串中的年份过滤。保留期刊、会议和预印本的版本关系。
+
+**W1、W2** 使用主题字段，**S1、S2** 使用题名、摘要及关键词。分别提交每一行，先测正例，再保存最终被平台接受的原式。
+
+```text
+TS=(("fault diagnosis" OR "fault classification" OR "fault detection") AND (machinery OR bearing* OR gearbox* OR motor* OR robot* OR industrial) AND (multimodal OR "multi-modal" OR multisensor OR "multi-sensor" OR "sensor fusion" OR (vibration AND (acoustic OR sound OR current))) AND ("domain generalization" OR "domain generalisation" OR "unseen domain" OR "out-of-distribution generalization"))
+
+TS=(("fault diagnosis" OR "fault classification" OR "fault detection") AND (machinery OR bearing* OR gearbox* OR motor* OR robot* OR industrial) AND (multimodal OR "multi-modal" OR multisensor OR "multi-sensor" OR "sensor fusion" OR (vibration AND (acoustic OR sound OR current))) AND ("test-time adaptation" OR "test time adaptation" OR "test-time training" OR "online adaptation" OR "continual test-time adaptation" OR "test-time domain adaptation"))
+```
+
+```text
+TITLE-ABS-KEY(("fault diagnosis" OR "fault classification" OR "fault detection") AND (machinery OR bearing* OR gearbox* OR motor* OR robot* OR industrial) AND (multimodal OR "multi-modal" OR multisensor OR "multi-sensor" OR "sensor fusion" OR (vibration AND (acoustic OR sound OR current))) AND ("domain generalization" OR "domain generalisation" OR "unseen domain" OR "out-of-distribution generalization"))
+
+TITLE-ABS-KEY(("fault diagnosis" OR "fault classification" OR "fault detection") AND (machinery OR bearing* OR gearbox* OR motor* OR robot* OR industrial) AND (multimodal OR "multi-modal" OR multisensor OR "multi-sensor" OR "sensor fusion" OR (vibration AND (acoustic OR sound OR current))) AND ("test-time adaptation" OR "test time adaptation" OR "test-time training" OR "online adaptation" OR "continual test-time adaptation" OR "test-time domain adaptation"))
+```
+
+**X01 续取。** 从相同检索式的全量导出重新核对首批 25 个 DOI，不依赖原始排名直接跳过前 25 条。记录检索日期、结果总数、各导出区间及实际文件行数。若命中集发生变化，将新批次保留为 X01b 并按编号比较变动。不得用补检候选填补原页的 15 项。
+
+**X02–X03 补查。** 依次去掉强制模态词，覆盖只在方法或实验章节交代物理信号的工作。分别检查两个阶段，补回 X01 缺失的适应词与泛化词。
+
+```text
+("All Metadata":"fault diagnosis" OR "All Metadata":"fault classification" OR "All Metadata":"fault detection") AND ("All Metadata":"domain generalization" OR "All Metadata":"domain generalisation" OR "All Metadata":"unseen domain" OR "All Metadata":"out-of-distribution generalization")
+
+("All Metadata":"fault diagnosis" OR "All Metadata":"fault classification" OR "All Metadata":"fault detection") AND ("All Metadata":"test-time adaptation" OR "All Metadata":"test time adaptation" OR "All Metadata":"test-time training" OR "All Metadata":"online adaptation" OR "All Metadata":"continual test-time adaptation" OR "All Metadata":"test-time domain adaptation")
+```
+
+W、S 也须运行不强制模态词的 A 与 C、A 与 D 组合。另用 HUST Motor、Paderborn、KAIST 与多模态泛化或测试时适应交叉补查，并向前、向后追引。用 X01.2 作为明确写出跨工况声振的检查项，D01 用于检查题名未写诊断的跨任务基准。若已知条目未收录，记录索引覆盖，不自动判为检索词遗漏。
+
+### 归并和审计
+
+1. 每批记录平台、日期、实际式、字段、限制条件、命中及导出行数。优先取得带题名、作者、摘要、关键词、年份、DOI、数据库唯一号和来源的 CSV 或 RIS。原始导出保留在受控存储，仓库记录必要题录、链接和自行归纳的判据。
+2. 先规范 DOI（去前缀、空白、大小写），再以 arXiv 编号归并片段。按规范题名比对首作者及版本。不同实验同一来源不自动归并，疑似扩展版保留映射。
+3. 一项工作在筛选表占一行。key 为已有 study_id 或暂用的 IEEE / arXiv 编号，positions 保留所有入口，X01.n 为首屏序位，Lk.n 为第 k 式片段序位。alt 保留辅助链接。seed 为 V1.1 的 66 项原始研究，14 篇既有综述只用于选题对照。
+4. 全文补齐后，在文献矩阵按协议记录物理输入、首次目标访问、标签用途、比较组、计分和重置时点。未报告、未取得与不适用分开。最终纳入数按工作去重，筛选数与协议行数分列。各库未齐前不填正式流程图。
