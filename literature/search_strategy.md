@@ -410,3 +410,21 @@ site:papers.ssrn.com "5142091" vibration signal experiment "fault" domain gearbo
 ```
 
 </details>
+
+## Stage 3C
+
+2026-12-19 · [X01b 全部位置及去重](../tables/stage3c_x01b.csv) · [证据索引](../analysis/stage3c.md)
+
+| 批次 | 执行及观察 | 可用记录 |
+| --- | --- | --- |
+| IEEE X01b | [Command Search](https://ieeexplore.ieee.org/search/advanced/command) 完整复用 Stage 3B 的 X01 实际式，All Metadata，无新增过滤。默认排序，单页数量由 25 改为 50，显示 1–40 / 40 | 40 个不同编号。按页面转录与原表关联，未取得平台原始批量导出 |
+| IEEE X03 | 按 Stage 3B 适应专式提交，随后浏览器访问受限，未能读取结果 | 未知 |
+| IEEE X02 | 泛化专式入口返回 HTTP 420，未提交 | 未知 |
+| W | Web of Science Core Collection 转到 Clarivate 登录页，未执行 | 未知 |
+| S | Scopus 检索入口显示 Site Unavailable，复试仍为 HTTP 403，未执行 | 未知 |
+
+本轮先按 IEEE 编号与前轮对齐，再按 DOI 去重及核对题名。新旧两次的前 24 个编号顺序相同，本轮第 26 条是前轮第 25 条。前轮全部 25 个 IEEE 编号均在本轮出现，不能据此断定前轮未见的 15 条与本轮新增编号完全一致。另有本轮第 27 条与既有 C04 同 DOI。故本轮 40 条中 26 项在原候选池，14 项新增，合并为 121 项。新条目 3 项 U、11 项 B，均按临时筛选去向编码。前轮筛选表、33 项复核表和详细文献矩阵分母各自保留。
+
+**核验层次。** 1–24 核编号并沿用原 X01 的摘要和题录。26–40 逐篇读取 IEEE 文献页摘要与 DOI。第 25 条在结果页取得编号 11424406，用[题录索引](https://kesifaraci.com/index.jsp?fields=authors&modul=advantage-search&operator=or&p=1&searchword=Ayca+Ak)关联 DOI，再以[作者上传版本 Data Description](https://www.researchgate.net/publication/401795956_Hybrid_Learning_Framework_for_Motor_Fault_Diagnosis_via_Optimized_Wavelet-Based_Time-Frequency_Analysis_and_Deep_Feature_Classification)复核题名与振动输入。该行仍待正式导出复查。第 27、33 条另核代码或正文，见[复核记录](../analysis/stage3c.md)。定向查找使用文献号 11424406、DOI 10.1109/ACCESS.2026.3672016、DMGAT CWRU TEP、RubNet sensor vibration 和第 29 条完整题名，仅用于验证已定位论文。
+
+X01b 保留原批次的筛选身份，前 24 项的 decision 沿用 X01。逐项深度复核后的用途另查 [Stage 3B-2](../tables/stage3b2_review.csv)。结果页转录与数据库原始导出分列。收到正式导出后以编号和 DOI 对比，单独记录变动，不用排序覆盖旧行。

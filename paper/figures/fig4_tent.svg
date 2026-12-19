@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="616" viewBox="0 0 1200 616">
+<title>单通道轴承基准中两种训练起点从冻结到 Tent 的变化</title>
+<rect width="1200" height="616" fill="white"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="28" y="41" fill="#142f49" font-size="29" font-weight="700" text-anchor="start">目标流顺序与测试时适应收益</text>
+<text x="30" y="78" fill="#142f49" font-size="18" font-weight="400" text-anchor="start">Paderborn 单通道轴承  /  Macro-F1（0–100）</text>
+<line x1="788" y1="49" x2="834" y2="49" stroke="#006e75" stroke-width="4" stroke-dasharray="none"/>
+<text x="842" y="56" fill="#006e75" font-size="18" font-weight="600" text-anchor="start">常规训练</text>
+<line x1="967" y1="49" x2="1013" y2="49" stroke="#b84b20" stroke-width="4" stroke-dasharray="8 4"/>
+<text x="1021" y="56" fill="#b84b20" font-size="18" font-weight="600" text-anchor="start">随机偏移增强</text>
+<text x="64" y="443.0" fill="#567081" font-size="16" font-weight="400" text-anchor="end">20</text>
+<line x1="77" y1="437.0" x2="1166" y2="437.0" stroke="#dbe3e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="64" y="370.0" fill="#567081" font-size="16" font-weight="400" text-anchor="end">40</text>
+<line x1="77" y1="364.0" x2="1166" y2="364.0" stroke="#dbe3e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="64" y="297.0" fill="#567081" font-size="16" font-weight="400" text-anchor="end">60</text>
+<line x1="77" y1="291.0" x2="1166" y2="291.0" stroke="#dbe3e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="64" y="224.0" fill="#567081" font-size="16" font-weight="400" text-anchor="end">80</text>
+<line x1="77" y1="218.0" x2="1166" y2="218.0" stroke="#dbe3e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="64" y="151.0" fill="#567081" font-size="16" font-weight="400" text-anchor="end">100</text>
+<line x1="77" y1="145.0" x2="1166" y2="145.0" stroke="#dbe3e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="213" y="119" fill="#142f49" font-size="20" font-weight="600" text-anchor="middle">随机打乱</text>
+<line x1="146" y1="252.835965" x2="280" y2="173.38495500000002" stroke="#006e75" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="146" cy="252.835965" r="5" fill="#006e75"/>
+<circle cx="280" cy="173.38495500000002" r="5" fill="#006e75"/>
+<line x1="146" y1="238.97107500000004" x2="280" y2="194.00891499999997" stroke="#b84b20" stroke-width="4" stroke-dasharray="8 4"/>
+<rect x="141" y="233.97107500000004" width="10" height="10" fill="#b84b20"/>
+<rect x="275" y="189.00891499999997" width="10" height="10" fill="#b84b20"/>
+<text x="146" y="467" fill="#142f49" font-size="17" font-weight="400" text-anchor="middle">冻结</text>
+<text x="280" y="467" fill="#142f49" font-size="17" font-weight="400" text-anchor="middle">Tent</text>
+<text x="213" y="505" fill="#142f49" font-size="19" font-weight="600" text-anchor="middle">终点差   -5.65</text>
+<text x="213" y="536" fill="#142f49" font-size="19" font-weight="600" text-anchor="middle">交互差   -9.45</text>
+<line x1="349" y1="98" x2="349" y2="552" stroke="#dbe3e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="485" y="119" fill="#142f49" font-size="20" font-weight="600" text-anchor="middle">Dirichlet α = 1</text>
+<line x1="418" y1="252.835965" x2="552" y2="207.39419500000002" stroke="#006e75" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="418" cy="252.835965" r="5" fill="#006e75"/>
+<circle cx="552" cy="207.39419500000002" r="5" fill="#006e75"/>
+<line x1="418" y1="238.97107500000004" x2="552" y2="222.23546" stroke="#b84b20" stroke-width="4" stroke-dasharray="8 4"/>
+<rect x="413" y="233.97107500000004" width="10" height="10" fill="#b84b20"/>
+<rect x="547" y="217.23546" width="10" height="10" fill="#b84b20"/>
+<text x="418" y="467" fill="#142f49" font-size="17" font-weight="400" text-anchor="middle">冻结</text>
+<text x="552" y="467" fill="#142f49" font-size="17" font-weight="400" text-anchor="middle">Tent</text>
+<text x="485" y="505" fill="#142f49" font-size="19" font-weight="600" text-anchor="middle">终点差   -4.07</text>
+<text x="485" y="536" fill="#142f49" font-size="19" font-weight="600" text-anchor="middle">交互差   -7.86</text>
+<line x1="621" y1="98" x2="621" y2="552" stroke="#dbe3e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="757" y="119" fill="#142f49" font-size="20" font-weight="600" text-anchor="middle">Dirichlet α = 0.1</text>
+<line x1="690" y1="252.835965" x2="824" y2="327.826675" stroke="#006e75" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="690" cy="252.835965" r="5" fill="#006e75"/>
+<circle cx="824" cy="327.826675" r="5" fill="#006e75"/>
+<line x1="690" y1="238.97107500000004" x2="824" y2="328.051515" stroke="#b84b20" stroke-width="4" stroke-dasharray="8 4"/>
+<rect x="685" y="233.97107500000004" width="10" height="10" fill="#b84b20"/>
+<rect x="819" y="323.051515" width="10" height="10" fill="#b84b20"/>
+<text x="690" y="467" fill="#142f49" font-size="17" font-weight="400" text-anchor="middle">冻结</text>
+<text x="824" y="467" fill="#142f49" font-size="17" font-weight="400" text-anchor="middle">Tent</text>
+<text x="757" y="505" fill="#142f49" font-size="19" font-weight="600" text-anchor="middle">终点差   -0.06</text>
+<text x="757" y="536" fill="#142f49" font-size="19" font-weight="600" text-anchor="middle">交互差   -3.86</text>
+<line x1="893" y1="98" x2="893" y2="552" stroke="#dbe3e8" stroke-width="1" stroke-dasharray="none"/>
+<text x="1029" y="119" fill="#142f49" font-size="20" font-weight="600" text-anchor="middle">按类别连续</text>
+<line x1="962" y1="252.835965" x2="1096" y2="387.04500499999995" stroke="#006e75" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="962" cy="252.835965" r="5" fill="#006e75"/>
+<circle cx="1096" cy="387.04500499999995" r="5" fill="#006e75"/>
+<line x1="962" y1="238.97107500000004" x2="1096" y2="384.11734" stroke="#b84b20" stroke-width="4" stroke-dasharray="8 4"/>
+<rect x="957" y="233.97107500000004" width="10" height="10" fill="#b84b20"/>
+<rect x="1091" y="379.11734" width="10" height="10" fill="#b84b20"/>
+<text x="962" y="467" fill="#142f49" font-size="17" font-weight="400" text-anchor="middle">冻结</text>
+<text x="1096" y="467" fill="#142f49" font-size="17" font-weight="400" text-anchor="middle">Tent</text>
+<text x="1029" y="505" fill="#142f49" font-size="19" font-weight="600" text-anchor="middle">终点差   +0.80</text>
+<text x="1029" y="536" fill="#142f49" font-size="19" font-weight="600" text-anchor="middle">交互差   -3.00</text>
+<text x="29" y="590" fill="#142f49" font-size="18" font-weight="400" text-anchor="start">差值均按增强组减常规组计算。每个点为 10 个迁移方向、各 3 个种子的均值。数据来自 C09 公开结果。</text>
+</g></svg>
