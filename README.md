@@ -8,7 +8,8 @@
 
 | 文档 | 用途 |
 | --- | --- |
-| [Stage 4B 中文主稿，第 1–6 章](paper/draft/main.md) | 第 5–6 章讨论更新时点、逐类风险与训练起点，回答 RQ2 和 RQ3 |
+| [Stage 4C 八章中文初稿](paper/draft/main.md) | [中文摘要](paper/draft/main.md#摘要)及[英文摘要](paper/draft/main.md#abstract)、关键词与全文 |
+| [第 7 章](paper/draft/main.md#7-源域训练如何改变部署收益)与[第 8 章](paper/draft/main.md#8-讨论研究建议与结论) | 表 6 对照训练起点与适应收益，表 7 按同一目标流组织三个研究问题。[证据记录](literature/search_strategy.md#stage-4c)及[复算脚本](analysis/reproduce_stage4c.py) |
 | [图 3　独立表现与遮挡损失](paper/figures/fig3_modalities.svg) | 比较九项任务的两种排序，查看逐类对照缺少哪些数据 |
 | [图 4　源训练与适应收益](paper/figures/fig4_tent.svg) | 比较四种目标顺序，结合[复核记录](literature/search_strategy.md#stage-4b)和[表 5a–c 复算脚本](analysis/reproduce_stage4b.py)阅读 |
 | [Stage 3C 正文论证与图表初稿](paper/draft/stage3c.md) | 按三个问题阅读六张主表、概念框架、证据覆盖表和配对变化图 |
@@ -33,7 +34,9 @@
 
 ## 当前进度
 
-**Stage 4B 已写入第 5–6 章。** [主稿](paper/draft/main.md)在 §6.3 回答 RQ2，§6.4 用单通道配对案例回答 RQ3。表 4 核对计分时点与数据权限，表 5a–c 比较场景得失并分离当前批统计量与进一步优化的收益。第 7–8 章仍为论证初稿。大纲 V1.1 不变，最终筛选量和图 2 待补。
+**Stage 4C 已完成八章中文初稿和中英文摘要、关键词。** [主稿](paper/draft/main.md)沿用大纲 V1.1。第 7 章分别讨论多模态机械研究、单通道轴承配对结果及跨领域参照，第 8 章统一讨论模态选择、类别损失和更新收益。图 2 与最终纳入统计仍待数据库补检和全文复筛。
+
+**Stage 4B 已写入第 5–6 章。** [主稿](paper/draft/main.md)在 §6.3 回答 RQ2，§6.4 用单通道配对案例引出 RQ3。表 4 核对计分时点与数据权限，表 5a–c 比较场景得失并分离当前批统计量与进一步优化的收益。
 
 **Stage 4A 已写入第 1–4 章。** [中文主稿](paper/draft/main.md)沿用大纲 V1.1。图 3 增补逐任务对照，表 3b 分解添加声学输入并拼接与更换融合方案的分步差值。[本轮查证及复算口径](literature/search_strategy.md#stage-4a)
 

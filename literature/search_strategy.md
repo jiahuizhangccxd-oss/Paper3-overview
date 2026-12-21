@@ -464,3 +464,22 @@ X01b 保留原批次的筛选身份，前 24 项的 decision 沿用 X01。逐项
 在仓库根目录运行 `python3 analysis/reproduce_stage4b.py` 可用归档表检查正文表 5a、5b 和 5c。附加上述原始结果的路径即可先核对 720 个配对单元形成的 88 行汇总。本轮从 39,600 条结果中按 [Stage 2C 条件](../analysis/reproduce_stage2c.py)筛出 FD 的 10 方向 × 3 种子 × 4 顺序 × 2 起点 × 3 规则。复算与[归档表](../tables/stage2c_fd.csv)一致。脚本默认按归档的四位小数计算，两位小数展示值另与原记录直接计算的结果核对。图 4 沿用 [Stage 3C 脚本](../analysis/reproduce_stage3c.py)生成的版本。
 
 表 5b 按方向先对三次种子取均值，正向计数以严格大于零为准。表 5c 的统计量部分为两组当前批 BN 相对冻结的增益差，附加参数更新部分为两组 Tent 相对当前批 BN 的增益差。两项都按增强减常规，和为 Tent 总交互差。该分解比较三种独立运行规则，依赖选定的中间参照，不分配因果贡献。
+
+## Stage 4C
+
+2026-12-21 · [八章主稿与中英文摘要](../paper/draft/main.md) · [表 6b–c 复算脚本](../analysis/reproduce_stage4c.py) · [大纲 V1.1](../paper/outline.md)
+
+本轮沿用现有题录，定向核对原表、公开测试入口及逐次结果。未新增数据库检索批次，未将既有 121 项候选作为纳入量。第 6 章保留起点与增益的定义和图 4，第 7 章按研究核查对照，第 8 章将三项问题放在同一批记录上讨论。摘要中的数量均指具体研究内部的比较。
+
+| 主稿位置 | 对应材料 | 取值与限制 |
+| --- | --- | --- |
+| 摘要、§8.1 | [Xia 等作者稿 v2](https://arxiv.org/html/2512.24679v2)表 6–7，[Zhao 等期刊版](https://doi.org/10.1016/j.engappai.2025.112559)表 7，[Wang 等作者稿 v1](https://arxiv.org/html/2605.22028v1)表 I | A02 九项任务按独立模型、遮挡损失分别比较。A03 电机 T12 沿用表 3b 的 M1、M4 与 MUGTN。A16 的 22/36 和 −10.86 点仅指在线库相对冻结 DANN 的场景变化 |
+| 表 6a、§7.1 | [Dong 等作者稿 v1](https://arxiv.org/html/2605.06643v1)表 2、10，[方向明细](../analysis/research_gaps.md)，[Liu 等](https://arxiv.org/pdf/2608.21302#page=9)表 VI，[DiagConTA 前轮全文核对](../analysis/stage3b2.md) | D01 两种源域设置分列，均为冻结。A18 为齿轮箱。C07 图 6(a) 与表 III 未据相同聚合口径配齐，正文沿用前轮记录 |
+| 表 6a 后 | [PADG](https://doi.org/10.1016/j.jii.2026.101237)摘要与实验预览，[SGTA](https://doi.org/10.1016/j.engappai.2026.116303)预览和[测试入口](https://github.com/CHAOZHAO-1/SGTA/blob/49944eb5f40bff1d0f50962800534db4697e240f/SGTA_Testing.py#L184-L210) | PADG 完整消融尚待全文。SGTA 该入口逐任务加载 PEM 后先普通测试再适应，不能据此判定论文中其他训练起点的实验是否实施 |
+| 表 6b、§7.2 | C09 [固定版本的逐次结果](https://github.com/Simhaatt/domain-adaption/blob/76b7f768d788e8085b267efd7c5a0ddbb9cee83b/results/part6/p6_streams/tta.csv)，[88 行归档](../tables/stage2c_fd.csv)，[前轮敏感性分析](../analysis/stage3c.md) | FD 单通道，条件见 Stage 4B。每条规则分别按十个方向和四种顺序比较常规与偏移增强两组的适应增益。两条规则共享同一冻结参照 |
+| 表 6c、§7.3 | [Iwasawa 与 Matsuo](https://papers.nips.cc/paper_files/paper/2021/file/1415fe9fea0fa1e45dddcff5682239a0-Paper.pdf#page=7)表 1，[Jang 等](https://arxiv.org/pdf/2207.10792#page=17)表 1、5，[A45、A46 逐项记录](../tables/stage2b_comparisons.csv) | 取原表均值和 Terra 列。T3A 用 † 行，TAST 固定 ResNet-18，排除 TAST-BN。两者只作跨领域计算参照 |
+| §8、表 7 | 第 3.2、4.2、6.2、6.4 节定义与[研究问题判据](../analysis/research_gaps.md) | 逐类分解为综述作者提出的比较路径，需相同样本及权重。三组优先实验为建议，不计为已实施 |
+
+**两种判据分别计算。** 用相同训练起点的适应结果减冻结结果，按三个种子平均。两种起点的平均增益严格异号共 14 项，常规组均为正。三个种子各自均重现该正负组合的共 4 项。它们是 α=1 的 3→2（当前批 BN、Tent 各一项），α=0.1 的 0→3（Tent），以及按类连续的 0→1（Tent）。两个规则共用部分结果，不能解释成四项独立研究。另一个判据比较终点差与交互差，异号共 18 项。两种计数有重叠，不能相加。
+
+**复算办法。** 在仓库根目录运行 `python3 analysis/reproduce_stage4c.py`，用归档表核对 80 项组合的方向计数、终点与交互差异号数和表 6c。附加固定版本的 `tta.csv` 路径才能核验逐种子一致性。本轮已核对全部 720 个匹配单元，重新生成的 88 行与归档相同。表 6a 的 HUST 比较用 `python3 analysis/reproduce_stage3b2.py`，1 点敏感性检查用 `python3 analysis/reproduce_stage3c.py /path/to/tta.csv`。表 5a–c 沿用 Stage 4B 脚本。未在仓库中分发原始数据，也未重新训练模型。
