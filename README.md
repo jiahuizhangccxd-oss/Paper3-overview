@@ -8,8 +8,9 @@
 
 | 文档 | 用途 |
 | --- | --- |
-| [Stage 4A 中文主稿，第 1–4 章](paper/draft/main.md) | 从研究动机和证据选择读到模态差异、源域训练及 RQ1 的回答 |
+| [Stage 4B 中文主稿，第 1–6 章](paper/draft/main.md) | 第 5–6 章讨论更新时点、逐类风险与训练起点，回答 RQ2 和 RQ3 |
 | [图 3　独立表现与遮挡损失](paper/figures/fig3_modalities.svg) | 比较九项任务的两种排序，查看逐类对照缺少哪些数据 |
+| [图 4　源训练与适应收益](paper/figures/fig4_tent.svg) | 比较四种目标顺序，结合[复核记录](literature/search_strategy.md#stage-4b)和[表 5a–c 复算脚本](analysis/reproduce_stage4b.py)阅读 |
 | [Stage 3C 正文论证与图表初稿](paper/draft/stage3c.md) | 按三个问题阅读六张主表、概念框架、证据覆盖表和配对变化图 |
 | [Stage 3C 证据索引](analysis/stage3c.md) | 核对文献位置、可用结论、假设和 80 组终点差与交互差，[复算脚本](analysis/reproduce_stage3c.py) |
 | [IEEE X01b 检索记录](tables/stage3c_x01b.csv) | 本轮 40 条的检索位置、原编号与去重判定 |
@@ -32,7 +33,9 @@
 
 ## 当前进度
 
-**Stage 4A 已写入第 1–4 章。** [中文主稿](paper/draft/main.md)沿用大纲 V1.1。图 3 增补逐任务对照，表 3b 分解添加声学输入并拼接与更换融合方案的分步差值。第 5–8 章仍为 Stage 3C 论证初稿。检索尚未完成，图 2 和最终纳入量待定。[本轮查证及复算口径](literature/search_strategy.md#stage-4a)
+**Stage 4B 已写入第 5–6 章。** [主稿](paper/draft/main.md)在 §6.3 回答 RQ2，§6.4 用单通道配对案例回答 RQ3。表 4 核对计分时点与数据权限，表 5a–c 比较场景得失并分离当前批统计量与进一步优化的收益。第 7–8 章仍为论证初稿。大纲 V1.1 不变，最终筛选量和图 2 待补。
+
+**Stage 4A 已写入第 1–4 章。** [中文主稿](paper/draft/main.md)沿用大纲 V1.1。图 3 增补逐任务对照，表 3b 分解添加声学输入并拼接与更换融合方案的分步差值。[本轮查证及复算口径](literature/search_strategy.md#stage-4a)
 
 **Stage 3C 已整理正文论证及核心图表。** [正文工作稿](paper/draft/stage3c.md)与大纲 V1.1、引言分开保存。IEEE X01b 取得 40 个文献编号，与前轮 107 项重合 26 项，现有 121 项去重候选。X02、X03、Web of Science 和 Scopus 尚无可用结果，图 2 及最终纳入量待定。[检索与归并说明](literature/search_strategy.md#stage-3c)
 

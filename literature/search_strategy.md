@@ -445,3 +445,22 @@ X01b 保留原批次的筛选身份，前 24 项的 decision 沿用 X01。逐项
 | §4.3 | [Kaya 与 Esmaeili Jobani](https://www.mdpi.com/1424-8220/26/12/3829) 表 3、6、8 及验证划分说明，[Dong 等作者稿 v1](https://arxiv.org/html/2605.06643v1) §2.3、表 2、10、附录 C.2 | C02 按单次与多种子分列，补充包本轮未取得。D01 在每一方向内减 ERM，排除 Oracle，再对方向等权汇总 |
 
 图 3A 与表 3b 使用逐任务显示值。引用论文的平均结果时直接使用原表均值列。例如 A02 的声学遮挡损失按原表均值之差为 88.32−87.45=0.87 点，若改用九列已舍入数值逐任务计算再平均则约为 0.88 点。表内任务共享训练条件，本轮复算未作独立样本显著性推断。
+
+## Stage 4B
+
+2026-12-21 · [中文主稿第 5–6 章](../paper/draft/main.md#5-无标签部署中哪些信息可以用于适应) · [表 5a–c 复算与核对](../analysis/reproduce_stage4b.py)
+
+本轮定向复核已有研究、代码和公开结果，未新增检索批次、候选或纳入数。保留大纲 V1.1，将单通道配对案例用于 §6.4 回答 RQ3，第 7 章继续负责比较多项研究的实验组合。未重新训练模型。
+
+| 位置 | 核查来源 | 取值与限制 |
+| --- | --- | --- |
+| §5.1、表 4，A20 | [主程序的加载与评估](https://github.com/ZhuMengliang/DtCC_TTA_MFD/blob/039b1171e27495a600d81c929d67661378b8bb0d/main_Tar.py#L65-L137)、[运行入口](https://github.com/ZhuMengliang/DtCC_TTA_MFD/blob/039b1171e27495a600d81c929d67661378b8bb0d/main_Tar.py#L197-L245)、[循环与输出](https://github.com/ZhuMengliang/DtCC_TTA_MFD/blob/039b1171e27495a600d81c929d67661378b8bb0d/TTA_Utils/tta.py#L36-L158) | 更正前稿 A20 批量。入口第 200 行显式设为 128，再创建训练器与加载器。两步中的第二次前向计分。程序构造源加载器，所核更新路径未用源样本回放。不能将 128 推及论文全部实验 |
+| §5.1、表 4，C08 | [更新函数与测试循环](https://github.com/CHAOZHAO-1/SGTA/blob/49944eb5f40bff1d0f50962800534db4697e240f/SGTA_Testing.py#L16-L148)、[主调用](https://github.com/CHAOZHAO-1/SGTA/blob/49944eb5f40bff1d0f50962800534db4697e240f/SGTA_Testing.py#L184-L210) | 批量 100，入口阈值 0，按最大概率加权，复制模型后同批更新并重推，逐批重新创建优化器 |
+| §5.1、5.3、6.4，A18 | [Liu 等作者稿](https://arxiv.org/pdf/2608.21302#page=4)算法 1、§IV、表 V–VI | 非空集更新，先输出再筛选。耗时、吞吐、显存均来自齿轮箱表 V，显卡为 RTX 5090。表 VI 的 77.9、86.8、91.8 均为准确率百分数，未配齐常规基线接同一在线模块 |
+| §5.2 | [Tent](https://arxiv.org/abs/2006.10726)、[CoTTA](https://arxiv.org/abs/2203.13591)、[READ](https://openreview.net/forum?id=TPZRq4FALB)、[选择性适应](https://proceedings.mlr.press/v267/chen25ch.html) | 作为方法参考，分别用于归一化、平均教师与恢复、跨模态注意力及单模态偏移下的选择。未计入机械实验 |
+| 表 4、表 5a、§6.2，A16 | [Wang 等作者稿 v1](https://arxiv.org/html/2605.22028v1) §II–III、表 I，核对[逐项记录](../tables/stage2b_comparisons.csv)的 36 组冻结及两种更新 | 比较原表 Without Update、Without Replay 与 Proposed。三列均值逐行相符。五次试验的场景均值用于计数，条件下界的[推导与敏感性检查](../analysis/stage3b2.md)不恢复真实逐类召回 |
+| 表 4、表 5b–c、图 4，C09 | [排序与前向实现](https://github.com/Simhaatt/domain-adaption/blob/76b7f768d788e8085b267efd7c5a0ddbb9cee83b/tta.py#L49-L160)、[流级输出](https://github.com/Simhaatt/domain-adaption/blob/76b7f768d788e8085b267efd7c5a0ddbb9cee83b/tta.py#L250-L270)、[原始结果](https://github.com/Simhaatt/domain-adaption/blob/76b7f768d788e8085b267efd7c5a0ddbb9cee83b/results/part6/p6_streams/tta.csv) | 复核固定提交的程序和结果。四种顺序下均以更新前的 logits 计分，批统计已生效。设置 16 的实验中冻结路径内部按 256 分块，无批统计更新。若末批仅一例，批统计路径复用前一例并按索引回填。未假定测试流有独立逐窗观测 |
+
+在仓库根目录运行 `python3 analysis/reproduce_stage4b.py` 可用归档表检查正文表 5a、5b 和 5c。附加上述原始结果的路径即可先核对 720 个配对单元形成的 88 行汇总。本轮从 39,600 条结果中按 [Stage 2C 条件](../analysis/reproduce_stage2c.py)筛出 FD 的 10 方向 × 3 种子 × 4 顺序 × 2 起点 × 3 规则。复算与[归档表](../tables/stage2c_fd.csv)一致。脚本默认按归档的四位小数计算，两位小数展示值另与原记录直接计算的结果核对。图 4 沿用 [Stage 3C 脚本](../analysis/reproduce_stage3c.py)生成的版本。
+
+表 5b 按方向先对三次种子取均值，正向计数以严格大于零为准。表 5c 的统计量部分为两组当前批 BN 相对冻结的增益差，附加参数更新部分为两组 Tent 相对当前批 BN 的增益差。两项都按增强减常规，和为 Tent 总交互差。该分解比较三种独立运行规则，依赖选定的中间参照，不分配因果贡献。
