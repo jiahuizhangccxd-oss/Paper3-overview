@@ -428,3 +428,20 @@ site:papers.ssrn.com "5142091" vibration signal experiment "fault" domain gearbo
 **核验层次。** 1–24 核编号并沿用原 X01 的摘要和题录。26–40 逐篇读取 IEEE 文献页摘要与 DOI。第 25 条在结果页取得编号 11424406，用[题录索引](https://kesifaraci.com/index.jsp?fields=authors&modul=advantage-search&operator=or&p=1&searchword=Ayca+Ak)关联 DOI，再以[作者上传版本 Data Description](https://www.researchgate.net/publication/401795956_Hybrid_Learning_Framework_for_Motor_Fault_Diagnosis_via_Optimized_Wavelet-Based_Time-Frequency_Analysis_and_Deep_Feature_Classification)复核题名与振动输入。该行仍待正式导出复查。第 27、33 条另核代码或正文，见[复核记录](../analysis/stage3c.md)。定向查找使用文献号 11424406、DOI 10.1109/ACCESS.2026.3672016、DMGAT CWRU TEP、RubNet sensor vibration 和第 29 条完整题名，仅用于验证已定位论文。
 
 X01b 保留原批次的筛选身份，前 24 项的 decision 沿用 X01。逐项深度复核后的用途另查 [Stage 3B-2](../tables/stage3b2_review.csv)。结果页转录与数据库原始导出分列。收到正式导出后以编号和 DOI 对比，单独记录变动，不用排序覆盖旧行。
+
+## Stage 4A
+
+2026-12-21 · [第 1–4 章主稿](../paper/draft/main.md) · [逐项数值表](../tables/stage2b_comparisons.csv) · [C02 与 D01 复算](../analysis/reproduce_stage3b2.py) · [前轮证据索引](../analysis/stage3c.md)
+
+本轮以正文查证和向后追引为主，未新增数据库批次。沿用 12 月 19 日的 X01b 候选口径，121 项仍为候选工作。新增 F01 为通用方法参考，单独登记，不能当作新增机械实验或三库命中。原作者稿与正式版同题时，数字仅对应下列所读版本。
+
+| 正文位置 | 来源与查证内容 | 本轮处理 |
+| --- | --- | --- |
+| §2.2、§3.1 | [Ren 等](https://www.mdpi.com/2075-1702/14/11/1285) §3.1 及表 3，[Li 等](https://www.mdpi.com/2075-1702/14/2/251) 数据预处理与 §3.4，[Huang 与 Tong](https://www.mdpi.com/2079-9292/15/8/1631) 自建试验划分 | 复核声发射采样率，按 2048/51200 与 80/2000 换算两个 40 ms 窗口。目标工况内留出验证集单列 |
+| §3.2 | [Sowmya 等](https://www.diva-portal.org/smash/get/diva2%3A1984957/FULLTEXT01.pdf#page=11) 表 7、9，[Ali 等作者稿 v1](https://arxiv.org/html/2510.15547v1) 图 5、6，[Wang 等](https://www.mdpi.com/2076-3417/16/9/4310) 表 11、12 | 以部件、类别和留出协议逐层核对。3000 r/min 的逐类表与跨速结果不能直接拼接 |
+| 图 3A、§4.1、§4.3 | [Xia 等作者稿 v2](https://arxiv.org/abs/2512.24679v2) §3.2，表 3–7 | 原始任务名 T1–9。按同一任务分别用表 6 的电流减声学、表 7 的遮挡声学后得分减遮挡电流后得分。后一个差值等于电流损失减声学损失。9 项均为前负后正，未使用单轴振动遮挡作等强度对照 |
+| 表 3b、§4.2 | [Zhao 等期刊全文](https://re.public.polimi.it/bitstream/11311/1306466/1/1-s2.0-S0952197625025904-main.pdf#page=9) §4.1 与表 4–7 | 仅用双模态完整的场景 1。将 A03-motor 每项任务的 M4 和 MUGTN 按 M1 参照配对。两条相对 M1 的差值相减，得到 MUGTN 相对 M4 的变化，不能解释为单个模块的因果贡献 |
+| §4.1 | [SimMMDG](https://proceedings.neurips.cc/paper_files/paper/2023/hash/f88bec15cc4cb56b432ee040bb63f94f-Abstract-Conference.html) 摘要，以及由 D01 参考文献追引的 [Li2026GMP v1](https://arxiv.org/html/2603.14175v1) Preliminaries、训练目标与表 2 | 按英文完整题名检索 GMP。F01-EPIC、F01-HAC 两行分别登记音视频实验。机械训练对照只取 D01，未将 F01 的音视频数值并入 |
+| §4.3 | [Kaya 与 Esmaeili Jobani](https://www.mdpi.com/1424-8220/26/12/3829) 表 3、6、8 及验证划分说明，[Dong 等作者稿 v1](https://arxiv.org/html/2605.06643v1) §2.3、表 2、10、附录 C.2 | C02 按单次与多种子分列，补充包本轮未取得。D01 在每一方向内减 ERM，排除 Oracle，再对方向等权汇总 |
+
+图 3A 与表 3b 使用逐任务显示值。引用论文的平均结果时直接使用原表均值列。例如 A02 的声学遮挡损失按原表均值之差为 88.32−87.45=0.87 点，若改用九列已舍入数值逐任务计算再平均则约为 0.88 点。表内任务共享训练条件，本轮复算未作独立样本显著性推断。

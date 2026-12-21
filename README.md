@@ -1,6 +1,6 @@
 # Paper3-综述
 
-**多模态工业故障诊断中的域泛化与测试时适应**
+**跨工况多模态机械故障诊断中的域泛化与测试时适应综述——模态差异、适应可靠性与跨阶段收益**
 
 当转速、负载或设备变化时，振动、声学和电气信号对不同故障的诊断价值会怎样变化？这篇综述从源域训练和目标域部署两个阶段梳理证据，重点考察整体性能改善时，哪些故障类别仍可能更难识别。
 
@@ -8,6 +8,8 @@
 
 | 文档 | 用途 |
 | --- | --- |
+| [Stage 4A 中文主稿，第 1–4 章](paper/draft/main.md) | 从研究动机和证据选择读到模态差异、源域训练及 RQ1 的回答 |
+| [图 3　独立表现与遮挡损失](paper/figures/fig3_modalities.svg) | 比较九项任务的两种排序，查看逐类对照缺少哪些数据 |
 | [Stage 3C 正文论证与图表初稿](paper/draft/stage3c.md) | 按三个问题阅读六张主表、概念框架、证据覆盖表和配对变化图 |
 | [Stage 3C 证据索引](analysis/stage3c.md) | 核对文献位置、可用结论、假设和 80 组终点差与交互差，[复算脚本](analysis/reproduce_stage3c.py) |
 | [IEEE X01b 检索记录](tables/stage3c_x01b.csv) | 本轮 40 条的检索位置、原编号与去重判定 |
@@ -23,12 +25,14 @@
 | [Stage 2B 核查报告](analysis/stage2b.md) | 阅读 10 篇核心研究的协议、分组结果和证据缺口 |
 | [Stage 2B 数值对照](tables/stage2b_comparisons.csv) | 按研究、任务、指标和参照复算 323 条差值 |
 | [Stage 2A 证据分析](analysis/stage2a.md) | 阅读三个问题的判断、原表复算和 50 篇逐篇记录 |
-| [引言初稿](paper/draft/main.md) | 阅读研究动机、范围及三个研究问题 |
+| [原引言初稿](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/ee2c3886cb5fb44856a2a78326d6de31d975b5a6/paper/draft/main.md) | 对照 Stage 4A 之前的主稿版本 |
 | [检索与筛选方案](literature/search_strategy.md) | 复核检索范围、证据分层与纳入条件 |
 | [文献矩阵](tables/literature_matrix.csv) | 对照设备、模态、数据访问条件与评价协议 |
 | [参考文献库](references/references.bib) | 保存核对过的题录 |
 
 ## 当前进度
+
+**Stage 4A 已写入第 1–4 章。** [中文主稿](paper/draft/main.md)沿用大纲 V1.1。图 3 增补逐任务对照，表 3b 分解添加声学输入并拼接与更换融合方案的分步差值。第 5–8 章仍为 Stage 3C 论证初稿。检索尚未完成，图 2 和最终纳入量待定。[本轮查证及复算口径](literature/search_strategy.md#stage-4a)
 
 **Stage 3C 已整理正文论证及核心图表。** [正文工作稿](paper/draft/stage3c.md)与大纲 V1.1、引言分开保存。IEEE X01b 取得 40 个文献编号，与前轮 107 项重合 26 项，现有 121 项去重候选。X02、X03、Web of Science 和 Scopus 尚无可用结果，图 2 及最终纳入量待定。[检索与归并说明](literature/search_strategy.md#stage-3c)
 
@@ -36,7 +40,7 @@
 
 **Stage 3B 原始检索快照。** IEEE Xplore 首次命中 40 条，已核前 25 条摘要与 DOI。后 15 条因分页错误未取得。Web of Science 和 Scopus 尚无结果。公开全文索引另获 23 项 arXiv 工作。与原候选合并去重后，筛选表共 107 项，9 项优先复核、24 项待查、67 项方法或边界参照、7 项综述。以上为阶段性筛选，不能作正式纳入统计。
 
-详细矩阵选择性增录 E01–E04，现有 70 项原始研究、83 行协议。题录库保留这 70 项和此前 14 篇综述，共 84 条。筛选表中的未入矩阵项保留来源和查证理由。下一步见[待执行检索式](literature/search_strategy.md#stage-3b)。
+Stage 3C 后另追引 1 篇音视频方法论文说明梯度调制，未计入机械研究的筛选批次。详细矩阵现含 71 项原始研究及方法参考、85 行协议，题录库另含 14 篇综述，共 85 条。筛选表中的未入矩阵项保留来源和查证理由。下一步见[待执行检索式](literature/search_strategy.md#stage-3b)。
 
 ### 前轮基线
 
