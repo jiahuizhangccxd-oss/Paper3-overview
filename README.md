@@ -1,6 +1,6 @@
 # Paper3-综述
 
-**跨工况多模态机械故障诊断中的域泛化与测试时适应综述——模态差异、适应可靠性与跨阶段收益**
+**跨工况多模态机械故障诊断的收益来自哪里？传感器配置、源域训练与部署适应的证据综述**
 
 当转速、负载或设备变化时，振动、声学和电气信号对不同故障的诊断价值会怎样变化？这篇综述从源域训练和目标域部署两个阶段梳理证据，重点考察整体性能改善时，哪些故障类别仍可能更难识别。
 
@@ -8,8 +8,9 @@
 
 | 文档 | 用途 |
 | --- | --- |
+| [Stage 6C 八章修订稿](paper/draft/main.md) | [中文摘要](paper/draft/main.md#摘要)及[英文摘要](paper/draft/main.md#abstract)、[图 2](paper/figures/fig2_screening.svg)、表 6b 附表及结论 |
+| [三项重大意见的修订与验证](analysis/stage6c.md) | [400 项筛选台账](tables/stage6c_screening.csv)、[筛选规则](literature/search_strategy.md#stage-6c)与[复算脚本](analysis/reproduce_stage6c.py) |
 | [Stage 6B 模拟审稿与修改清单](analysis/stage6b.md) | 五项质量判断、按严重程度排列的 13 项意见、验收条件及[种子与批量敏感性复核](analysis/reproduce_stage6b.py) |
-| [Stage 6A 八章中文修订稿](paper/draft/main.md) | [中文摘要](paper/draft/main.md#摘要)及[英文摘要](paper/draft/main.md#abstract)、关键词与全文 |
 | [Stage 6A 逐篇比较与独立贡献](literature/review_comparison.md) | [审查范围](literature/search_strategy.md#stage-6a)、[八章大纲](paper/outline.md)和[工况权重与流顺序复算](analysis/reproduce_stage6a.py) |
 | [Stage 5C 核心文献复筛](analysis/stage5c.md) | [逐项复筛表](tables/stage5c_review.csv)、[三项缺口定性](analysis/research_gaps.md)、[复筛方法](literature/search_strategy.md#stage-5c)和[配对复算](analysis/reproduce_stage5c.py) |
 | [Stage 5B 核心证据与复算](analysis/stage5b.md) | [IEEE 题录](tables/stage5b_ieee.csv)、[arXiv 线索](tables/stage5b_arxiv.csv)、[检索方法](literature/search_strategy.md#stage-5b)和[复算脚本](analysis/reproduce_stage5b.py) |
@@ -39,6 +40,10 @@
 | [参考文献库](references/references.bib) | 保存核对过的题录 |
 
 ## 当前进度
+
+**Stage 6C 已修订三项重大意见。** [本轮稿件](paper/draft/main.md)区分冻结任务、初始校准和单通道部署算例。400 个工作编号均有处理记录，31 项重点核查，其中 10 项限题录、摘要或预览。对同一批 60 组比较，从五个种子中遍取三个，收益反号数为 4–12 组。详见[核验与限制](analysis/stage6c.md)。台账只覆盖已取得的记录，未做全量全文筛选。以下为历史记录。
+
+[Stage 6A 八章审稿基线](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/afd08b23257ed190f2ae7702a36642cf34b0e6aa/paper/draft/main.md)
 
 **Stage 6B 模拟审稿建议大修后再评。** [审稿基线](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/8f05705f60f0aec0260cd5f8d7cf18d719e530c7/paper/draft/main.md)保持不变。优先处理题名与证据范围、候选筛选去向和单通道算例的重复性。在三种共有顺序、批量 16 下，三种子与五种子各有 12/60 组收益异号，只有 7 组重合。原四顺序 14/80 已复现。[报告](analysis/stage6b.md)列出不同分母的适用条件，并记录 [Stage 5C](analysis/stage5c.md) 的文件校验值标注修正。
 

@@ -1,10 +1,10 @@
 # 综述大纲 V1.1
 
-2026-12-22 · Stage 6A · [Stage 3A 存档](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/701000a9ccafc5edebaf5b7aa15cc5b1802778e7/paper/outline.md) · [V1.0 原稿](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/b0204f15b6e5b0837077344222532629afac98b4/paper/outline.md) · [八章修订稿](draft/main.md) · [综述对照](../literature/review_comparison.md) · [研究问题与实例](../analysis/research_gaps.md)
+2026-12-22 · Stage 6C · [Stage 6A 存档](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/afd08b23257ed190f2ae7702a36642cf34b0e6aa/paper/outline.md) · [Stage 3A 存档](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/701000a9ccafc5edebaf5b7aa15cc5b1802778e7/paper/outline.md) · [V1.0 原稿](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/b0204f15b6e5b0837077344222532629afac98b4/paper/outline.md) · [八章修订稿](draft/main.md) · [综述对照](../literature/review_comparison.md) · [研究问题与实例](../analysis/research_gaps.md)
 
-**中文工作题名**　跨工况多模态机械故障诊断中的域泛化与测试时适应综述——模态差异、适应可靠性与跨阶段收益
+**中文工作题名**　跨工况多模态机械故障诊断的收益来自哪里？传感器配置、源域训练与部署适应的证据综述
 
-**English working title**　Domain Generalization and Test-Time Adaptation for Multimodal Machinery Fault Diagnosis under Changing Operating Conditions: A Review of Modality Differences, Adaptation Reliability, and Joint Effects
+**English working title**　What Drives Performance Gains in Multimodal Machinery Fault Diagnosis Across Operating Conditions? A Critical Review of Sensor Configuration, Source Training, and Adaptation at Deployment
 
 **中心问题**　当转速或负载变化时，如何判断多模态诊断性能的改善来自传感器互补、源域训练还是部署更新？先比较新工况下的整体诊断性能，再追踪收益覆盖哪些故障、发生在什么阶段。
 
@@ -34,9 +34,9 @@
 
 ### 2.1 文献识别、筛选和版本核对
 
-按[检索方案](../literature/search_strategy.md)分开执行机械多模态 DG 与 TTA 检索，补查仅在实验部分出现传感器名称的研究。逐库保存日期、字段、式子、导出、去重、排除原因与全文可得性。预印本与发表版关联，版本间结果不混用。正式检索完成后再绘制筛选流程图，不使用当前候选数代填。
+按[检索方案](../literature/search_strategy.md)分开执行机械多模态 DG 与 TTA 检索，补查仅在实验部分出现传感器名称的研究。逐库保存日期、字段、式子、导出、去重、排除原因与全文可得性。预印本与发表版关联，版本间结果不混用。图 2 报告本次批判性综述的实际选例路径，题录留存、未得全文与研究对象不符分开。
 
-原始实验和综述分开。综述层 18 篇用于判断主题重叠，其中 10 篇查阅相关正文，8 篇只记录可见议题。Stage 5C 核查的 29 项工作、32 组协议沿用原有统计范围。
+原始实验和综述分开。综述层 18 篇用于判断主题重叠，其中 10 篇查阅相关正文，8 篇只记录可见议题。Stage 5C 核查 29 项工作、32 个单元。补查 A19、E03 摘要后，重点组共 31 项，详见[筛选台账](../tables/stage6c_screening.csv)。
 
 ### 2.2 研究对象与协议分类
 
@@ -48,7 +48,7 @@
 
 文献用 study_id 去重，实验用 protocol_id 区分，再匹配设备、源目标方向、物理输入、训练种子、支持数和计分时点。核查先切记录还是先切窗、重叠窗口、目标泄漏和同源数据复用。按问题区分直接、部分、相邻及待核证据。优先研究内配对，不合并不同指标或协议。每项主要判断列原表位置、复算依据和相反结果。
 
-**表 1**　综述重叠与本文新增比较。**表 2**　设备、传感器、工况轨迹、划分单位、数据权限、评分时点、更新和复位规则。**图 2**　正式筛选流程，待逐库导出后填写。
+**表 1**　综述重叠与本文新增比较。**表 2**　设备、传感器、工况轨迹、划分单位、数据权限、评分时点、更新和复位规则。**图 2**　[来源归并与选例流程](figures/fig2_screening.svg)，400 个编号按用途分流。
 
 ## 3 工况变化与模态异质性
 
@@ -128,7 +128,7 @@ G01 分开顺序和随机校准。核查同窗、同记录与同设备的区别�
 
 ### 7.2 更换训练起点后，是否仍应开启更新
 
-用图 4 和表 6b 区分两种适应收益异号、终点差与交互差异号。固定方向 3→2 观察四种顺序，分列逐种子复验。C09 属单通道训练增强。
+用图 4 和表 6b 区分两种适应收益异号、终点差与交互差异号。固定方向 3→2 观察四种顺序，分列逐种子复验。C09 属单通道训练增强。表 6b 附表按顺序交集比较种子集合和批量，补充全部十种三种子子集的敏感性。
 
 ### 7.3 交互差的方向与适用范围
 
@@ -159,3 +159,4 @@ G01 分开顺序和随机校准。核查同窗、同记录与同设备的区别�
 | [V1.0](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/b0204f15b6e5b0837077344222532629afac98b4/paper/outline.md) | 初定八章结构、任务边界、逐类评价和四组比较 |
 | V1.1 | 保留原三个研究问题和八章结构。第 2 章集中说明综述方法，第 3–6 章各自明确参照和证据，第 7 章独立回答 RQ3，原实验协议与展望分别移至第 2、8 章。工作题名可在正式筛选后调整 |
 | V1.1 · Stage 6A | 保留题名、三个研究问题与八章结构，按综述对照复核贡献，统一主稿的章节任务、复算位置和结论边界 |
+| V1.1 · Stage 6C | 修改中英文题名，补入图 2 与表 6b 附表。保留八章和三问，明确任务、工况与单通道实验各自的推断边界 |

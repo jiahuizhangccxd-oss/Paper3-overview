@@ -645,3 +645,29 @@ adaptation|online |deploy|multi[- ]?modal|multi[- ]?sensor|sensor fusion|source[
 **取证限制。** 18 篇中，10 篇核到相关正文，8 篇为摘要、图题或预览。仅能从后者确认已提及的内容。最接近的通用研究和机械综述用于检查既有先例，期刊级别不作为研究结论的替代。尚未完成 WoS 和 Scopus 正式结果集的归并。综述数、原始研究与方法条目数、复筛组数、正文引文数分别统计。题录库现含 18 篇综述及矩阵关联的 77 项工作，共 95 条。原始证据矩阵保留 94 行协议。
 
 **新增检查。** G01 的权重和 C09 的方向均沿用已读结果作事后敏感性分析。权重在工况均值间分配，未假设故障发生率。C09 沿用 Stage 4C 展示的单通道方向 3→2，保持规则为 Tent，分别核对四种流顺序。均不作总体概率推断。复算脚本在无参数时读取仓库记录，提供 Stage 5C 指定的 S1 和 Part 6 文件时从公开记录交叉核验两张衍生表。
+
+## Stage 6C
+
+2026-12-22 · [逐项去向](../tables/stage6c_screening.csv) · [筛选与复算核验](../analysis/stage6c.md) · [图 2](../paper/figures/fig2_screening.svg)
+
+**统计边界。** 对 Stage 6B 基线中可逐条回查的批次做回溯归并，不将后续网页推荐量作为独立数据库命中。原始式子、检索日和位次见 [3B](#stage-3b)、[3C](#stage-3c)、[5A](#stage-5a)、[5B](#stage-5b)。前期 107 项与 X01b 的 40 项有 26 项重合，得 121 个编号，包含早期追引。扩展结果按 2020 年及以后统计。IEEE 窗外 9 项和 arXiv 窗外 5 项留在原表。时间限制只作用于增量，前期已列的早期定义性文献仍保留。
+
+| 顺序 | 输入量 | 与已有编号重合 | 新增 | 累计 |
+| --- | ---: | ---: | ---: | ---: |
+| [3B](../tables/stage3b_screening.csv) 与 [X01b](../tables/stage3c_x01b.csv) 归并 | 121 | 0 | 121 | 121 |
+| [IEEE](../tables/stage5b_ieee.csv) 窗内 | 299 | 45 | 254 | 375 |
+| [arXiv](../tables/stage5b_arxiv.csv) 窗内 | 38 | 15 | 23 | 398 |
+| 矩阵中未被以上来源覆盖的定向追引 F01 和 G01 | 2 | 0 | 2 | 400 |
+
+优先沿用已经核过的工作编号。核对 DOI、预印本号或正式题名与作者，规范化题名仅用于检出冲突。IEEE 旧编号 45 项由 X01b 的 40 项与另 5 项组成。arXiv 表原 14 个关联经核对保留，含 [2603.07054](https://arxiv.org/abs/2603.07054) 和 [11755929](https://ieeexplore.ieee.org/document/11755929/) 的 Xia 等工作。新识别的 [AeroGPT](https://arxiv.org/abs/2506.16225) 与 [11430185](https://ieeexplore.ieee.org/document/11430185/) 题名、作者一致，合并为同一工作。Alam 等的 [2502.17524](https://arxiv.org/abs/2502.17524) 与 [2508.07536](https://arxiv.org/abs/2508.07536) 同作者但题名和编号不同，保留两条，均不作独立的在线更新验证。[10965929](https://ieeexplore.ieee.org/document/10965929/) 与综述层 [Chen2025DG](https://doi.org/10.1109/JAS.2025.125120) 对应，不进入机械实验计数。未索引的同研究多版本仍可能存在。
+
+**补查。** 对 A 队列中原未列入重点表的两项，用完整英文题名加 full text、ablation、github、sensor 等词组合检索。另以 PADG、UIDG-TTA、WENA、MCCDA、TFCTA 配 fault diagnosis、test-time adaptation、pdf 或 code 核查相关记录。重点核查结果及原文入口见[修订记录](../analysis/stage6c.md)。Q 队列的 16 项中，3 项依题名分入对象不符，其余 13 项按英文题名加 abstract 查阅可见摘要或摘要摘录。原表保留原查阅深度，新增判断以筛选台账为准。
+
+| 核查方向 | 公开位置与判断 |
+| --- | --- |
+| 实际输入与传感器计数 | [10664604](https://ieeexplore.ieee.org/document/10664604/)、[11618913](https://ieeexplore.ieee.org/document/11618913/) 的跨模态、声学描述待核推理输入。[11221242](https://ieeexplore.ieee.org/document/11221242/) 的声谱成分、[10749208](https://ieeexplore.ieee.org/document/10749208/) 的声音图像、[9941970](https://ieeexplore.ieee.org/document/9941970/) 的多尺度振动仅作边界参照 |
+| 无源或多域适应 | [10243035](https://ieeexplore.ieee.org/document/10243035/)、[10058437](https://ieeexplore.ieee.org/document/10058437/)、[11009887](https://ieeexplore.ieee.org/document/11009887/)、[10477388](https://pubmed.ncbi.nlm.nih.gov/38512740/)、[11408109](https://ieeexplore.ieee.org/document/11408109/) 的域对齐或无源条件不足以判断同流部署时序 |
+| 任务定义 | [11233248](https://ieeexplore.ieee.org/document/11233248/) 振动实时显示和 [10025983](https://ieeexplore.ieee.org/document/10025983/) 换相角误差用于限定范围。[10981655](https://ieeexplore.ieee.org/document/10981655/) 电梯工况评估待核类别定义 |
+| 补查预印本 | [2503.08749](https://arxiv.org/abs/2503.08749) 的目标伪标签和 [2502.00545](https://arxiv.org/abs/2502.00545) 的频域重构分别需核查时序和物理输入 |
+
+另以 multimodal、test-time adaptation、fault diagnosis、vibration、acoustic、motor、domain generalization 组合网页探查。以下两条线索独立于冻结台账。[行星齿轮箱](https://www.sciencedirect.com/science/article/abs/pii/S156849462601402X)摘要讨论仿真与实测对齐及振动电流融合，需核训练时目标访问。[轴承跨模态方法](https://www.sciencedirect.com/science/article/pii/S0263224126004252)需核实际输入和工况隔离。两项均保留为后续线索，未纳入本轮分母或用来支持数值结论。未取得新的 WoS 或 Scopus 导出，未将其命中量记作零。
