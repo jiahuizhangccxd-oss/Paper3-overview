@@ -8,7 +8,9 @@
 
 | 文档 | 用途 |
 | --- | --- |
-| [Stage 4C 八章中文初稿](paper/draft/main.md) | [中文摘要](paper/draft/main.md#摘要)及[英文摘要](paper/draft/main.md#abstract)、关键词与全文 |
+| [Stage 5A 八章中文修订稿](paper/draft/main.md) | [中文摘要](paper/draft/main.md#摘要)及[英文摘要](paper/draft/main.md#abstract)、关键词与全文 |
+| [Stage 5A 全文审稿与修订](analysis/stage5a.md) | 三个问题的证据边界、逐章修改、期刊适配与下一轮优先项 |
+| [IEEE X02、X03 编号表](tables/stage5a_ieee.csv) | [检索日志](literature/search_strategy.md#stage-5a)及[复算脚本](analysis/reproduce_stage5a.py)，含两条扩展式的位次和当前核对状态 |
 | [第 7 章](paper/draft/main.md#7-源域训练如何改变部署收益)与[第 8 章](paper/draft/main.md#8-讨论研究建议与结论) | 表 6 对照训练起点与适应收益，表 7 按同一目标流组织三个研究问题。[证据记录](literature/search_strategy.md#stage-4c)及[复算脚本](analysis/reproduce_stage4c.py) |
 | [图 3　独立表现与遮挡损失](paper/figures/fig3_modalities.svg) | 比较九项任务的两种排序，查看逐类对照缺少哪些数据 |
 | [图 4　源训练与适应收益](paper/figures/fig4_tent.svg) | 比较四种目标顺序，结合[复核记录](literature/search_strategy.md#stage-4b)和[表 5a–c 复算脚本](analysis/reproduce_stage4b.py)阅读 |
@@ -34,19 +36,21 @@
 
 ## 当前进度
 
-**Stage 4C 已完成八章中文初稿和中英文摘要、关键词。** [主稿](paper/draft/main.md)沿用大纲 V1.1。第 7 章分别讨论多模态机械研究、单通道轴承配对结果及跨领域参照，第 8 章统一讨论模态选择、类别损失和更新收益。图 2 与最终纳入统计仍待数据库补检和全文复筛。
+**Stage 5A 已完成首轮全文审查，建议大修后再投。** [修订稿](paper/draft/main.md)沿用大纲 V1.1，增加电流与振动的同窗校准对照、负载分组及适应收益反转的敏感性检查。IEEE 两条扩展式保留 299 个窗内编号，其中 243 个仍待补齐题名。Web of Science 与 Scopus 未取得可核验结果集，图 2 和最终纳入数暂缺。[下一轮优先项](analysis/stage5a.md#下一轮核查顺序)
+
+**Stage 4C 已完成八章中文初稿和中英文摘要、关键词。** [当时版本](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/c2d4d74c802554798fd440a8e842cffbd7f899de/paper/draft/main.md)沿用大纲 V1.1。第 7 章分别讨论多模态机械研究、单通道轴承配对结果及跨领域参照，第 8 章统一讨论模态选择、类别损失和更新收益。图 2 与最终纳入统计仍待数据库补检和全文复筛。
 
 **Stage 4B 已写入第 5–6 章。** [主稿](paper/draft/main.md)在 §6.3 回答 RQ2，§6.4 用单通道配对案例引出 RQ3。表 4 核对计分时点与数据权限，表 5a–c 比较场景得失并分离当前批统计量与进一步优化的收益。
 
 **Stage 4A 已写入第 1–4 章。** [中文主稿](paper/draft/main.md)沿用大纲 V1.1。图 3 增补逐任务对照，表 3b 分解添加声学输入并拼接与更换融合方案的分步差值。[本轮查证及复算口径](literature/search_strategy.md#stage-4a)
 
-**Stage 3C 已整理正文论证及核心图表。** [正文工作稿](paper/draft/stage3c.md)与大纲 V1.1、引言分开保存。IEEE X01b 取得 40 个文献编号，与前轮 107 项重合 26 项，现有 121 项去重候选。X02、X03、Web of Science 和 Scopus 尚无可用结果，图 2 及最终纳入量待定。[检索与归并说明](literature/search_strategy.md#stage-3c)
+**Stage 3C 已整理正文论证及核心图表。** [正文工作稿](paper/draft/stage3c.md)与大纲 V1.1、引言分开保存。IEEE X01b 取得 40 个文献编号，与前轮 107 项重合 26 项，当时有 121 项去重候选。X02、X03、Web of Science 和 Scopus 尚无可用结果，图 2 及最终纳入量待定。[检索与归并说明](literature/search_strategy.md#stage-3c)
 
 **Stage 3B-2 已复核首批 33 项，正式筛选仍在进行。** 13 项核对全文，20 项仅有摘要或预览。7 项保留为跨工况主线候选，5 项作协议或边界参照，21 项待核。取得全文与能否进入主线分别判定。三项问题的严格配对证据均有缺口，详见[复核报告](analysis/stage3b2.md)。
 
 **Stage 3B 原始检索快照。** IEEE Xplore 首次命中 40 条，已核前 25 条摘要与 DOI。后 15 条因分页错误未取得。Web of Science 和 Scopus 尚无结果。公开全文索引另获 23 项 arXiv 工作。与原候选合并去重后，筛选表共 107 项，9 项优先复核、24 项待查、67 项方法或边界参照、7 项综述。以上为阶段性筛选，不能作正式纳入统计。
 
-Stage 3C 后另追引 1 篇音视频方法论文说明梯度调制，未计入机械研究的筛选批次。详细矩阵现含 71 项原始研究及方法参考、85 行协议，题录库另含 14 篇综述，共 85 条。筛选表中的未入矩阵项保留来源和查证理由。下一步见[待执行检索式](literature/search_strategy.md#stage-3b)。
+Stage 3C 后另追引 1 篇音视频方法论文说明梯度调制，未计入机械研究的筛选批次。Stage 5A 加入 4 项工作和 5 行协议后，矩阵现含 75 项研究及方法参考、90 行协议，题录库另含 14 篇综述，共 89 条。题录、协议与正式纳入数分别统计。详见[核查记录](literature/search_strategy.md#stage-5a)。
 
 ### 前轮基线
 

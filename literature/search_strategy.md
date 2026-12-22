@@ -483,3 +483,46 @@ X01b 保留原批次的筛选身份，前 24 项的 decision 沿用 X01。逐项
 **两种判据分别计算。** 用相同训练起点的适应结果减冻结结果，按三个种子平均。两种起点的平均增益严格异号共 14 项，常规组均为正。三个种子各自均重现该正负组合的共 4 项。它们是 α=1 的 3→2（当前批 BN、Tent 各一项），α=0.1 的 0→3（Tent），以及按类连续的 0→1（Tent）。两个规则共用部分结果，不能解释成四项独立研究。另一个判据比较终点差与交互差，异号共 18 项。两种计数有重叠，不能相加。
 
 **复算办法。** 在仓库根目录运行 `python3 analysis/reproduce_stage4c.py`，用归档表核对 80 项组合的方向计数、终点与交互差异号数和表 6c。附加固定版本的 `tta.csv` 路径才能核验逐种子一致性。本轮已核对全部 720 个匹配单元，重新生成的 88 行与归档相同。表 6a 的 HUST 比较用 `python3 analysis/reproduce_stage3b2.py`，1 点敏感性检查用 `python3 analysis/reproduce_stage3c.py /path/to/tta.csv`。表 5a–c 沿用 Stage 4B 脚本。未在仓库中分发原始数据，也未重新训练模型。
+
+## Stage 5A
+
+2026-12-22 · [审稿记录](../analysis/stage5a.md) · [编号与查询位次](../tables/stage5a_ieee.csv) · [复算](../analysis/reproduce_stage5a.py)
+
+### 数据库实查与记录单位
+
+IEEE Xplore 的 Command Search 使用 All Metadata，沿用 Stage 3B 的两式。按下列顺序分别运行 X02 与 X03，在页面上不限制年份或文献类型，按结果出现顺序记录文献编号和显示年份，随后保留 2020 年至本次检索日可见的记录。位次仅用于追溯当次分页，不代表证据等级。未取得完整的数据库原生题录导出。
+
+```text
+("All Metadata":"fault diagnosis" OR "All Metadata":"fault classification" OR "All Metadata":"fault detection") AND ("All Metadata":"domain generalization" OR "All Metadata":"domain generalisation" OR "All Metadata":"unseen domain" OR "All Metadata":"out-of-distribution generalization")
+
+("All Metadata":"fault diagnosis" OR "All Metadata":"fault classification" OR "All Metadata":"fault detection") AND ("All Metadata":"test-time adaptation" OR "All Metadata":"test time adaptation" OR "All Metadata":"test-time training" OR "All Metadata":"online adaptation" OR "All Metadata":"continual test-time adaptation" OR "All Metadata":"test-time domain adaptation")
+```
+
+| 批次 | 页面条数 | 窗外 | 年份范围内 | 采集字段 |
+| --- | ---: | ---: | ---: | --- |
+| X02 泛化 | 100 + 100 + 84 | 1 | 283 | 编号、年份、位次，已按编号回填部分旧题录 |
+| X03 适应 | 27 | 8 | 19 | 编号、年份、位次、题名及部分 DOI |
+
+两式共有 311 个检索位置，重复编号为 11703767、11737673、11567749。合计 308 个不同编号，剔除 9 个早于 2020 年的编号后剩 299 个。保留窗外行以便还原分页。对每个检索式按一基位次计算 Σ[位次 × (编号 + 37 × 年份)] mod 1 000 000 007，采集端和归档结果分别为 98455652、434726997。这项校验用于发现转录差错，不能验证题名、DOI 或索引覆盖率。
+
+- [X01b](../tables/stage3c_x01b.csv) 的全部 40 个编号及年份均匹配。X03 窗内 19 项中，3 项已见于 X01b，另有 5 项与早期候选题名匹配，按同工作线索处理。11695071 对应 Liu2026CGSA 的题名，原稿数字仍归于所读预印本，发表版数值待对照。
+- 其余 11 项中，3 项列入 G02–G04，2 项优先取全文，6 项根据题名标记任务或设备边界待核。优先项为 [11808281](https://ieeexplore.ieee.org/document/11808281/) 的类别先验如何获得及是否影响在线预测、[11151301](https://doi.org/10.1109/TIM.2025.3606021) 的少样本标签在何时参与。题名判断不等于排除决定。
+- 299 个窗内编号中，254 个未与旧候选建立上述关联，其中 243 个 X02 编号仍缺题名。空 DOI 或题名表示本轮未取得。各列的 key 可来自旧筛选表，未必进入 BibTeX。应先补齐题录，再做 DOI、题名、作者和版本归并。不得将 254 当成新论文数，也不得将 299 与原 121 相加。
+- Web of Science 入口重定向至 Clarivate 登录页。Scopus Advanced Search 首次及重试均显示 Site Unavailable。两库均未获得检索结果，命中数未知。保留 Stage 3B 的 W、S 检索计划。未完成跨库筛选，暂不生成最终流程图。
+
+### 定向追查及证据定位
+
+另按 Paderborn、current、vibration、leave-one-condition-out、macro F1 等词组合追查，按题名、作者和 DOI 回查适应研究。网页定向追查不计入三库命中数。以下 G01–G04 是[矩阵](../tables/literature_matrix.csv)中的查证编号，与正式筛选结论分开。
+
+| 工作及原始材料 | 原文或实现所见 | 本文处理 |
+| --- | --- | --- |
+| G01 [Bian 等全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13517865/) §§4.3、5.6，表 6、图 7 | K001、KI04、KA04 三只轴承，四工况留一。相电流初筛与电流加振动确认。全窗口初筛 24.38、始终确认 91.08。5% 校准时全输入模型用每折前 24 窗估计特征统计量 | 拆分 G01-source、G01-buffer。每折余下 480 − 24 = 456 窗上，以同后缀的 90.90 为参照，96.44 − 90.90 = 5.54。宏 F1 按 0–100 标度。图 7 阴影为工况均值范围，不能当作置信区间。策略级的 91.91 与全输入模型的 96.44 分列理解 |
+| G02 [Han 等](https://doi.org/10.1109/TMECH.2026.3698965)，X03 第 10 项 | [精简演示](https://github.com/Jay0804/DSDA/blob/6703a6852a1c7c54c9ea9a9a5f654f053fa39196/README.md)、[配置](https://github.com/Jay0804/DSDA/blob/6703a6852a1c7c54c9ea9a9a5f654f053fa39196/opt.py#L21-L57)、[分窗与组流](https://github.com/Jay0804/DSDA/blob/6703a6852a1c7c54c9ea9a9a5f654f053fa39196/gearbox_data.py#L62-L204)、[训练与计分](https://github.com/Jay0804/DSDA/blob/6703a6852a1c7c54c9ea9a9a5f654f053fa39196/dsda_trainer.py#L242-L341) | 仅静态查代码。先保存预测，逐批 partial_fit，每 8 批另更新提取器并重拟合分类器。初始化位于轮次循环外。相同稳速文件的窗口可能跨集合，未测实际交集。六通道振动不作为多物理输入证据 |
+| G03 [Han 等题录](https://doi.org/10.1109/TIE.2026.3753362)及[摘要](https://eurekamag.com/research/112/847/112847530.php)，X03 第 2 项 | 样本可信度、记忆及在线优化 | 仅作方法线索，实际输入、预测时点及逐类结果待全文 |
+| G04 [Zhu 等题录](https://dblp.org/rec/journals/tase/ZhuLFXWC26.html)及[摘要](https://www.researchgate.net/publication/404467395_Test-Time_Domain_Adaptation_With_Time-Frequency_Consistency_and_Instance-Aware_Batch_Renormalization_for_Online_Machinery_Fault_Diagnosis)，X03 第 5 项 | 时频一致性与实例感知批重归一化 | 不由两个表示域推断物理模态数，具体层和评价流待全文 |
+
+### 复算边界
+
+[Wang 等表 I](https://arxiv.org/html/2605.22028v1)用[原逐场景差值](../tables/stage2b_comparisons.csv)按 UC、KC 分组，先在场景内减冻结 DANN，再对 18 个场景等权平均。C09 沿用 Stage 4C 的 720 个单元。分别判断两个起点的平均收益是否严格异号、终点差与交互差是否严格异号，再按相同的顺序、方向和规则取交集。逐方向计数及 0.5、1、2 点阈值均为事后分析。
+
+运行 `python3 analysis/reproduce_stage5a.py` 核查检索位置、年份、A16 分组和 C09 交叉计数。追加 Stage 4C 所列固定版本的 `tta.csv` 路径可从原始单元重算四项差值，两种入口本轮均通过。G01 直接核对论文显示值，未取得逐窗预测。此脚本不重新访问数据库或运行模型。
