@@ -620,3 +620,28 @@ adaptation|online |deploy|multi[- ]?modal|multi[- ]?sensor|sensor fusion|source[
 `F0_T0_F1_T1` 固定按常规冻结、常规适应、另一训练起点冻结、该起点适应排列。有表示该角色在所列协议中可定位，含代码路径，不能单独证明可比性。缺表示所查对照未配齐，疑表示待核或汇总口径未匹配，异表示指标不兼容，横线表示未据此评价 RQ3。对只有一个起点的通用校准，按第一组列示。只有专门起点时按第二组列示。C09 的第二组为偏移增强，不能等同专门多模态 DG。
 
 复算采用公开汇总数与作者结果文件。记录共享比例、分段差、缺格范围和种子一致性为本文事后核查，不作为原作者报告或独立重复试验。输入版本、哈希与运行方式见[复算说明](../analysis/stage5c.md)。本轮不改动历史检索批次。
+
+## Stage 6A
+
+2026-12-22 · [综述逐篇比较](review_comparison.md) · [主稿](../paper/draft/main.md) · [复算脚本](../analysis/reproduce_stage6a.py)
+
+**目的与材料。** 本轮针对创新性与已有覆盖，不扩大原始研究纳入统计。先按 Stage 3A 的 14 篇综述题名与 DOI 回查期刊页面、可读作者版本和索引。对无 DOI 的 Xiao 与 Snoek 用题名及 arXiv 号。另做下列 10 组网页补查，寻找能挑战三个贡献主张的综述及相关基准。每行列同组查询，排序随页面变化，未将网页展示条目计作数据库检索分母。
+
+| 组 | 查询 |
+| --- | --- |
+| S6-01 | `"test-time adaptation" "fault diagnosis" survey review machinery online deployment domain generalization diagnosis TTA 2026 review`、`"test-time adaptation" "rotating machinery" review fault diagnosis review test time adaptation survey continual TTA` |
+| S6-02 | `multimodal fault diagnosis survey multimodal domain generalization test time adaptation vibrations rotating machinery 2026 multi-source review mechanical review`、`机械 故障诊断 多模态 域泛化 测试时自适应 综述 2026 变工况` |
+| S6-03 | `test-time adaptation benchmark study impact of source training domain generalization effects initial model test-time adaptation survey interaction TTA DG`、`"test-time adaptation" multimodal adaptation survey modality imbalance missing modalities class-wise benchmark test-time adaptation 2026 multimodal generalization` |
+| S6-04 | `"fault diagnosis" domain generalization review protocols data leakage generalization unseen operating conditions vibration survey benchmark 2026`、`industrial rotating machinery fault diagnosis "multimodal" "review" 2026 class faults feature fusion multisensor current review multimodal rotating machinery fault diagnosis review challenges` |
+| S6-05 | `"multimodal domain generalization" "multimodal test-time adaptation" survey review work 2026 benchmark multimodal OOD perspective fusion multimodal distribution shifts survey`、`2026 "Multimodal Test-Time Adaptation" "A Survey" test-time multimodal taxonomy adaptation methods survey review TTA` |
+| S6-06 | `"域泛化" "故障诊断" "研究进展" 机械 故障 域泛化 综述 10.1360/SST-2024-0149 泛化 验证`、`"Domain generalization for cross-domain fault diagnosis" benchmark application-oriented DGFD review protocol benchmark results source 2024` |
+| S6-07 | `"fault diagnosis" "test-time adaptation" review survey rotating machinery industrial intelligent fault diagnosis TTA new surveys site:sciencedirect.com OR site:ieeexplore.ieee.org OR site:link.springer.com`、`"fault diagnosis" survey "test-time adaptation" including machinery adaptation source-free domain adaptation survey cross-domain rotating machinery fault diagnosis SFDA review 2026 industrial` |
+| S6-08 | `"How" "source training" effects "test-time adaptation" domain generalization TTA benchmark ERM initial models online adaptation on top of domain generalization gains Pitfalls` |
+| S6-09 | `site:sciencedirect.com "S1474034624007146" "Domain generalization for rotating" benchmark "task"`、`site:ieee-jas.net "applications of domain generalization" fault diagnosis figure appendix PDF JAS.2025.125120 filetype:pdf` |
+| S6-10 | `"Beyond Model Adaptation at Test Time" survey Xiao IEEE DOI 2026`、`"Advances in Multimodal Adaptation and Generalization" survey Dong official latest version arxiv adaptation` |
+
+**选择与版本。** 优先保留直接讨论机械诊断、传感器评价、工况迁移、在线适应、源端训练或实验验证的综述。优先核对原刊正文、章节及图表，作者版本另标。S6-04 定位 Horvath、Bhusare 与 Sayyad 以及 Zhao 等的综述。S6-02、S6-06 查到并核对 Shao 等，S6-06 另核 Zhao 等题录和摘要。按 DOI 或预印本编号去重，以上 4 篇补入[题录库](../references/references.bib)。Shao 与 Xiao 两文虽作者重叠，刊源和 DOI 不同，分别登记，不以两篇综述作为两次独立实验验证。Zhao 等兼有基准，仅在综述对照中计一次。已入库的原始基准与方法不重复作为综述计数。
+
+**取证限制。** 18 篇中，10 篇核到相关正文，8 篇为摘要、图题或预览。仅能从后者确认已提及的内容。最接近的通用研究和机械综述用于检查既有先例，期刊级别不作为研究结论的替代。尚未完成 WoS 和 Scopus 正式结果集的归并。综述数、原始研究与方法条目数、复筛组数、正文引文数分别统计。题录库现含 18 篇综述及矩阵关联的 77 项工作，共 95 条。原始证据矩阵保留 94 行协议。
+
+**新增检查。** G01 的权重和 C09 的方向均沿用已读结果作事后敏感性分析。权重在工况均值间分配，未假设故障发生率。C09 沿用 Stage 4C 展示的单通道方向 3→2，保持规则为 Tent，分别核对四种流顺序。均不作总体概率推断。复算脚本在无参数时读取仓库记录，提供 Stage 5C 指定的 S1 和 Part 6 文件时从公开记录交叉核验两张衍生表。

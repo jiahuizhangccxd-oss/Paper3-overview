@@ -8,7 +8,8 @@
 
 | 文档 | 用途 |
 | --- | --- |
-| [Stage 5C 八章中文修订稿](paper/draft/main.md) | [中文摘要](paper/draft/main.md#摘要)及[英文摘要](paper/draft/main.md#abstract)、关键词与全文 |
+| [Stage 6A 八章中文修订稿](paper/draft/main.md) | [中文摘要](paper/draft/main.md#摘要)及[英文摘要](paper/draft/main.md#abstract)、关键词与全文 |
+| [Stage 6A 逐篇比较与独立贡献](literature/review_comparison.md) | [审查范围](literature/search_strategy.md#stage-6a)、[八章大纲](paper/outline.md)和[工况权重与流顺序复算](analysis/reproduce_stage6a.py) |
 | [Stage 5C 核心文献复筛](analysis/stage5c.md) | [逐项复筛表](tables/stage5c_review.csv)、[三项缺口定性](analysis/research_gaps.md)、[复筛方法](literature/search_strategy.md#stage-5c)和[配对复算](analysis/reproduce_stage5c.py) |
 | [Stage 5B 核心证据与复算](analysis/stage5b.md) | [IEEE 题录](tables/stage5b_ieee.csv)、[arXiv 线索](tables/stage5b_arxiv.csv)、[检索方法](literature/search_strategy.md#stage-5b)和[复算脚本](analysis/reproduce_stage5b.py) |
 | [Stage 5A 全文审稿与修订](analysis/stage5a.md) | 三个问题的证据边界、逐章修改、期刊适配与下一轮优先项 |
@@ -23,7 +24,7 @@
 | [Stage 3B-2 逐项判定](tables/stage3b2_review.csv) | 逐项查阅 33 项的全文获取情况、实际输入、评价协议及待核项 |
 | [Stage 3B 检索及筛选进度](analysis/stage3b.md) | 查看三库实际状态、优先全文核查项和新证据 |
 | [Stage 3B 逐项筛选](tables/stage3b_screening.csv) | 追溯 107 项工作在原库、IEEE Xplore 与 arXiv 中的位置、去重和筛选理由 |
-| [Stage 3A 综述大纲 V1.1](paper/outline.md) | 查看工作题名、三个研究问题、八章安排与图表计划 |
+| [综述大纲 V1.1](paper/outline.md) | 查看工作题名、三个研究问题、八章安排与图表计划 |
 | [Stage 3A 选题核查](literature/review_comparison.md#stage-3a) | 逐项对照已有综述，检查贡献和改写条件 |
 | [研究问题与 HUST 基准复算](analysis/research_gaps.md) | 对照实验判据，查看 D01 的 16 个迁移方向 |
 | [Stage 2C 证据缺口补检](analysis/stage2c.md) | 查看哪些问题由补检推进，哪些仍缺同协议对照 |
@@ -38,6 +39,8 @@
 
 ## 当前进度
 
+**Stage 6A 已完成创新性审查与八章论证重构。** [逐篇对照](literature/review_comparison.md)覆盖 18 篇综述，10 篇核到相关正文，8 篇核到摘要、图题或预览。主稿表 1 界定与既有综述的重叠，表 8 区分观察、部分支持与假设。第 6 章新增初始校准的工况权重分析，第 7 章跟踪同一迁移方向的四种流顺序。题录库 95 条，原始研究和方法矩阵仍为 77 项、94 行协议。正式数据库归并和全部候选筛选仍待完成。
+
 **Stage 5C 已完成本轮核心复筛。** [主稿表 8](paper/draft/main.md#83-证据范围与不确定性)按已证实结论、部分支持结论和待验证假设整理 RQ1–RQ3。[复筛表](tables/stage5c_review.csv)覆盖 29 项工作、32 组核查，16 项本轮核到全文。初始校准的工况漏报变化可以核算。持续更新的同流逐类损害及专门多模态 DG 的额外适应增益仍待验证。跨库检索、全部候选筛选和最终纳入统计尚未完成。
 
 **Stage 5B 完成补检与核心证据复核。** [修订稿](paper/draft/main.md)第 6 章区分两种无标签校准方案、跨工况漏报差异和电机故障场景变化，第 7 章讨论缺失一个对照时准确率上限能说明什么。已补齐 IEEE 窗内 243 个缺失题名。
@@ -46,7 +49,7 @@
 
 **Stage 4C 已完成八章中文初稿和中英文摘要、关键词。** [当时版本](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/c2d4d74c802554798fd440a8e842cffbd7f899de/paper/draft/main.md)沿用大纲 V1.1。第 7 章分别讨论多模态机械研究、单通道轴承配对结果及跨领域参照，第 8 章统一讨论模态选择、类别损失和更新收益。图 2 与最终纳入统计仍待数据库补检和全文复筛。
 
-**Stage 4B 已写入第 5–6 章。** [主稿](paper/draft/main.md)在 §6.3 回答 RQ2，§6.4 用单通道配对案例引出 RQ3。表 4 核对计分时点与数据权限，表 5a–c 比较场景得失并分离当前批统计量与进一步优化的收益。
+**Stage 4B 已写入第 5–6 章。** [主稿](paper/draft/main.md)当时在 §6.3 回答 RQ2，现稿在 §6.4 回答 RQ2，§7.1 定义交互差。表 4 核对计分时点与数据权限，表 5a–c 比较场景得失并分离当前批统计量与进一步优化的收益。
 
 **Stage 4A 已写入第 1–4 章。** [中文主稿](paper/draft/main.md)沿用大纲 V1.1。图 3 增补逐任务对照，表 3b 分解添加声学输入并拼接与更换融合方案的分步差值。[本轮查证及复算口径](literature/search_strategy.md#stage-4a)
 
@@ -56,7 +59,7 @@
 
 **Stage 3B 原始检索快照。** IEEE Xplore 首次命中 40 条，已核前 25 条摘要与 DOI。后 15 条因分页错误未取得。Web of Science 和 Scopus 尚无结果。公开全文索引另获 23 项 arXiv 工作。与原候选合并去重后，筛选表共 107 项，9 项优先复核、24 项待查、67 项方法或边界参照、7 项综述。以上为阶段性筛选，不能作正式纳入统计。
 
-Stage 3C 后另追引 1 篇音视频方法论文说明梯度调制，未计入机械研究的筛选批次。Stage 5B 新增 2 项工作和 4 行协议后，矩阵现含 77 项研究及方法参考、94 行协议，题录库另含 14 篇综述，共 91 条。题录、协议与正式纳入数分别统计。详见[核查记录](literature/search_strategy.md#stage-5b)。
+Stage 3C 后另追引 1 篇音视频方法论文说明梯度调制，未计入机械研究的筛选批次。Stage 5B 新增 2 项工作和 4 行协议后，当时矩阵含 77 项研究及方法参考、94 行协议，题录库另含 14 篇综述，共 91 条。题录、协议与正式纳入数分别统计。详见[核查记录](literature/search_strategy.md#stage-5b)。
 
 ### 前轮基线
 
