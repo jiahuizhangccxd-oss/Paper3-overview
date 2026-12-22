@@ -1,0 +1,44 @@
+arxiv_id,queries,title,prior_hint,note,url
+1502.03596,4,Towards zero-configuration condition monitoring based on dictionary learning,,窗外，保留追溯位置,https://arxiv.org/abs/1502.03596
+1806.01512,3,Bearing fault diagnosis based on domain adaptation using transferable features under different working conditions,,窗外，保留追溯位置,https://arxiv.org/abs/1806.01512
+1901.08247,2|3,Machine Learning and Deep Learning Algorithms for Bearing Fault Diagnostics -- A Comprehensive Review,,窗外，保留追溯位置,https://arxiv.org/abs/1901.08247
+1905.06004,1,Domain Adaptive Transfer Learning for Fault Diagnosis,,窗外，保留追溯位置,https://arxiv.org/abs/1905.06004
+1912.12528,2,Applications of Unsupervised Deep Transfer Learning to Intelligent Fault Diagnosis: A Survey and Comparative Study,,窗外，保留追溯位置,https://arxiv.org/abs/1912.12528
+2003.03315,2,Deep Learning Algorithms for Rotating Machinery Intelligent Diagnosis: An Open Source Benchmark Study,,待核题摘和版本,https://arxiv.org/abs/2003.03315
+2007.12851,3,Few-Shot Bearing Fault Diagnosis Based on Model-Agnostic Meta-Learning,,待核题摘和版本,https://arxiv.org/abs/2007.12851
+2103.08889,3,Quick Learning Mechanism with Cross-Domain Adaptation for Intelligent Fault Diagnosis,,待核题摘和版本,https://arxiv.org/abs/2103.08889
+2109.13479,3,Knowledge Transfer based Evolutionary Deep Neural Network for Intelligent Fault Diagnosis,arXiv2109.13479,待核题摘和版本,https://arxiv.org/abs/2109.13479
+2306.01334,2,Federated Domain Generalization: A Survey,,待核题摘和版本,https://arxiv.org/abs/2306.01334
+2307.16891,3,Foundational Models for Fault Diagnosis of Electrical Motors,,待核题摘和版本,https://arxiv.org/abs/2307.16891
+2308.03027,1,Causal Disentanglement Hidden Markov Model for Fault Diagnosis,,待核题摘和版本,https://arxiv.org/abs/2308.03027
+2310.14796,4,A Novel Transfer Learning Method Utilizing Acoustic and Vibration Signals for Rotating Machinery Fault Diagnosis,arXiv2310.14796,§3，表 2–4，声振目标微调,https://arxiv.org/abs/2310.14796
+2311.02282,3,Contrastive Multi-Modal Representation Learning for Spark Plug Fault Diagnosis,arXiv2311.02282,待核题摘和版本,https://arxiv.org/abs/2311.02282
+2401.15417,3,Fault Diagnosis on Induction Motor using Machine Learning and Signal Processing,,待核题摘和版本,https://arxiv.org/abs/2401.15417
+2405.08919,1,Joint Instantaneous Amplitude-Frequency Analysis of Vibration Signals for Vibration-Based Condition Monitoring of Rolling Bearings,,待核题摘和版本,https://arxiv.org/abs/2405.08919
+2408.00516,4,Low-Power Vibration-Based Predictive Maintenance for Industry 4.0 using Neural Networks: A Survey,,待核题摘和版本,https://arxiv.org/abs/2408.00516
+2408.11281,1,BearLLM: A Prior Knowledge-Enhanced Bearing Health Management Framework with Unified Vibration Signal Representation,,待核题摘和版本,https://arxiv.org/abs/2408.11281
+2409.17604,2,RmGPT: A Foundation Model with Generative Pre-trained Transformer for Fault Diagnosis and Prognosis in Rotating Machinery,,待核题摘和版本,https://arxiv.org/abs/2409.17604
+2412.05901,3,Thermal Image-based Fault Diagnosis in Induction Machines via Self-Organized Operational Neural Networks,,待核题摘和版本,https://arxiv.org/abs/2412.05901
+2412.19497,2|3,"Multi-Condition Fault Diagnosis of Dynamic Systems: A Survey, Insights, and Prospects",IEEE11007216,待核题摘和版本,https://arxiv.org/abs/2412.19497
+2502.00545,2,Integrating Frequency Guidance into Multi-source Domain Generalization for Bearing Fault Diagnosis,,待核题摘和版本,https://arxiv.org/abs/2502.00545
+2502.15481,1,FaultGPT: Industrial Fault Diagnosis Question Answering System by Vision Language Models,arXiv2502.15481,待核题摘和版本,https://arxiv.org/abs/2502.15481
+2502.17524,1|3,Multimodal Bearing Fault Classification Under Variable Conditions: A 1D CNN with Transfer Learning,,第 7 页，全连接层目标微调，核验标签用途,https://arxiv.org/abs/2502.17524
+2503.08749,2,Source-free domain adaptation based on label reliability for cross-domain bearing fault diagnosis,,待核题摘和版本,https://arxiv.org/abs/2503.08749
+2506.16225,1,AeroGPT: Leveraging Large-Scale Audio Model for Aero-Engine Bearing Fault Diagnosis,,待核题摘和版本,https://arxiv.org/abs/2506.16225
+2507.15026,2,"Deep Generative Models in Condition and Structural Health Monitoring: Opportunities, Limitations and Future Outlook",arXiv2507.15026,待核题摘和版本,https://arxiv.org/abs/2507.15026
+2508.07536,1|3|4,Physics-Informed Multimodal Bearing Fault Classification under Variable Operating Conditions using Transfer Learning,arXiv2508.07536,§3.6.1 目标域微调，不据此认定在线无标签,https://arxiv.org/abs/2508.07536
+2509.09251,2,Unsupervised Multi-Attention Meta Transformer for Rotating Machinery Fault Diagnosis,,待核题摘和版本,https://arxiv.org/abs/2509.09251
+2509.16580,4,Fusing Spectral Correlation Density Imaging with Deep Learning for Intelligent Fault Diagnosis in Rotating Machinery,,待核题摘和版本,https://arxiv.org/abs/2509.16580
+2510.05733,1,Syn-Diag: An LLM-based Synergistic Framework for Generalizable Few-shot Fault Diagnosis on the Edge,,待核题摘和版本,https://arxiv.org/abs/2510.05733
+2510.16033,2,Global-focal Adaptation with Information Separation for Noise-robust Transfer Fault Diagnosis,,待核题摘和版本,https://arxiv.org/abs/2510.16033
+2511.23177,3,Data-Efficient Motor Condition Monitoring with Time Series Foundation Models,,待核题摘和版本,https://arxiv.org/abs/2511.23177
+2512.24679,2|3|4,Multi-modal cross-domain mixed fusion model with dual disentanglement for fault diagnosis under unseen working conditions,Xia2026Dual,待核题摘和版本,https://arxiv.org/abs/2512.24679
+2603.07054,3,Bi-directional digital twin prototype anchoring with multi-periodicity learning for few-shot fault diagnosis,IEEE11755929,与 IEEE 11755929 题名相近，少量目标标签，待版本核对,https://arxiv.org/abs/2603.07054
+2605.22028,2|3,Replay-guided Test-time Adaptation for Fault Diagnosis Under Unseen Operating Conditions,Wang2026Replay,A16 表 I 复核三格及范围界,https://arxiv.org/abs/2605.22028
+2605.24457,2,Asymmetric Adaptation-based Real-time Fault Diagnosis Under Transitional Operating Conditions,Zhao2026Asymmetric,A17，参照原有振动协议,https://arxiv.org/abs/2605.24457
+2608.21302,2|3|4,Fault Diagnosis of Dynamic Systems Under Unknown Operating Conditions: A Condition-Guided Selective Adaptation Approach,Liu2026CGSA,A18 表 IV、VI 与正式题名对应，分协议核对,https://arxiv.org/abs/2608.21302
+2609.16314,1|3|4,Robust Fault Detection in Mechanical Multimodal Time Series via Self-Supervised Cross-Modal Reconstruction,Jensen2026Reconstruction,§5.1.2、表 6 与 7，阈值更新与二元检测,https://arxiv.org/abs/2609.16314
+2609.38980,2,SCORE-LM: State-Space Radar Representations with Language Models for Fault Diagnosis,,待核题摘和版本,https://arxiv.org/abs/2609.38980
+2611.15051,1|2,A Time-Frequency-Condition Multimodal Fusion Foundation Model for Universal Rotating-Machinery Fault Diagnosis under Multi-Element Heterogeneous Scenarios,arXiv2611.15051,待核题摘和版本,https://arxiv.org/abs/2611.15051
+2612.18241,2,A Cycle-Consistent Generative Meta Learning Model Using Limited Data for Intelligent Fault Diagnosis,,待核题摘和版本,https://arxiv.org/abs/2612.18241
+2612.24409,1,PhysFD: Synthesizing Signals from Physics for Fault Diagnosis Foundation Models,,待核题摘和版本,https://arxiv.org/abs/2612.24409

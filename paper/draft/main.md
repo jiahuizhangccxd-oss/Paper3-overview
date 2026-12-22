@@ -1,12 +1,12 @@
 # 跨工况多模态机械故障诊断中的域泛化与测试时适应综述——模态差异、适应可靠性与跨阶段收益
 
 > 中文修订稿 · 第 1–8 章 · 2026-12-22  
-> [大纲 V1.1](../outline.md) · [参考文献库](../../references/references.bib) · [检索记录](../../literature/search_strategy.md) · [配对复算说明](../../literature/search_strategy.md#stage-4c) · [本轮核查](../../analysis/stage5a.md)  
+> [大纲 V1.1](../outline.md) · [参考文献库](../../references/references.bib) · [检索记录](../../literature/search_strategy.md) · [配对复算说明](../../literature/search_strategy.md#stage-4c) · [核心证据复核](../../analysis/stage5b.md)  
 > 本稿采用方括号引文键。数据库检索与全文复筛仍在进行，图 2 和最终纳入统计暂留至筛选完成。
 
 ## 摘要
 
-机械设备换速或变载后，增加传感器、改进源域训练和利用无标签目标数据都可能改变诊断性能。三者各自贡献多少，取决于实验中保留了哪些对照。本文对跨工况多模态机械故障诊断开展批判性综述，按物理输入、目标数据访问权限和预测时点核查实验协议，在研究内部复算配对差值。在四项电机留一转速试验中，独立振动模型的平均准确率均高于声学模型。加入声学特征并拼接后，相对振动模型的准确率变化却从下降 9.00 到提高 7.85 个百分点不等。在一项电流与振动联合诊断试验中，利用每个留出工况的前 24 个无标签窗口校准特征后，其余相同窗口上的四工况平均宏 F1 从 90.90 提高到 96.44。该结果支持部署初期校准，尚不能说明持续更新能降低各类故障的漏报率。单通道轴承实验还表明，适应后得分较高的模型从更新中获得的增益可能更小。专门的多模态域泛化训练能否稳定提高后续适应收益仍待验证。本文提出在同一目标流上配对比较不同输入与训练起点下的冻结和适应预测，逐类追踪正常误报、故障漏报及故障间错分。
+机械设备换速或变载后，增加传感器、改进源域训练和利用无标签目标数据都可能改变诊断性能。三者各自贡献多少，取决于实验中保留了哪些对照。本文对跨工况多模态机械故障诊断开展批判性综述，按物理输入、目标数据访问权限和预测时点核查实验协议，在研究内部复算配对差值。在四项电机留一转速试验中，独立振动模型的平均准确率均高于声学模型。加入声学特征并拼接后，相对振动模型的准确率变化却从下降 9.00 到提高 7.85 个百分点不等。在一项电流与振动联合诊断试验中，利用每个留出工况的前 24 个无标签窗口校准特征后，其余相同窗口上的四工况平均宏 F1 从 90.90 提高到 96.44。分工况复算显示，只有一个工况获益。另按随机抽取 24 窗的方案校准时，四工况平均漏报率下降 6.97 个百分点，其中三个工况的平均漏报率却上升。单通道轴承实验还表明，适应后得分较高的模型从更新中获得的增益可能更小。专门的多模态域泛化训练能否稳定提高后续适应收益仍待验证。本文提出在同一目标流上配对比较不同输入与训练起点下的冻结和适应预测，逐类追踪正常误报、故障漏报及故障间错分。
 
 **关键词**　多模态故障诊断，变工况，域泛化，测试时适应，模态融合，逐类召回率
 
@@ -14,7 +14,7 @@
 
 **Domain Generalization and Test-Time Adaptation for Multimodal Machinery Fault Diagnosis under Changing Operating Conditions: A Review of Modality Differences, Adaptation Reliability, and Joint Effects**
 
-When speed or load changes, a diagnostic system may benefit from an additional sensor, a different source training strategy, or access to unlabeled target data. This critical review examines which comparisons can distinguish these contributions in multimodal machinery fault diagnosis. We reconstruct within-study contrasts after checking physical inputs, access to target data, and prediction timing. Across four leave-one-speed-out motor tasks, vibration alone consistently yielded higher mean accuracy than sound alone. Yet adding acoustic features by concatenation changed accuracy relative to vibration alone by −9.00 to +7.85 percentage points. In a current–vibration bearing study, feature calibration using the first 24 unlabeled windows of each held-out condition increased mean macro-F1 across four conditions from 90.90 to 96.44 on identical remaining windows. This result supports initial calibration but leaves open whether continual updates reduce missed detections for each fault type. A single-channel bearing benchmark further shows that a higher score after adaptation can coincide with a smaller gain from updating. Whether multimodal domain generalization consistently improves subsequent adaptation gains remains unresolved. We propose pairing frozen and adapted predictions on the same target stream across sensor configurations and source training regimes, distinguishing false alarms, missed detections, and confusion between fault types.
+When speed or load changes, a diagnostic system may benefit from an additional sensor, a different source training strategy, or access to unlabeled target data. This critical review examines which comparisons can distinguish these contributions in multimodal machinery fault diagnosis. We reconstruct within-study contrasts after checking physical inputs, access to target data, and prediction timing. Across four leave-one-speed-out motor tasks, vibration alone consistently yielded higher mean accuracy than sound alone. Yet adding acoustic features by concatenation changed accuracy relative to vibration alone by −9.00 to +7.85 percentage points. In a current–vibration bearing study, feature calibration using the first 24 unlabeled windows of each held-out condition increased mean macro-F1 across four conditions from 90.90 to 96.44 on identical remaining windows. Only one of the four conditions improved. In a separate analysis with 24 randomly sampled calibration windows, the mean missed-fault rate fell by 6.97 percentage points across conditions, yet rose in three of them. A single-channel bearing benchmark further shows that a higher score after adaptation can coincide with a smaller gain from updating. Whether multimodal domain generalization consistently improves subsequent adaptation gains remains unresolved. We propose pairing frozen and adapted predictions on the same target stream across sensor configurations and source training regimes, distinguishing false alarms, missed detections, and confusion between fault types.
 
 **Keywords**　multimodal fault diagnosis, varying operating conditions, domain generalization, test-time adaptation, multimodal fusion, class-wise recall
 
@@ -71,7 +71,7 @@ Dong 等已将多模态适应、泛化和测试时的模态可靠性纳入同一
 
 本文以实验对照为单位开展批判性综述。检索以 2020 年以来的工作为主，向前追溯影响任务定义和评价协议的早期研究。检索词分为四组，分别覆盖机械故障诊断、物理传感器与融合、域泛化及测试时适应。对于题名和摘要只描述算法、实际使用的传感器仅见于实验部分的工作，另设不强制出现模态词的检索式。有关训练机制的通用多模态研究通过追引补充，单独标明其原始应用领域。
 
-截至 2026 年 12 月 22 日，已通过定向检索、IEEE Xplore 和 arXiv 全文索引识别候选工作，并通过出版商页面、机构库与公开实现复核部分协议。前期按工作去重得到 121 项候选，含待核论文、边界案例和背景材料。此后 IEEE Xplore 两条扩展式分别命中 284 和 27 条，按文献编号去重并限于 2020 年以来，保留 299 个编号，其中包含前次联合式的全部 40 个编号。扩展结果尚未完成跨来源归并和筛选。Web of Science 与 Scopus 暂未取得可核验的结果集。两轮统计的单位不同，均不代表最终纳入量。检索式、结果位置与处理进度见[检索日志](../../literature/search_strategy.md#stage-5a)和[编号表](../../tables/stage5a_ieee.csv)。
+截至 2026 年 12 月 22 日，已通过定向检索、IEEE Xplore 和 arXiv 全文索引识别候选工作，并通过出版商页面、机构库与公开实现复核部分协议。前期按工作去重得到 121 项候选，含待核论文、边界案例和背景材料。此后 IEEE Xplore 两条扩展式分别命中 284 和 27 条，按文献编号去重并限于 2020 年以来，保留 299 个编号，其中包含前次联合式的全部 40 个编号。本轮逐项核对了这些编号的题名、作者与刊源，并查阅适应检索式在时间窗内的全部 19 项摘要。另以四组检索式追查 arXiv 全文片段，按编号识别 43 项，其中 5 项早于主窗。各批次可能重叠，尚未完成跨来源归并和筛选。Web of Science 与 Scopus 暂未取得可核验的结果集。各批统计均不代表最终纳入量。检索式、结果位置与处理进度见[检索日志](../../literature/search_strategy.md#stage-5b)、[IEEE 题录](../../tables/stage5b_ieee.csv)和[arXiv 记录](../../tables/stage5b_arxiv.csv)。
 
 初筛先核对设备、诊断任务与工况划分。全文复筛重点核查传感器配置、进入模型的实际通道、训练和验证可用的数据、测试顺序与更新预算。论文按 DOI、预印本编号、题名和作者关联，同一工作只计一次。同一工作采用多种实验协议时，分别提取结果。作者稿与发表版并存时，数值对应实际查阅的版本。公开代码仅用于说明所查版本的执行路径。未核实的运行配置保留为未知。当前为单人辅助筛选，尚未实施独立双人复筛。
 
@@ -114,7 +114,7 @@ Dong 等已将多模态适应、泛化和测试时的模态可靠性纳入同一
 | 研究问题 | 已可核查的比较 | 尚需补齐的观测 |
 | --- | --- | --- |
 | RQ1　模态差异 | 声振模型可按留出转速比较独立表现和拼接收益（表 3b），对逐类问题仅属部分证据 | 保持源模型不变，配对同一故障跨工况的两路召回率 |
-| RQ2　适应可靠性 | 电流与振动模型有同一评分集上的初始校准对照（§6.3），对持续更新仅属部分证据 | 逐批保存冻结与更新路径的同窗预测，区分告警和故障类型错误 |
+| RQ2　适应可靠性 | 电流与振动模型在同一评分集上可比较校准前后的故障合并漏报率（§6.3），对持续更新仅属部分证据 | 逐批保存冻结与更新路径的同窗预测，区分告警和故障类型错误 |
 | RQ3　跨阶段收益 | 单通道轴承可重建两种起点的适应增益（表 6b），属相邻证据 | 在同一多物理输入上，以专门域泛化和常规训练分别配对冻结与同一适应器 |
 
 ## 3 工况变化与模态异质性
@@ -303,6 +303,8 @@ Zhu 等的 TFCTA 将时频一致性与实例感知的批重归一化结合 [@Zhu
 
 Han 等的 MCCDA 也将目标样本的可信度评估用于记忆更新和在线优化 [@Han2026MCCDA, 摘要]。要判断筛选是否使某类故障长期得不到更新机会，需将每类到达数、写入记忆的数量和后续识别结果按时间对应。仅有筛选机制的描述，还无法判断哪些类别受到保护。
 
+不同筛选方法对类别构成的假设也不同。Mou 的 EATA-Prior 约束所选样本的平均预测分布，使其接近均衡的源域类别先验。作者报告在 SEU 与 PHM2009 的五项齿轮箱任务上，宏 F1 均高于 EATA，并指出先验变化会限制方法的适用性 [@Mou2026Prior, 摘要]。这里比较了两种更新规则。若生产中正常样本远多于故障样本，仍须加入冻结参照，并将真实类别比例、入选比例与误报率一并报告。另一类方法使用少样本适配器和持续积累的目标数据 [@Chen2025CDODF, 摘要]。在确认少量标签来自哪个域、在何时可用之前，不能将它与无标签逐批更新等同。
+
 若目的是避免错误告警，回退规则必须在发出诊断前做出选择。对于有独立分类头的声振模型，可以记录当前预测熵、两路预测分歧及其随时间的变化。分歧只能表明两路判断不同。要确定应信任哪一路，还需验证选择器在不同工况和故障下的表现。若编码器没有可独立解释的类别输出，则应先说明分支评分如何获得，避免把注意力权重直接当作正确概率。
 
 本文建议在同一检查点和目标流上同时运行冻结、始终更新与选择性更新三条路径。若还允许回退到冻结输出，应另设仅改变输出选择、保持更新历史一致的对照。阈值在接触目标真值前确定，记录更新比例、回退比例、实际交付诊断的比例与延迟。这样才能判断改善来自减少有害更新、临时改用另一项预测，还是减少了参与评分的困难样本。
@@ -329,6 +331,8 @@ Wang 等在 20、30、15 和 40 N·m 四个负载上评价电机诊断。前两�
 仅使用在线库时，36 个场景有 22 个获益，中位数为 +0.50 个百分点，平均值却为 −10.86 个百分点。原因在于动态偏心的 12 个场景全部退化，平均损失远大于另外两组的收益。加入离线样本回放后，全部 36 个场景的平均准确率均高于各自的冻结值，增益中位数为 +2.50 个百分点。由此可以判断，是否允许访问离线样本会改变这组实验的部署结论。表中尚无逐次配对预测，不能由 36 个正向均值推断每次运行、每个真实类别都获益。
 
 按负载是否在训练中出现重新分组，差异仍然存在。对先到达的未知负载（20、30 N·m）和后到达的已知负载（15、40 N·m），仅用在线库时各有 11/18 个场景获益，平均准确率分别变化 −8.42 和 −13.30 个百分点。完整回放在两组各有 18/18 个场景获益，平均提高 5.67 和 1.69 个百分点 [@Wang2026Replay, 表 I]。两组获益场景数相同，平均变化幅度却不同。负载是否已知与到达顺序同时变化，无法据此判断后半段收益较小究竟源于负载差异还是先前更新的累积影响。
+
+同一研究还可能出现总分提高、某类故障所在的整条流得分下降。Liu 等在电机试验中以离线 SupCon 模型初始化六种在线比较方法 [@Liu2026CGSA, 表 IV、图 5 及比较方法说明]。按原表均值复算，Tent-Full、CoTTA、DPLOT 和 SURGEON 的总准确率提高了 1.8 至 2.1 个百分点，轴承滚珠故障场景却下降了 5.3 至 6.0 个百分点。以更新全部参数的 Tent-Full 为例，电压不平衡、静态偏心和滚珠故障三条流的变化依次为 +5.5、+6.1 和 −5.9 个百分点。滚珠故障流在第二段负载下的准确率从 79.3% 降至 53.1%。该段横跨故障注入时点，26.2 个百分点的降幅不能直接归给滚珠故障召回率。原文交代了同步采集的八路信号，但未逐列标明电机模型使用的六路输入。本例用于说明场景差异，不能据此归因到某一传感器。
 
 ### 6.2 整段得分能在多大程度上约束逐类损失
 
@@ -359,6 +363,22 @@ $$
 
 对于部署初期的一次性校准，首先要对齐参与评分的窗口。Bian 等在每个留出工况的 480 窗中，按记录编号轮流取三只轴承的数据，用前 24 窗的无标签特征估计均值和标准差，保持全输入分类器权重不变。在余下同一批 456 窗上，四个工况的平均宏 F1 从 90.90 提高到 96.44，增加 5.54 点，改善主要来自留出 900 r/min 的试验 [@Bian2026Acquisition, §5.6，图 7]。第 4 章的 91.08 包含了校准所用的窗口，不能充当这里的基线。该顺序模拟多台设备共同校准，既未测量前 24 窗内的告警质量，也未提供单台设备连续更新时的逐类损益。
 
+**案例对照　电流与振动联合诊断中两种初始校准方案的分工况变化**
+
+| 留出工况 | 顺序校准宏 F1 变化 | 随机校准宏 F1 变化 | 随机校准漏报率变化（百分点） | 漏报率上升的重复数 |
+| --- | ---: | ---: | ---: | ---: |
+| N09_M07_F10 | +26.52 | +22.48 | −33.28 | 0/25 |
+| N15_M01_F10 | −0.44 | −3.77 | +2.06 | 22/25 |
+| N15_M07_F04 | −0.22 | −2.45 | +0.92 | 17/25 |
+| N15_M07_F10 | −3.70 | −2.39 | +2.40 | 22/25 |
+| 四工况等权均值或合计 | +5.54 | +3.47 | −6.97 | 61/100 |
+
+表中差值均为校准后减校准前，宏 F1 按 0–100 标度计。顺序列取自图 7 对应的全输入模型。随机列由本文复算同一论文[补充材料中的独立探索试验](../../analysis/stage5b.md#轴承校准与漏报) [@Bian2026Acquisition, 补充材料 S1]。每次从同一工况随机抽取 24 窗，其余 456 窗同时用于两种策略的评分。源端决策参数保持不变，两条路径在全部重复中均对每个评分窗口启用振动确认。漏报率的分母为评分集中真实的内圈和外圈故障窗口总数，分子为其中被判为正常的窗口数。先对每次配对计算差值，再在工况内取均值。
+
+这组结果说明，平均改善可以集中在一个工况。随机校准后，900 r/min 工况漏报率的大幅下降抵消了其余三个工况的上升。将随机校准窗口增至 48 和 96 个，三个工况的平均漏报率仍上升。各次抽样重复使用同一批记录，校准窗与评分窗也可能来自同一条记录。在三种预算共 300 组配对中，按归档精度未观察到同一对内宏 F1 与漏报率同时上升。总体获益与局部受损在这里发生于不同工况之间。现有结果不能区分内圈和外圈各自的漏报变化，也不能替代连续运行时的逐批评价。
+
+对动态告警阈值也要核对比较对象。Jensen 等在 KAIST 旋转机械试验中使用振动、温度和电流，留出 2 和 4 N·m 时报告的二元检测召回率为 99.72% [@Jensen2026Reconstruction, §5.1.2、表 6–7]。表 7 消融的是重构损失。要确定阈值更新本身减少了多少漏报，还需固定重构模型和目标流，对照固定阈值与动态阈值的告警记录。
+
 Simhaa 公开的 FD 轴承实验提供了分离这几种影响的机会 [@Simhaa2026Hidden]。本文固定单通道输入、卷积网络、源域标准化和常规训练起点，在同一方向与种子内比较冻结、仅采用当前批 BN 统计量和 Tent 三种规则。除随机打乱与按类连续外，实验还按类别用 Dirichlet 分布把样本分配到 20 个依次出现的区段，再打乱各段内部顺序。较小的浓度参数 $\alpha$ 使每一类更倾向于集中在少数区段。真实标签用于离线编排和最终评分，所选更新规则不读取标签。四种顺序均由实验构造。
 
 **表 5b　常规训练起点下，流顺序与两步比较的结果**
@@ -374,7 +394,7 @@ Simhaa 公开的 FD 轴承实验提供了分离这几种影响的机会 [@Simhaa
 
 随机打乱时，Tent 相对冻结提高 21.77 点，其中仅更换 BN 统计量就提高了 21.37 点。在相同批统计规则下继续更新仿射参数，平均只多出 0.40 点。按类连续时，尚未引入梯度更新，宏平均 F1 已比冻结低 36.38 点。两种顺序之间 Tent 增益相差 58.54 点，表明在这组实验中，即使固定更新算法，样本如何组成批次也足以改变适应收益的方向。将整段损失全部归因于熵最小化会忽略当前批统计量这一共同变化。
 
-**对 RQ2 的回答。** 现有对照能够定位哪些故障注入场景和流顺序容易出现损失，并能在特定计分条件下确认动态偏心召回下降的下界。对于多物理模态、混合类别的机械诊断流，尚未从已核查的配对结果中确定整体改善时究竟哪些真实类别受损。表 5a 按场景汇总，表 5b 按迁移方向汇总，两者都不能代替逐类预测。要判断这种损害能否提前避免，还应按第 5 章的规则区分本批输出与后续更新，并在工况切换处记录损失何时出现、原工况再现时是否恢复。
+**对 RQ2 的回答。** 电流与振动的同窗比较表明，初始校准可降低跨工况平均漏报率，同时增加部分工况的漏报。在线更新对照能够定位哪些故障注入场景和流顺序容易出现损失，并能在特定计分条件下确认动态偏心召回下降的下界。对于多物理模态、混合类别的机械诊断流，尚未从已核查的配对结果中确定整体改善时究竟哪些真实类别受损。表 5a 按场景汇总，表 5b 按迁移方向汇总，两者都不能代替逐类预测。要判断这种损害能否提前避免，还应按第 5 章的规则区分本批输出与后续更新，并在工况切换处记录损失何时出现、原工况再现时是否恢复。
 
 ### 6.4 源域训练改变了适应后的得分，还是改变了适应收益
 
@@ -434,6 +454,16 @@ $$
 表中“未配对”指所列材料未提供可与本行其他结果直接匹配的数值。“常规”按各项研究的参照定义，去掉一个源端组件的模型也可能保留其他专门训练设计。各行的另一训练起点包含不同类型的干预，只有前两行确认以声振联合输入评价多模态泛化。MOOSA 用作读表后的比较实例，未将其在该表中的排名用作选模规则。
 
 训练端的对照尤其容易和部署端的对照混淆。以 Dong 等的结果为例，三源留一与单源迁移中 MOOSA 的平均优势相差 3.47 个百分点。两组均采用冻结推理，源域组成、方向集合也随之变化。甚至只看同一个目标域 D1，分别从 D2、D3 和 D4 迁移时，MOOSA 相对 ERM 的准确率差依次为 +5.92、+5.25 和 −3.33 个百分点 [@Dong2026MMDGBench, 表 10]。若用其中一个方向的冻结得分去扣减另一个方向的适应得分，源域选择造成的差异也会进入所谓的适应收益。
+
+**缺一项结果时，准确率上限有时仍能限定交互差的方向。** 若常规训练起点的适应准确率 $T_0$ 未报告，但相同的适应规则可用于该起点，则按百分数计，$0\leq T_0\leq100$。因此
+
+$$
+(T_1-F_1)-(100-F_0)\leq I\leq(T_1-F_1)+F_0.
+$$
+
+以 Wang 等表 I 中 30 N·m、在 70% 处注入电压不平衡的场景为例，常规多层感知机的冻结准确率已达 99.8%，最多还能提高 0.2 个百分点。DANN 起点从 87.1% 提高到双库回放后的 99.9%，增益为 12.8 个百分点 [@Wang2026Replay]。按显示均值计算，即使常规模型更新后达到满分，两种增益仍至少相差 12.6 个百分点。但两种冻结模型本来就相差 12.7 个百分点，较大的更新收益主要弥补了初始差距。常规模型更新后仍有可能取得更高的最终准确率。
+
+在 36 个场景中，两种更新方案分别有相同的 5 个场景满足上述下界大于零，其余 31 个场景无法由此确定符号。[分场景复算](../../analysis/stage5b.md#缺失对照与准确率上限)只限制给定参照下的均值范围。它没有补出缺失的实验，也无法排除模型结构、数据权限及初始性能的影响。若同一更新规则不能移植到常规模型，该交互差便没有对应的实验解释。
 
 另一类研究把源端表征设计与在线规则配套使用。PADG 将源端原型学习与类别不均衡条件下的目标流适应结合起来 [@Wang2026PADG]。现有预览尚不足以核实各组推理输入及完整消融。SGTA 的[公开测试入口](https://github.com/CHAOZHAO-1/SGTA/blob/49944eb5f40bff1d0f50962800534db4697e240f/SGTA_Testing.py#L184-L210)则可以确认常规测试与在线测试调用的是同一个专门训练起点。前者受全文可得性限制，后者可指明所查程序具体缺少哪条比较路径。这两种情况都应保留进一步核查的可能。
 
@@ -526,6 +556,6 @@ $$
 
 **模态选择取决于要识别的故障和使用信号的方式。** 电机实验表明，独立模型的准确率排序与融合模型的遮挡敏感性可以相反，即使单模态总体排名稳定，简单融合的收益也会随任务改变。要据此决定某类故障在换速后应优先依赖哪一路信号，仍需固定模型、同类跨工况的配对预测。
 
-**在线适应的可靠性取决于损失出现在哪里。** 电流与振动联合诊断已有无标签初始校准改善整体得分的实例。进入连续运行后，还需分开考察目标流顺序、历史样本访问权限与各组件的更新频率。特定注入场景的总分可以约束故障召回损失，却不能普遍恢复各类错误的去向。判断更新是否值得启用，应把总体改善与关键故障的漏报、正常误报和诊断时延放在同一组记录上评价。
+**在线适应的可靠性取决于损失出现在哪里。** 电流与振动联合诊断中，无标签初始校准降低了跨工况平均漏报率，却使三个工况各自的平均漏报率上升。进入连续运行后，还需分开考察目标流顺序、历史样本访问权限与各组件的更新频率。特定注入场景的总分可以约束故障召回损失，却不能普遍恢复各类错误的去向。判断更新是否值得启用，应把总体改善与关键故障的漏报、正常误报和诊断时延放在同一组记录上评价。
 
 **源域训练的优势与后续适应的优势需要分别检验。** 单通道轴承实验显示，更换训练起点后，同一规则的平均收益可以由正转负。对于跨工况多模态机械诊断，仍需将两种训练起点、相同适应器与同一目标流配齐，才能判断这种变化能否重复出现。对实际系统而言，最有用的证据是能够追溯到同一次故障的诊断记录，从中辨认哪一路观测提供了信息、哪一阶段纠正了错误，以及哪些错误在更新后仍然存在。

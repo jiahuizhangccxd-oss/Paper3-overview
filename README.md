@@ -8,7 +8,8 @@
 
 | 文档 | 用途 |
 | --- | --- |
-| [Stage 5A 八章中文修订稿](paper/draft/main.md) | [中文摘要](paper/draft/main.md#摘要)及[英文摘要](paper/draft/main.md#abstract)、关键词与全文 |
+| [Stage 5B 八章中文修订稿](paper/draft/main.md) | [中文摘要](paper/draft/main.md#摘要)及[英文摘要](paper/draft/main.md#abstract)、关键词与全文 |
+| [Stage 5B 核心证据与复算](analysis/stage5b.md) | [IEEE 题录](tables/stage5b_ieee.csv)、[arXiv 线索](tables/stage5b_arxiv.csv)、[检索方法](literature/search_strategy.md#stage-5b)和[复算脚本](analysis/reproduce_stage5b.py) |
 | [Stage 5A 全文审稿与修订](analysis/stage5a.md) | 三个问题的证据边界、逐章修改、期刊适配与下一轮优先项 |
 | [IEEE X02、X03 编号表](tables/stage5a_ieee.csv) | [检索日志](literature/search_strategy.md#stage-5a)及[复算脚本](analysis/reproduce_stage5a.py)，含两条扩展式的位次和当前核对状态 |
 | [第 7 章](paper/draft/main.md#7-源域训练如何改变部署收益)与[第 8 章](paper/draft/main.md#8-讨论研究建议与结论) | 表 6 对照训练起点与适应收益，表 7 按同一目标流组织三个研究问题。[证据记录](literature/search_strategy.md#stage-4c)及[复算脚本](analysis/reproduce_stage4c.py) |
@@ -36,7 +37,9 @@
 
 ## 当前进度
 
-**Stage 5A 已完成首轮全文审查，建议大修后再投。** [修订稿](paper/draft/main.md)沿用大纲 V1.1，增加电流与振动的同窗校准对照、负载分组及适应收益反转的敏感性检查。IEEE 两条扩展式保留 299 个窗内编号，其中 243 个仍待补齐题名。Web of Science 与 Scopus 未取得可核验结果集，图 2 和最终纳入数暂缺。[下一轮优先项](analysis/stage5a.md#下一轮核查顺序)
+**Stage 5B 已完成本轮补检与核心证据复核。** [修订稿](paper/draft/main.md)第 6 章区分两种无标签校准方案、跨工况漏报差异和电机故障场景变化，第 7 章讨论缺失一个对照时准确率上限能说明什么。已补齐 IEEE 窗内 243 个缺失题名。WoS 和 Scopus 结果集、全文复筛及最终流程图仍待完成。
+
+**Stage 5A 已完成首轮全文审查，建议大修后再投。** [当时版本](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/3f9e34d1659c1c72af41cc1bc425539e8f27d5a2/paper/draft/main.md)沿用大纲 V1.1，增加电流与振动的同窗校准对照、负载分组及适应收益反转的敏感性检查。IEEE 两条扩展式保留 299 个窗内编号，当时有 243 个待补齐题名。Web of Science 与 Scopus 未取得可核验结果集，图 2 和最终纳入数暂缺。[下一轮优先项](analysis/stage5a.md#下一轮核查顺序)
 
 **Stage 4C 已完成八章中文初稿和中英文摘要、关键词。** [当时版本](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/c2d4d74c802554798fd440a8e842cffbd7f899de/paper/draft/main.md)沿用大纲 V1.1。第 7 章分别讨论多模态机械研究、单通道轴承配对结果及跨领域参照，第 8 章统一讨论模态选择、类别损失和更新收益。图 2 与最终纳入统计仍待数据库补检和全文复筛。
 
@@ -50,7 +53,7 @@
 
 **Stage 3B 原始检索快照。** IEEE Xplore 首次命中 40 条，已核前 25 条摘要与 DOI。后 15 条因分页错误未取得。Web of Science 和 Scopus 尚无结果。公开全文索引另获 23 项 arXiv 工作。与原候选合并去重后，筛选表共 107 项，9 项优先复核、24 项待查、67 项方法或边界参照、7 项综述。以上为阶段性筛选，不能作正式纳入统计。
 
-Stage 3C 后另追引 1 篇音视频方法论文说明梯度调制，未计入机械研究的筛选批次。Stage 5A 加入 4 项工作和 5 行协议后，矩阵现含 75 项研究及方法参考、90 行协议，题录库另含 14 篇综述，共 89 条。题录、协议与正式纳入数分别统计。详见[核查记录](literature/search_strategy.md#stage-5a)。
+Stage 3C 后另追引 1 篇音视频方法论文说明梯度调制，未计入机械研究的筛选批次。Stage 5B 新增 2 项工作和 4 行协议后，矩阵现含 77 项研究及方法参考、94 行协议，题录库另含 14 篇综述，共 91 条。题录、协议与正式纳入数分别统计。详见[核查记录](literature/search_strategy.md#stage-5b)。
 
 ### 前轮基线
 

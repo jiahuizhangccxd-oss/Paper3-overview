@@ -526,3 +526,56 @@ IEEE Xplore 的 Command Search 使用 All Metadata，沿用 Stage 3B 的两式�
 [Wang 等表 I](https://arxiv.org/html/2605.22028v1)用[原逐场景差值](../tables/stage2b_comparisons.csv)按 UC、KC 分组，先在场景内减冻结 DANN，再对 18 个场景等权平均。C09 沿用 Stage 4C 的 720 个单元。分别判断两个起点的平均收益是否严格异号、终点差与交互差是否严格异号，再按相同的顺序、方向和规则取交集。逐方向计数及 0.5、1、2 点阈值均为事后分析。
 
 运行 `python3 analysis/reproduce_stage5a.py` 核查检索位置、年份、A16 分组和 C09 交叉计数。追加 Stage 4C 所列固定版本的 `tta.csv` 路径可从原始单元重算四项差值，两种入口本轮均通过。G01 直接核对论文显示值，未取得逐窗预测。此脚本不重新访问数据库或运行模型。
+
+## Stage 5B
+
+2026-12-22 · [分析与复算](../analysis/stage5b.md) · [IEEE 逐项登记](../tables/stage5b_ieee.csv) · [arXiv 逐项登记](../tables/stage5b_arxiv.csv)
+
+### 数据库与核对层次
+
+本轮沿用 [Stage 5A](#stage-5a) 的 X02、X03 式和时间窗。重新打开原结果页，按文献号、显示年份和位次逐条核对，X02 为 284/284，X03 为 27/27。原生导出需要个人登录，改从公开页面提取题名、作者和刊源。新增窗内题名 243 条，另补一个 2019 年窗外题名。共 308 个编号有题名，其中 299 个窗内、9 个窗外。归一化题名将英文转小写并移去非英数字，308 个题名均不同。已有 40 个 X01b 编号和另外 5 个旧题名关联，尚未做完跨库版本去重。Stage 5A 原表保留不改。
+
+IEEE 表中 67 项有 DOI，其中 40 项沿用 X01b，16 项从 X03 原始摘要页补齐或核对（另 3 项与 X01b 重合），11 项按题名在公开题录中交叉查找。DOI 比对忽略大小写。未确认字段留空。补查 11427594 详情页时返回 HTTP 420，沿用前轮记录。Web of Science 仍显示 Clarivate 登录页，Scopus Advanced Search 重载后仍显示 Site Unavailable。W、S 式未取得结果集，命中量均未知。
+
+| 队列 | 数量 | 处理依据 |
+| --- | ---: | --- |
+| A | 12 | X03 本轮查 IEEE 摘要，适应方法或待查对照，含已读作者稿的记录 |
+| B | 7 | X03 本轮查 IEEE 摘要，少量目标标签、检测或任务边界参照 |
+| P | 37 | 其余 X01b 本轮不重复评级，沿用原表判据 |
+| Q | 16 | X02 其余记录中优先词命中，已有部分题录回查，含任务边界 |
+| T | 227 | X02 其余记录未命中优先词，保留待查摘要 |
+| Y | 9 | 早于主窗，保留检索轨迹 |
+
+队列只表示这张表的处理路径，独立于矩阵中 P、B 等证据等级。先按年份，再按 X03、X01b、题名规则依序赋值，每个编号只落入一个队列。Q 使用下式，不区分大小写。缺少关键词无法排除论文在实验节使用多种信号。
+
+```text
+adaptation|online |deploy|multi[- ]?modal|multi[- ]?sensor|sensor fusion|source[- ]?free|test[- ]?time|multi[- ]?channel|multi[- ]?signal|cross[- ]?modal|acoustic|vibro|sensor heterogeneous
+```
+
+### 全文索引与追引
+
+以下四组检索分别请求最多 24 条 arXiv 全文片段结果，单次文本预算 8 900 tokens。仅登记实际返回文本中可识别的编号，按检索顺序记为 1–4，组内分别为 12、18、18、8 个编号，合并得 43 个。5 个早于 2020 年。片段检索按相关性返回，不能作为数据库全量统计。prior_hint 仅表示与旧表编号或归一化题名匹配，版本和正式纳入另判。
+
+```text
+"fault diagnosis" "test-time adaptation" "multimodal" (motor OR bearing OR gearbox)
+"fault diagnosis" "test-time adaptation" "domain generalization" machinery
+"fault diagnosis" "test-time adaptation" "vibration" "current" motor
+"fault diagnosis" "online adaptation" "vibration" "acoustic" machinery
+```
+
+另用中英文网页检索追查全文、出版版本、数据说明和代码。代表式如下。上述批次和定向网页追查分别统计。
+
+```text
+"test-time adaptation" "multimodal" fault diagnosis vibration acoustic motor gearbox bearing test time fusion dataset 2026
+"多模态" "测试时自适应" 轴承 电机 变工况 声振 故障诊断 测试时间自适应 在线
+"test-time adaptation" "Paderborn" "motor current" vibration fault diagnosis Paderborn PU unsupervised TTA test time normalization
+"MCC5" "test-time" motor dataset adaptation github fault diagnosis "MCC5-THU" input channels 6 acceleration
+"online adaptation" "MCC5-THU Motor" "current" dataset label MCC5 fault diagnosis github classifier input three-phase vibration test time adaptation
+"adaptive generalization" Chao Zhao SGTA fault diagnosis source github TTA PDF ablation dynamic environments TTA prototype
+```
+
+重点核查三条路径。其一从 [G01 正文与附件](https://pmc.ncbi.nlm.nih.gov/articles/PMC13517865/)按输入通道、校准索引、漏报定义、确认启用率和测试集合复算。其二回查 [A18 表 IV](https://arxiv.org/pdf/2608.21302#page=7)和 [A16 表 I](https://arxiv.org/html/2605.22028v1)，保留场景与类别的区别。其三查阅 [KAIST 动态阈值](https://arxiv.org/pdf/2609.16314#page=12)、[目标微调 §3.6.1](https://arxiv.org/pdf/2508.07536#page=6)、[电流与振动目标微调](https://arxiv.org/pdf/2502.17524#page=7)和[声振迁移](https://arxiv.org/pdf/2310.14796)，将二元告警和目标微调单独列为参照。
+
+### 记录与后续
+
+矩阵新增 G01-random 和 A18-motor-SupCon 两行协议，另增 H01、H02 两篇摘要级候选。A18 期刊 DOI 写入 IEEE 表，数据仍指向所读作者稿。公开补充表验证不涉及重新训练或重发原始附件。共 77 个矩阵工作、94 行协议和 91 条题录。仍需补两库、核查 Q 和 T 的题摘、关联版本并记录全文取回及排除原因，暂不输出最终纳入数、图 2 或缺失对照在全领域的占比。
