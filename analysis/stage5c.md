@@ -92,4 +92,7 @@ python3 analysis/reproduce_stage5c.py --s1 sup.zip --fd tta.csv
 | 本轮输入 | SHA-256 |
 | --- | --- |
 | S1 ZIP | `d8848aaa265e119ab1e5f2e8acc18ca408694d7a46707835556ecc995e62fb24` |
-| Part 6 tta.csv | `af5a0dec35e34574e4e39fc3ebe58dad0325adc50be6e3a564db5fa68c5a613b` |
+| Part 6 筛选子集，720 行数据及表头 | `af5a0dec35e34574e4e39fc3ebe58dad0325adc50be6e3a564db5fa68c5a613b` |
+| [Part 6 完整 tta.csv](https://github.com/Simhaatt/domain-adaption/blob/76b7f768d788e8085b267efd7c5a0ddbb9cee83b/results/part6/p6_streams/tta.csv)，39,600 行数据及表头 | `74454036da6b25cb0f2036eb158452dac946e975f3444a90797ea7a057089268` |
+
+**Stage 6B 校勘。** 原表把本轮实际读取的 720 行子集标成了上游文件。复算时可直接传入完整文件，脚本会筛出相同的配置。按固定提交回查，上游原文件的 Git blob 为 `4efba176697adda3747023a55ece85042a4de5dd`。两种输入得到的配对单元相同，88 行汇总与归档逐字节一致。种子、批量和适用范围的补充检查见[模拟审稿](stage6b.md)。

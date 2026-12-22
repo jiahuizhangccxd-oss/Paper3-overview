@@ -8,6 +8,7 @@
 
 | 文档 | 用途 |
 | --- | --- |
+| [Stage 6B 模拟审稿与修改清单](analysis/stage6b.md) | 五项质量判断、按严重程度排列的 13 项意见、验收条件及[种子与批量敏感性复核](analysis/reproduce_stage6b.py) |
 | [Stage 6A 八章中文修订稿](paper/draft/main.md) | [中文摘要](paper/draft/main.md#摘要)及[英文摘要](paper/draft/main.md#abstract)、关键词与全文 |
 | [Stage 6A 逐篇比较与独立贡献](literature/review_comparison.md) | [审查范围](literature/search_strategy.md#stage-6a)、[八章大纲](paper/outline.md)和[工况权重与流顺序复算](analysis/reproduce_stage6a.py) |
 | [Stage 5C 核心文献复筛](analysis/stage5c.md) | [逐项复筛表](tables/stage5c_review.csv)、[三项缺口定性](analysis/research_gaps.md)、[复筛方法](literature/search_strategy.md#stage-5c)和[配对复算](analysis/reproduce_stage5c.py) |
@@ -38,6 +39,8 @@
 | [参考文献库](references/references.bib) | 保存核对过的题录 |
 
 ## 当前进度
+
+**Stage 6B 模拟审稿建议大修后再评。** [审稿基线](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/8f05705f60f0aec0260cd5f8d7cf18d719e530c7/paper/draft/main.md)保持不变。优先处理题名与证据范围、候选筛选去向和单通道算例的重复性。在三种共有顺序、批量 16 下，三种子与五种子各有 12/60 组收益异号，只有 7 组重合。原四顺序 14/80 已复现。[报告](analysis/stage6b.md)列出不同分母的适用条件，并记录 [Stage 5C](analysis/stage5c.md) 的文件校验值标注修正。
 
 **Stage 6A 已完成创新性审查与八章论证重构。** [逐篇对照](literature/review_comparison.md)覆盖 18 篇综述，10 篇核到相关正文，8 篇核到摘要、图题或预览。主稿表 1 界定与既有综述的重叠，表 8 区分观察、部分支持与假设。第 6 章新增初始校准的工况权重分析，第 7 章跟踪同一迁移方向的四种流顺序。题录库 95 条，原始研究和方法矩阵仍为 77 项、94 行协议。正式数据库归并和全部候选筛选仍待完成。
 
