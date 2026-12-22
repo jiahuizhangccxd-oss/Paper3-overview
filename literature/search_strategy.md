@@ -579,3 +579,44 @@ adaptation|online |deploy|multi[- ]?modal|multi[- ]?sensor|sensor fusion|source[
 ### 记录与后续
 
 矩阵新增 G01-random 和 A18-motor-SupCon 两行协议，另增 H01、H02 两篇摘要级候选。A18 期刊 DOI 写入 IEEE 表，数据仍指向所读作者稿。公开补充表验证不涉及重新训练或重发原始附件。共 77 个矩阵工作、94 行协议和 91 条题录。仍需补两库、核查 Q 和 T 的题摘、关联版本并记录全文取回及排除原因，暂不输出最终纳入数、图 2 或缺失对照在全领域的占比。
+
+## Stage 5C
+
+2026-12-22 · [逐项复筛表](../tables/stage5c_review.csv) · [定性及复算结果](../analysis/stage5c.md) · [主稿表 8](../paper/draft/main.md#83-证据范围与不确定性)
+
+### 选择原则与核查范围
+
+以 Stage 5B 结束时的证据库为起点，定向选择能改变三个问题判断的研究。RQ1 取有独立训练、测试干预、分工况或逐类对照的工作。RQ2 优先同流冻结与适应、初始校准、错分与报警记录。RQ3 优先存在不同源端起点、冻结与适应消融、可复算输出或易被误读为完整四格的表。保留单通道、同物理多测点、检测和需要已知正常参照等边界案例，以核实它们能回答的范围。排除电池健康估计和非机械任务对核心结论的直接支撑。未纳入个人未发表实验。
+
+按工作标识去重，29 项共 32 组，D01 的两种源设置、A18 的两种设备、G01 的两种校准分别列行。28 项可对应文献矩阵，WENA 沿用 [IEEE 表](../tables/stage5b_ieee.csv)的 IEEE11703767，不新增正式纳入或题录。此次为问题导向抽查，未做第二名独立筛选者复核。下列数字不进入最终检索流程图。
+
+| 本轮可用材料 | 工作数 | 范围 |
+| --- | ---: | --- |
+| 全文 | 16 | A02、A15、C01、C02、D01、G01、A16、A17、A18、C05、C06、A23、A24、A25、E04、C09。核查实验设置和相应表图，按实际可得版本记录。G01 加查 S1，C09 通过作者稿镜像及固定版本结果交叉核查 |
+| 前轮全文记录 | 2 | A03 机构页可达但未重新取得 PDF，C07 正文未重新取得。沿用 [Stage 3B-2](../analysis/stage3b2.md)与存档提取，仅重算可核数字 |
+| 代码 | 3 | A20、C08、G02 仅对指定提交做静态检查，文件与行号见复筛表及报告 |
+| 摘要或预览 | 8 | PADG、A22、A26、G03、G04、H01、H02、WENA。含仅检得题录或前轮摘要的线索，待全文复审 |
+
+### 检索途径和判定
+
+按题名、DOI、arXiv 编号回查出版商、机构库、作者预印本、补充材料和 GitHub。为查找可补齐对照的公开版本，另执行以下通用网页检索。表内同行为同组查询，排序不作筛选标准。该过程不能替代 Web of Science 或 Scopus 的数据库导出。搜索片段只作定位线索，不据此认定全文缺项。
+
+| 组 | 查询 |
+| --- | --- |
+| 1 | `"PADG" prototype-guided domain generalization imbalance-aware UIDG-TTA ablation Hong Wang pdf target fault diagnosis github`、`"Robust machinery fault diagnosis via prototype-guided domain generalization" full text pdf filetype:pdf` |
+| 2 | `"Adaptive generalization" "SGTA" fault diagnosis pdf 116303 site:polimi.it OR site:sciencedirect.com OR site:researchgate.net OR site:hal.science`、`"SGTA" "PEM" "fault diagnosis" online ablation source Chao Zhao paper pdf supplementary github` |
+| 3 | `"DiagConTA" 85.88 91.10 SDUST pdf prototype site:edu.cn OR site:researchgate.net OR site:arxiv.org OR site:github.com`、`DiagConTA "prototype" fault diagnosis filetype:pdf Chen` |
+| 4 | `"ODFD" Wanying "Test-Time Adaptation" rotating machinery full manuscript data source prototype incremental pdf 3741562`、`"WENA" test time adaptation decoupling "diagnosis" WAVELET physical statistical shifts PDF Jingcheng Wen` |
+| 5 | `"Class-Prior-Constrained Online Adaptation" "EATA-Prior" SEU results pdf Mou machine TTA paper`、`"A Cross-Domain Online Diagnosis Framework" CDODF target label shots CLIP pdf repository github` |
+| 6 | `"credibility-guided" "test-time" MCCDA "motor" "fault" pdf code github multichannel real motor channels Pengyu Han`、`"dual-stage dynamic adaptation" rotating "IEEE" online changing speed Zeyi Liu pdf gearbox sensor data` |
+| 7 | `"Time-Frequency Consistency" "TFCTA" Online Machinery code pdf ablation full text github`、`"online adaptive fault diagnosis" "memory bank" Kangkai Wu test time adaptation ablation pdf github bearing data` |
+| 8 | `"fault diagnosis" "multimodal" "test-time adaptation" "vibration" mechanical motor bearing acoustic multiclass fault class recall online domain generalization 2026`、`"online adaptation" "multimodal" "bearing" "test-time" fault recognition acoustic current motor domain generalization 2026` |
+| 9 | `"MCC5-THU" "CGSA" source code github fault diagnosis Jiaming Liu motor channels adaptation dataset offline repo`、`"Replay-guided Test-time" Yakun Wang fault adaptation Github online motor 6 vibration current signals motor MCC5 github` |
+| 10 | `"STraTA-Factory" full text frequency detection adaptive data pdf`、`"online" "vibration" "acoustic" test time domain adaptation industrial mechanical fault condition "multimodal" 2026 classwise fusion test mechanical` |
+| 11 | `"A subspace collaborative continual" "fault diagnosis" filetype:pdf bearing online TTA ablation`、`"TARD" "test-time" "fault diagnosis" inference ablation 112135 sensor dataset model data source PDF` |
+
+复筛表的 `access` 表示本轮主要取证途径，`limit` 表示具体判断首先受到哪一种限制。“报告”指已核表图的粒度不足，“设计”指指定实验未形成所需成组对照，“协议”指输入、标签、时序或指标不同，“代码”限于所读实现，“获取”表示关键原文仍待取得。以上均不等于作者确认未实施。RQ2 先比相同评分样本，再区分宏观结果、工况、场景、真实类别和逐窗错误去向。
+
+`F0_T0_F1_T1` 固定按常规冻结、常规适应、另一训练起点冻结、该起点适应排列。有表示该角色在所列协议中可定位，含代码路径，不能单独证明可比性。缺表示所查对照未配齐，疑表示待核或汇总口径未匹配，异表示指标不兼容，横线表示未据此评价 RQ3。对只有一个起点的通用校准，按第一组列示。只有专门起点时按第二组列示。C09 的第二组为偏移增强，不能等同专门多模态 DG。
+
+复算采用公开汇总数与作者结果文件。记录共享比例、分段差、缺格范围和种子一致性为本文事后核查，不作为原作者报告或独立重复试验。输入版本、哈希与运行方式见[复算说明](../analysis/stage5c.md)。本轮不改动历史检索批次。

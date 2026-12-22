@@ -8,7 +8,8 @@
 
 | 文档 | 用途 |
 | --- | --- |
-| [Stage 5B 八章中文修订稿](paper/draft/main.md) | [中文摘要](paper/draft/main.md#摘要)及[英文摘要](paper/draft/main.md#abstract)、关键词与全文 |
+| [Stage 5C 八章中文修订稿](paper/draft/main.md) | [中文摘要](paper/draft/main.md#摘要)及[英文摘要](paper/draft/main.md#abstract)、关键词与全文 |
+| [Stage 5C 核心文献复筛](analysis/stage5c.md) | [逐项复筛表](tables/stage5c_review.csv)、[三项缺口定性](analysis/research_gaps.md)、[复筛方法](literature/search_strategy.md#stage-5c)和[配对复算](analysis/reproduce_stage5c.py) |
 | [Stage 5B 核心证据与复算](analysis/stage5b.md) | [IEEE 题录](tables/stage5b_ieee.csv)、[arXiv 线索](tables/stage5b_arxiv.csv)、[检索方法](literature/search_strategy.md#stage-5b)和[复算脚本](analysis/reproduce_stage5b.py) |
 | [Stage 5A 全文审稿与修订](analysis/stage5a.md) | 三个问题的证据边界、逐章修改、期刊适配与下一轮优先项 |
 | [IEEE X02、X03 编号表](tables/stage5a_ieee.csv) | [检索日志](literature/search_strategy.md#stage-5a)及[复算脚本](analysis/reproduce_stage5a.py)，含两条扩展式的位次和当前核对状态 |
@@ -37,7 +38,9 @@
 
 ## 当前进度
 
-**Stage 5B 已完成本轮补检与核心证据复核。** [修订稿](paper/draft/main.md)第 6 章区分两种无标签校准方案、跨工况漏报差异和电机故障场景变化，第 7 章讨论缺失一个对照时准确率上限能说明什么。已补齐 IEEE 窗内 243 个缺失题名。WoS 和 Scopus 结果集、全文复筛及最终流程图仍待完成。
+**Stage 5C 已完成本轮核心复筛。** [主稿表 8](paper/draft/main.md#83-证据范围与不确定性)按已证实结论、部分支持结论和待验证假设整理 RQ1–RQ3。[复筛表](tables/stage5c_review.csv)覆盖 29 项工作、32 组核查，16 项本轮核到全文。初始校准的工况漏报变化可以核算。持续更新的同流逐类损害及专门多模态 DG 的额外适应增益仍待验证。跨库检索、全部候选筛选和最终纳入统计尚未完成。
+
+**Stage 5B 完成补检与核心证据复核。** [修订稿](paper/draft/main.md)第 6 章区分两种无标签校准方案、跨工况漏报差异和电机故障场景变化，第 7 章讨论缺失一个对照时准确率上限能说明什么。已补齐 IEEE 窗内 243 个缺失题名。
 
 **Stage 5A 已完成首轮全文审查，建议大修后再投。** [当时版本](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/3f9e34d1659c1c72af41cc1bc425539e8f27d5a2/paper/draft/main.md)沿用大纲 V1.1，增加电流与振动的同窗校准对照、负载分组及适应收益反转的敏感性检查。IEEE 两条扩展式保留 299 个窗内编号，当时有 243 个待补齐题名。Web of Science 与 Scopus 未取得可核验结果集，图 2 和最终纳入数暂缺。[下一轮优先项](analysis/stage5a.md#下一轮核查顺序)
 
