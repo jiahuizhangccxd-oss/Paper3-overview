@@ -1,6 +1,6 @@
 # 综述大纲 V1.1
 
-2026-12-22 · Stage 6C · [Stage 6A 存档](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/afd08b23257ed190f2ae7702a36642cf34b0e6aa/paper/outline.md) · [Stage 3A 存档](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/701000a9ccafc5edebaf5b7aa15cc5b1802778e7/paper/outline.md) · [V1.0 原稿](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/b0204f15b6e5b0837077344222532629afac98b4/paper/outline.md) · [八章修订稿](draft/main.md) · [综述对照](../literature/review_comparison.md) · [研究问题与实例](../analysis/research_gaps.md)
+2026-12-22 · Stage 6D · [Stage 6C 存档](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/a44f117dacc9f9f75cef6844b9a992e2923a3900/paper/outline.md) · [Stage 6A 存档](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/afd08b23257ed190f2ae7702a36642cf34b0e6aa/paper/outline.md) · [Stage 3A 存档](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/701000a9ccafc5edebaf5b7aa15cc5b1802778e7/paper/outline.md) · [V1.0 原稿](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/b0204f15b6e5b0837077344222532629afac98b4/paper/outline.md) · [八章修订稿](draft/main.md) · [综述对照](../literature/review_comparison.md) · [研究问题与实例](../analysis/research_gaps.md)
 
 **中文工作题名**　跨工况多模态机械故障诊断的收益来自哪里？传感器配置、源域训练与部署适应的证据综述
 
@@ -110,21 +110,21 @@
 
 ### 6.2 整段得分能在多大程度上约束逐类损失
 
-用真实类别支持数约束召回损失，区分正常误报、故障漏报和故障间混淆。将预警时延和二元检测作为相邻案例。
+给定有效计分权重后用两条路径的准确率约束召回降幅上下界，区分正常误报、故障漏报和故障间混淆。将预警时延和二元检测作为相邻案例。
 
 ### 6.3 初始校准的平均收益取决于哪些工况
 
-G01 分开顺序和随机校准。核查同窗、同记录与同设备的区别，改变工况权重复算平均漏报率差。
+G01 分开顺序和随机校准。核查同窗、同记录与同设备的区别，对照工况等权与故障窗次加权，另查现场暴露权重。
 
 ### 6.4 在同一批样本上改变到达顺序
 
-表 5b、5c 用 C09 分离当前批统计量与继续更新的影响，明确构造顺序的外推边界。回答 RQ2 后引出训练起点对部署收益的影响。
+表 5b 固定 C09 常规起点，比较当前批统计量与继续更新的差异，明确构造顺序的外推边界。回答 RQ2 后引出训练起点对部署收益的影响。
 
 ## 7 源域训练如何改变部署收益
 
 ### 7.1 哪些实验能够分离训练与部署的贡献
 
-常规训练与专门 DG 各自搭配冻结和同一 TTA。按[四格判据](../analysis/research_gaps.md)分别报告冻结起点差、两组适应增益、最终分差和交互差。优先限定同一物理输入、骨干与适应预算。部分对照明确可回答的子问题。
+常规训练与专门 DG 各自搭配冻结和同一 TTA。表 5c 移至交互差定义后。表 6a 分开仅在线库与双库回放，列出常规起点可运行同一规则的假设。按[四格判据](../analysis/research_gaps.md)分别报告冻结起点差、两组适应增益、最终分差和交互差。优先限定同一物理输入、骨干与适应预算。部分对照明确可回答的子问题。
 
 ### 7.2 更换训练起点后，是否仍应开启更新
 
@@ -160,3 +160,4 @@ G01 分开顺序和随机校准。核查同窗、同记录与同设备的区别�
 | V1.1 | 保留原三个研究问题和八章结构。第 2 章集中说明综述方法，第 3–6 章各自明确参照和证据，第 7 章独立回答 RQ3，原实验协议与展望分别移至第 2、8 章。工作题名可在正式筛选后调整 |
 | V1.1 · Stage 6A | 保留题名、三个研究问题与八章结构，按综述对照复核贡献，统一主稿的章节任务、复算位置和结论边界 |
 | V1.1 · Stage 6C | 修改中英文题名，补入图 2 与表 6b 附表。保留八章和三问，明确任务、工况与单通道实验各自的推断边界 |
+| V1.1 · Stage 6D | 对照六项 P1 意见修订贡献、证据定位与条件界，按问题分配单通道贯穿算例。[证据索引](../analysis/stage6d.md) |
