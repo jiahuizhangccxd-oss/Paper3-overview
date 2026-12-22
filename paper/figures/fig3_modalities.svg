@@ -1,116 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1392" height="708" viewBox="0 0 1392 708">
-<title>电流与声学在独立训练和推理遮挡下的相对表现，以及已有证据覆盖范围</title>
-<desc>左图九项任务中，电流的独立准确率低于声学，遮挡电流的损失高于遮挡声学。右表逐项说明五组研究的对照和缺项。</desc>
-<rect width="1392" height="708" fill="white"/>
-<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-<text x="28" y="48" font-size="27" fill="#142f49" font-weight="700" text-anchor="start">A    电流与声学的两种排序</text>
-<text x="766" y="48" font-size="27" fill="#142f49" font-weight="700" text-anchor="start">B    同一实验能比较到哪一层？</text>
-<text x="28" y="89" font-size="20" fill="#006e75" font-weight="600" text-anchor="start">独立准确率差</text>
-<text x="216" y="89" font-size="20" fill="#a63c18" font-weight="600" text-anchor="start">遮挡损失差</text>
-<text x="711" y="89" font-size="18" fill="#486278" font-weight="400" text-anchor="end">均按电流减声学（百分点）</text>
-<line x1="740" y1="21" x2="740" y2="622" stroke="#d7e1e7" stroke-width="1"/>
-<line x1="171" y1="148" x2="171" y2="606" stroke="#dbe5ea" stroke-width="1"/>
-<text x="171" y="133" font-size="17" fill="#486278" font-weight="400" text-anchor="middle">−40</text>
-<line x1="245" y1="148" x2="245" y2="606" stroke="#dbe5ea" stroke-width="1"/>
-<text x="245" y="133" font-size="17" fill="#486278" font-weight="400" text-anchor="middle">−30</text>
-<line x1="319" y1="148" x2="319" y2="606" stroke="#dbe5ea" stroke-width="1"/>
-<text x="319" y="133" font-size="17" fill="#486278" font-weight="400" text-anchor="middle">−20</text>
-<line x1="393" y1="148" x2="393" y2="606" stroke="#dbe5ea" stroke-width="1"/>
-<text x="393" y="133" font-size="17" fill="#486278" font-weight="400" text-anchor="middle">−10</text>
-<line x1="467" y1="148" x2="467" y2="606" stroke="#8196a6" stroke-width="1.7"/>
-<text x="467" y="133" font-size="17" fill="#486278" font-weight="400" text-anchor="middle">0</text>
-<line x1="541" y1="148" x2="541" y2="606" stroke="#dbe5ea" stroke-width="1"/>
-<text x="541" y="133" font-size="17" fill="#486278" font-weight="400" text-anchor="middle">+10</text>
-<line x1="615" y1="148" x2="615" y2="606" stroke="#dbe5ea" stroke-width="1"/>
-<text x="615" y="133" font-size="17" fill="#486278" font-weight="400" text-anchor="middle">+20</text>
-<line x1="689" y1="148" x2="689" y2="606" stroke="#dbe5ea" stroke-width="1"/>
-<text x="689" y="133" font-size="17" fill="#486278" font-weight="400" text-anchor="middle">+30</text>
-<text x="48" y="180" font-size="19" fill="#142f49" font-weight="600" text-anchor="middle">T1</text>
-<rect x="444.06" y="164" width="22.939999999999998" height="18" rx="1" fill="#006e75"/>
-<rect x="467" y="164" width="31.153999999999996" height="18" rx="1" fill="#a63c18"/>
-<text x="435.06" y="179" font-size="17" fill="#006e75" font-weight="600" text-anchor="end">−3.10</text>
-<text x="507.154" y="179" font-size="17" fill="#a63c18" font-weight="600" text-anchor="start">+4.21</text>
-<text x="48" y="230" font-size="19" fill="#142f49" font-weight="600" text-anchor="middle">T2</text>
-<rect x="390.928" y="214" width="76.072" height="18" rx="1" fill="#006e75"/>
-<rect x="467" y="214" width="155.10400000000004" height="18" rx="1" fill="#a63c18"/>
-<text x="381.928" y="229" font-size="17" fill="#006e75" font-weight="600" text-anchor="end">−10.28</text>
-<text x="631.104" y="229" font-size="17" fill="#a63c18" font-weight="600" text-anchor="start">+20.96</text>
-<text x="48" y="280" font-size="19" fill="#142f49" font-weight="600" text-anchor="middle">T3</text>
-<rect x="184.764" y="264" width="282.236" height="18" rx="1" fill="#006e75"/>
-<rect x="467" y="264" width="79.40200000000004" height="18" rx="1" fill="#a63c18"/>
-<text x="175.764" y="279" font-size="17" fill="#006e75" font-weight="600" text-anchor="end">−38.14</text>
-<text x="555.402" y="279" font-size="17" fill="#a63c18" font-weight="600" text-anchor="start">+10.73</text>
-<text x="48" y="330" font-size="19" fill="#142f49" font-weight="600" text-anchor="middle">T4</text>
-<rect x="404.396" y="314" width="62.603999999999985" height="18" rx="1" fill="#006e75"/>
-<rect x="467" y="314" width="82.13999999999999" height="18" rx="1" fill="#a63c18"/>
-<text x="395.396" y="329" font-size="17" fill="#006e75" font-weight="600" text-anchor="end">−8.46</text>
-<text x="558.14" y="329" font-size="17" fill="#a63c18" font-weight="600" text-anchor="start">+11.10</text>
-<line x1="26" y1="348" x2="710" y2="348" stroke="#9db1bf" stroke-width="1.2"/>
-<text x="48" y="380" font-size="19" fill="#142f49" font-weight="600" text-anchor="middle">T5</text>
-<rect x="363.62199999999996" y="364" width="103.37800000000004" height="18" rx="1" fill="#006e75"/>
-<rect x="467" y="364" width="62.08600000000001" height="18" rx="1" fill="#a63c18"/>
-<text x="354.62199999999996" y="379" font-size="17" fill="#006e75" font-weight="600" text-anchor="end">−13.97</text>
-<text x="538.086" y="379" font-size="17" fill="#a63c18" font-weight="600" text-anchor="start">+8.39</text>
-<text x="48" y="430" font-size="19" fill="#142f49" font-weight="600" text-anchor="middle">T6</text>
-<rect x="397.884" y="414" width="69.11599999999999" height="18" rx="1" fill="#006e75"/>
-<rect x="467" y="414" width="61.71600000000001" height="18" rx="1" fill="#a63c18"/>
-<text x="388.884" y="429" font-size="17" fill="#006e75" font-weight="600" text-anchor="end">−9.34</text>
-<text x="537.716" y="429" font-size="17" fill="#a63c18" font-weight="600" text-anchor="start">+8.34</text>
-<text x="48" y="480" font-size="19" fill="#142f49" font-weight="600" text-anchor="middle">T7</text>
-<rect x="395.368" y="464" width="71.632" height="18" rx="1" fill="#006e75"/>
-<rect x="467" y="464" width="61.124000000000024" height="18" rx="1" fill="#a63c18"/>
-<text x="386.368" y="479" font-size="17" fill="#006e75" font-weight="600" text-anchor="end">−9.68</text>
-<text x="537.124" y="479" font-size="17" fill="#a63c18" font-weight="600" text-anchor="start">+8.26</text>
-<line x1="26" y1="498" x2="710" y2="498" stroke="#9db1bf" stroke-width="1.2"/>
-<text x="48" y="530" font-size="19" fill="#142f49" font-weight="600" text-anchor="middle">T8</text>
-<rect x="366.286" y="514" width="100.714" height="18" rx="1" fill="#006e75"/>
-<rect x="467" y="514" width="47.803999999999974" height="18" rx="1" fill="#a63c18"/>
-<text x="357.286" y="529" font-size="17" fill="#006e75" font-weight="600" text-anchor="end">−13.61</text>
-<text x="523.804" y="529" font-size="17" fill="#a63c18" font-weight="600" text-anchor="start">+6.46</text>
-<text x="48" y="580" font-size="19" fill="#142f49" font-weight="600" text-anchor="middle">T9</text>
-<rect x="366.286" y="564" width="100.714" height="18" rx="1" fill="#006e75"/>
-<rect x="467" y="564" width="47.803999999999974" height="18" rx="1" fill="#a63c18"/>
-<text x="357.286" y="579" font-size="17" fill="#006e75" font-weight="600" text-anchor="end">−13.61</text>
-<text x="523.804" y="579" font-size="17" fill="#a63c18" font-weight="600" text-anchor="start">+6.46</text>
-<text x="766" y="89" font-size="18" fill="#486278" font-weight="400" text-anchor="start">限定到所列原表与原图，跨研究不补配缺失项。</text>
-<rect x="765" y="115" width="602" height="51" rx="3" fill="#142f49"/>
-<text x="782" y="148" font-size="19" fill="#fff" font-weight="600" text-anchor="start">研究</text>
-<text x="912" y="148" font-size="19" fill="#fff" font-weight="600" text-anchor="start">可比较的结果</text>
-<text x="1140" y="148" font-size="19" fill="#fff" font-weight="600" text-anchor="start">尚缺的对照</text>
-<rect x="765" y="166" width="602" height="88" rx="1" fill="#eef4f7"/>
-<text x="782" y="201" font-size="19" fill="#142f49" font-weight="600" text-anchor="start">Xia 等</text>
-<text x="782" y="230" font-size="15" fill="#486278" font-weight="400" text-anchor="start">表 6、7</text>
-<text x="912" y="201" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">9 项任务的单模态</text>
-<text x="912" y="230" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">和推理遮挡结果</text>
-<text x="1140" y="201" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">同一故障在不同</text>
-<text x="1140" y="230" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">工况的单模态召回</text>
-<text x="782" y="289" font-size="19" fill="#142f49" font-weight="600" text-anchor="start">Zhao 等</text>
-<text x="782" y="318" font-size="15" fill="#486278" font-weight="400" text-anchor="start">表 6、7 与图 10</text>
-<text x="912" y="289" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">12 项独立模型结果</text>
-<text x="912" y="318" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">T5 的联合分类头</text>
-<text x="1140" y="289" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">独立模型分工况</text>
-<text x="1140" y="318" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">逐类结果</text>
-<rect x="765" y="342" width="602" height="88" rx="1" fill="#eef4f7"/>
-<text x="782" y="377" font-size="19" fill="#142f49" font-weight="600" text-anchor="start">Kaya 等</text>
-<text x="782" y="406" font-size="15" fill="#486278" font-weight="400" text-anchor="start">表 6、8</text>
-<text x="912" y="377" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">4 个留出工作点</text>
-<text x="912" y="406" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">的宏 F1</text>
-<text x="1140" y="377" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">对应各故障类的</text>
-<text x="1140" y="406" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">独立模态对照</text>
-<text x="782" y="465" font-size="19" fill="#142f49" font-weight="600" text-anchor="start">Ali 等</text>
-<text x="782" y="494" font-size="15" fill="#486278" font-weight="400" text-anchor="start">图 5、6</text>
-<text x="912" y="465" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">同一定子任务的</text>
-<text x="912" y="494" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">分信号类别结果</text>
-<text x="1140" y="465" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">同一任务的第二</text>
-<text x="1140" y="494" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">工况及样本配对</text>
-<rect x="765" y="518" width="602" height="88" rx="1" fill="#eef4f7"/>
-<text x="782" y="553" font-size="19" fill="#142f49" font-weight="600" text-anchor="start">Wang 等</text>
-<text x="782" y="582" font-size="15" fill="#486278" font-weight="400" text-anchor="start">表 11、12</text>
-<text x="912" y="553" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">留一转速准确率</text>
-<text x="912" y="582" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">及单速逐类指标</text>
-<text x="1140" y="553" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">与留出划分匹配的</text>
-<text x="1140" y="582" font-size="18" fill="#142f49" font-weight="400" text-anchor="start">独立单模态结果</text>
-<line x1="26" y1="633" x2="1367" y2="633" stroke="#d7e1e7" stroke-width="1"/>
-<text x="27" y="675" font-size="18" fill="#486278" font-weight="400" text-anchor="start">T1–4  恒定工况      T5–7  循环变速      T8–9  循环变负载</text>
-<text x="766" y="675" font-size="18" fill="#486278" font-weight="400" text-anchor="start">A 中的任务编号只对应 Xia 等的电机实验。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="882" viewBox="0 0 1000 882" role="img" aria-labelledby="title desc">
+<title id="title">图 3　独立识别与遮挡损失</title><desc id="desc">九个任务的独立准确率差均为负，遮挡损失差均为正。下表区分各研究可配对的范围。</desc>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<rect x="0" y="0" width="1000" height="882" fill="#ffffff" stroke="none" rx="0"/>
+<text x="20" y="39" text-anchor="start" font-size="25" font-weight="700" fill="#122e46">A    电流减声学</text>
+<text x="973" y="39" text-anchor="end" font-size="21" font-weight="400" fill="#43586a">电机任务  ·  准确率百分点</text>
+<text x="593" y="86" text-anchor="end" font-size="22" font-weight="700" fill="#006e70">独立准确率差    ←</text>
+<text x="653" y="86" text-anchor="start" font-size="22" font-weight="700" fill="#a84319">→    遮挡损失差</text>
+<line x1="223" y1="110" x2="223" y2="479" stroke="#b9cbd4" stroke-width="1"/>
+<text x="223" y="505" text-anchor="middle" font-size="18" font-weight="400" fill="#43586a">−40</text>
+<line x1="323" y1="110" x2="323" y2="479" stroke="#b9cbd4" stroke-width="1"/>
+<text x="323" y="505" text-anchor="middle" font-size="18" font-weight="400" fill="#43586a">−30</text>
+<line x1="423" y1="110" x2="423" y2="479" stroke="#b9cbd4" stroke-width="1"/>
+<text x="423" y="505" text-anchor="middle" font-size="18" font-weight="400" fill="#43586a">−20</text>
+<line x1="523" y1="110" x2="523" y2="479" stroke="#b9cbd4" stroke-width="1"/>
+<text x="523" y="505" text-anchor="middle" font-size="18" font-weight="400" fill="#43586a">−10</text>
+<line x1="623" y1="110" x2="623" y2="479" stroke="#122e46" stroke-width="2"/>
+<text x="623" y="505" text-anchor="middle" font-size="18" font-weight="400" fill="#43586a">0</text>
+<line x1="723" y1="110" x2="723" y2="479" stroke="#b9cbd4" stroke-width="1"/>
+<text x="723" y="505" text-anchor="middle" font-size="18" font-weight="400" fill="#43586a">10</text>
+<line x1="823" y1="110" x2="823" y2="479" stroke="#b9cbd4" stroke-width="1"/>
+<text x="823" y="505" text-anchor="middle" font-size="18" font-weight="400" fill="#43586a">20</text>
+<text x="112" y="135" text-anchor="start" font-size="20" font-weight="700" fill="#122e46">T1</text>
+<rect x="592.00" y="118" width="31.00" height="20" fill="#006e70" stroke="none" rx="0"/>
+<text x="583.00" y="135" text-anchor="end" font-size="19" font-weight="700" fill="#006e70">−3.10</text>
+<rect x="623" y="118" width="42.10" height="20" fill="#a84319" stroke="none" rx="0"/>
+<text x="674.10" y="135" text-anchor="start" font-size="19" font-weight="700" fill="#a84319">+4.21</text>
+<text x="112" y="176" text-anchor="start" font-size="20" font-weight="700" fill="#122e46">T2</text>
+<rect x="520.20" y="159" width="102.80" height="20" fill="#006e70" stroke="none" rx="0"/>
+<text x="511.20" y="176" text-anchor="end" font-size="19" font-weight="700" fill="#006e70">−10.28</text>
+<rect x="623" y="159" width="209.60" height="20" fill="#a84319" stroke="none" rx="0"/>
+<text x="841.60" y="176" text-anchor="start" font-size="19" font-weight="700" fill="#a84319">+20.96</text>
+<text x="112" y="217" text-anchor="start" font-size="20" font-weight="700" fill="#122e46">T3</text>
+<rect x="241.60" y="200" width="381.40" height="20" fill="#006e70" stroke="none" rx="0"/>
+<text x="232.60" y="217" text-anchor="end" font-size="19" font-weight="700" fill="#006e70">−38.14</text>
+<rect x="623" y="200" width="107.30" height="20" fill="#a84319" stroke="none" rx="0"/>
+<text x="739.30" y="217" text-anchor="start" font-size="19" font-weight="700" fill="#a84319">+10.73</text>
+<text x="112" y="258" text-anchor="start" font-size="20" font-weight="700" fill="#122e46">T4</text>
+<rect x="538.40" y="241" width="84.60" height="20" fill="#006e70" stroke="none" rx="0"/>
+<text x="529.40" y="258" text-anchor="end" font-size="19" font-weight="700" fill="#006e70">−8.46</text>
+<rect x="623" y="241" width="111.00" height="20" fill="#a84319" stroke="none" rx="0"/>
+<text x="743.00" y="258" text-anchor="start" font-size="19" font-weight="700" fill="#a84319">+11.10</text>
+<text x="112" y="299" text-anchor="start" font-size="20" font-weight="700" fill="#122e46">T5</text>
+<rect x="483.30" y="282" width="139.70" height="20" fill="#006e70" stroke="none" rx="0"/>
+<text x="474.30" y="299" text-anchor="end" font-size="19" font-weight="700" fill="#006e70">−13.97</text>
+<rect x="623" y="282" width="83.90" height="20" fill="#a84319" stroke="none" rx="0"/>
+<text x="715.90" y="299" text-anchor="start" font-size="19" font-weight="700" fill="#a84319">+8.39</text>
+<text x="112" y="340" text-anchor="start" font-size="20" font-weight="700" fill="#122e46">T6</text>
+<rect x="529.60" y="323" width="93.40" height="20" fill="#006e70" stroke="none" rx="0"/>
+<text x="520.60" y="340" text-anchor="end" font-size="19" font-weight="700" fill="#006e70">−9.34</text>
+<rect x="623" y="323" width="83.40" height="20" fill="#a84319" stroke="none" rx="0"/>
+<text x="715.40" y="340" text-anchor="start" font-size="19" font-weight="700" fill="#a84319">+8.34</text>
+<text x="112" y="381" text-anchor="start" font-size="20" font-weight="700" fill="#122e46">T7</text>
+<rect x="526.20" y="364" width="96.80" height="20" fill="#006e70" stroke="none" rx="0"/>
+<text x="517.20" y="381" text-anchor="end" font-size="19" font-weight="700" fill="#006e70">−9.68</text>
+<rect x="623" y="364" width="82.60" height="20" fill="#a84319" stroke="none" rx="0"/>
+<text x="714.60" y="381" text-anchor="start" font-size="19" font-weight="700" fill="#a84319">+8.26</text>
+<text x="112" y="422" text-anchor="start" font-size="20" font-weight="700" fill="#122e46">T8</text>
+<rect x="486.90" y="405" width="136.10" height="20" fill="#006e70" stroke="none" rx="0"/>
+<text x="477.90" y="422" text-anchor="end" font-size="19" font-weight="700" fill="#006e70">−13.61</text>
+<rect x="623" y="405" width="64.60" height="20" fill="#a84319" stroke="none" rx="0"/>
+<text x="696.60" y="422" text-anchor="start" font-size="19" font-weight="700" fill="#a84319">+6.46</text>
+<text x="112" y="463" text-anchor="start" font-size="20" font-weight="700" fill="#122e46">T9</text>
+<rect x="486.90" y="446" width="136.10" height="20" fill="#006e70" stroke="none" rx="0"/>
+<text x="477.90" y="463" text-anchor="end" font-size="19" font-weight="700" fill="#006e70">−13.61</text>
+<rect x="623" y="446" width="64.60" height="20" fill="#a84319" stroke="none" rx="0"/>
+<text x="696.60" y="463" text-anchor="start" font-size="19" font-weight="700" fill="#a84319">+6.46</text>
+<text x="54" y="197" text-anchor="middle" font-size="19" font-weight="700" fill="#43586a">恒定</text>
+<text x="54" y="340" text-anchor="middle" font-size="19" font-weight="700" fill="#43586a">循环变速</text>
+<text x="54" y="442" text-anchor="middle" font-size="19" font-weight="700" fill="#43586a">循环负载</text>
+<line x1="12" y1="272" x2="988" y2="272" stroke="#b9cbd4" stroke-width="1"/>
+<line x1="12" y1="395" x2="988" y2="395" stroke="#b9cbd4" stroke-width="1"/>
+<text x="20" y="553" text-anchor="start" font-size="24" font-weight="700" fill="#122e46">B    现有实验能比较到哪一层？</text>
+<rect x="12" y="576" width="976" height="49" fill="#122e46" stroke="none" rx="0"/>
+<text x="24" y="608" text-anchor="start" font-size="19" font-weight="700" fill="#ffffff">研究与出处</text>
+<text x="284" y="608" text-anchor="start" font-size="19" font-weight="700" fill="#ffffff">可对照的结果</text>
+<text x="661" y="608" text-anchor="start" font-size="19" font-weight="700" fill="#ffffff">回答同一故障跨工况问题还需</text>
+<rect x="12" y="625" width="976" height="49" fill="#edf3f7" stroke="none" rx="0"/>
+<text x="24" y="657" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">Xia 等  ·  表 6、7</text>
+<text x="284" y="657" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">九项任务的独立识别与遮挡损失</text>
+<text x="661" y="657" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">同一故障跨工况的单模态召回率</text>
+<rect x="12" y="674" width="976" height="49" fill="#ffffff" stroke="none" rx="0"/>
+<text x="24" y="706" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">Zhao 等  ·  表 6、7，图 10</text>
+<text x="284" y="706" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">十二项独立模型结果及 T5 联合分类头</text>
+<text x="661" y="706" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">独立模型分工况的逐类结果</text>
+<rect x="12" y="723" width="976" height="49" fill="#edf3f7" stroke="none" rx="0"/>
+<text x="24" y="755" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">Kaya 等  ·  表 6、8</text>
+<text x="284" y="755" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">四个留出工作点的宏平均 F1</text>
+<text x="661" y="755" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">逐故障的独立模态对照</text>
+<rect x="12" y="772" width="976" height="49" fill="#ffffff" stroke="none" rx="0"/>
+<text x="24" y="804" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">Ali 等  ·  图 5、6</text>
+<text x="284" y="804" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">同一定子任务的分信号类别结果</text>
+<text x="661" y="804" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">第二工况与可配对样本</text>
+<rect x="12" y="821" width="976" height="49" fill="#edf3f7" stroke="none" rx="0"/>
+<text x="24" y="853" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">Wang 等  ·  表 11、12</text>
+<text x="284" y="853" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">留一转速准确率与单速逐类指标</text>
+<text x="661" y="853" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">相同留出划分的独立模态结果</text>
+<line x1="12" y1="870" x2="988" y2="870" stroke="#b9cbd4" stroke-width="1"/>
 </g></svg>

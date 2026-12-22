@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>跨工况多模态机械故障诊断的收益来自哪里？传感器配置、源域训练与部署适应的证据综述</title><style>
+*{box-sizing:border-box}
+html{color:#172c3c;background:#f2f5f6;font:17px/1.88 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+body{max-width:1080px;margin:0 auto;background:white;padding:3rem 4rem;overflow-wrap:anywhere}
+h1,h2,h3,strong,caption{color:#112f47}
+h1{font-size:1.93rem;letter-spacing:.01em;line-height:1.5;margin:.25em 0 .85em}
+h2{margin:2em 0 .75em;font-size:1.47rem;line-height:1.5;border-top:2px solid #175f63;padding-top:.7em}
+h3{font-size:1.13rem;margin:1.55em 0 .5em;line-height:1.6}
+p{margin:.85em 0}a{color:#006364;text-underline-offset:.2em;text-decoration-thickness:1px}
+nav{display:flex;flex-wrap:wrap;gap:.4em 1.15em;padding:.8em 0;border-block:1px solid #bdd0d3;font-size:.91rem}
+summary{cursor:pointer;font-size:.91em;color:#006364;padding-top:.45em}
+nav a,.citation a{text-decoration:none}a:hover{text-decoration:underline}
+strong{font-weight:700}figure{margin:2em auto 1.3em}img{display:block;width:100%;height:auto}
+figcaption,.note{color:#334e60;font-size:.91em;line-height:1.7;margin-top:.6em}
+figure, tr, .csl-entry, math[display=block]{break-inside:avoid}
+figure:target,table:target,.csl-entry:target,h2:target,h3:target{background:#f3f7df}
+.sheet{margin:1.8rem 0 .65rem;overflow-x:auto}
+table{width:100%;border-collapse:collapse;line-height:1.55;font-size:.875rem;font-variant-numeric:tabular-nums}
+caption{font-weight:700;text-align:left;padding-bottom:.65em;font-size:1.09em}
+thead{border-top:2px solid #17374e;border-bottom:1px solid #456473;background:#edf4f5}
+th,td{text-align:left;padding:.55em .55em;vertical-align:top;border-bottom:1px solid #d6e2e6}
+tbody tr:last-child td{border-bottom:1.5px solid #17374e}
+td.num,th.num{text-align:right}td.num{white-space:nowrap}
+#tab-6a th:first-child{width:26%}#tab-6a th:last-child{width:34%}
+#tab-6a td:not(:first-child):not(:last-child),#tab-6a th:not(:first-child):not(:last-child){text-align:center}
+#tab-6a td[colspan]{color:#43586a;background:#f4f7f8}
+.math.display{display:block;overflow-x:auto;max-width:100%}
+#tab-3b th:not(:first-child){white-space:nowrap}
+code{font-size:.92em}math[display=block]{padding:.45em 0;overflow-x:auto}
+.citation{font-size:.94em}.csl-entry{padding-left:1.55em;text-indent:-1.55em;margin-bottom:.9em;line-height:1.6;font-size:.9em}
+small{color:#415d64;font-size:.92em}
+@media screen and (max-width:800px){
+ body{padding:1.1rem}html{font-size:16px}h1{font-size:1.58rem}.sheet table{min-width:730px}
+ figure{overflow-x:auto}img{min-width:660px}figcaption{position:sticky;left:0}
+}
+@page{size:A4;margin:18mm 17.5mm}
+@media print{
+ html,body{background:white;color:#101921;font-size:10.5pt;line-height:1.64;margin:0;padding:0;max-width:none}
+ nav,details{display:none}a{color:inherit;text-decoration:none}h1,h2,h3,caption,thead{break-after:avoid}
+ h2{margin-top:1.25em}h3{margin-top:1em}p{widows:2;orphans:2}
+ .sheet,math[display=block]{overflow:visible}table{font-size:8.6pt;line-height:1.44}
+ td,th{padding:.37em .35em}.sheet{break-inside:avoid}figure{margin:1em 0}
+ .note,figcaption{font-size:9pt}#bibliography{break-before:page}
+}
+</style></head>
+<body><main>
+<h1 id="跨工况多模态机械故障诊断的收益来自哪里传感器配置源域训练与部署适应的证据综述">跨工况多模态机械故障诊断的收益来自哪里？<br>传感器配置、源域训练与部署适应的证据综述</h1>
+<nav aria-label="目录"><a href="#摘要">摘要</a><a href="#abstract">Abstract</a><a href="#引言">1</a><a href="#综述方法与任务边界">2</a><a href="#工况变化与模态异质性">3</a><a href="#源域训练怎样改善未知工况诊断">4</a><a href="#无标签部署中哪些信息可以用于适应">5</a><a href="#整体性能改善是否伴随类别损失">6</a><a href="#源域训练如何改变部署收益">7</a><a href="#讨论研究建议与结论">8</a><a href="#附录-a-检索范围文献版本与复算材料">附录 A</a><a href="#bibliography">参考文献</a></nav><details><summary>图表索引</summary><nav aria-label="图表"><a href="#fig-1">图 1</a><a href="#tab-1">表 1</a><a href="#fig-2">图 2</a><a href="#tab-2">表 2</a><a href="#fig-3">图 3</a><a href="#tab-3a">表 3a</a><a href="#tab-3b">表 3b</a><a href="#tab-4">表 4</a><a href="#tab-5a">表 5a</a><a href="#tab-5a-s">表 5a 附表</a><a href="#tab-5b">表 5b</a><a href="#tab-5c">表 5c</a><a href="#tab-6a">表 6a</a><a href="#tab-6a-s">表 6a 附表</a><a href="#fig-4">图 4</a><a href="#tab-6b">表 6b</a><a href="#tab-6b-s">表 6b 附表</a><a href="#tab-6c">表 6c</a><a href="#tab-7">表 7</a><a href="#tab-8">表 8</a></nav></details>
+<h2 id="摘要">摘要</h2>
+<p>当转速或负载改变时，多模态机械故障诊断的性能提高可能来自新增信号、源域训练或部署更新。本文按实际输入、目标数据访问权限和计分时点匹配研究内对照，考察现有实验能否区分这三种解释。四项电机留一转速试验中，把声学特征与振动特征拼接，相对单用振动的准确率变化为 −9.00 至 +7.85 个百分点。任务均值无法确定同一故障的优势模态是否随转速反转。在电流与振动联合诊断中，每个留出工况随机抽取 24 个无标签窗作初始校准，四工况等权平均漏报率下降 6.97 个百分点，其中三个工况的漏报率却上升。该对照无法定位持续更新中受损的故障类别。为检验训练起点对适应收益的影响，本文另复算单通道轴承基准。在三种共有流顺序、批量 16 下，使用三个和五个随机种子时，各有 60 组比较中的 12 组在改变训练增强后出现平均适应收益反号，仅 7 组重合。判断专门的多模态域泛化训练能否稳定提高测试时适应收益，仍需在同一目标流上对两种训练起点分别保留冻结与更新预测，并按真实类别追踪错误去向。</p>
+<p><strong>关键词</strong>　多模态故障诊断，变工况，域泛化，测试时适应，模态融合，逐类召回率</p>
+<h2 id="abstract">Abstract</h2>
+<p><strong>What Drives Performance Gains in Multimodal Machinery Fault Diagnosis Across Operating Conditions? A Critical Review of Sensor Configuration, Source Training, and Adaptation at Deployment</strong></p>
+<p>When speed or load changes, gains in multimodal machinery fault diagnosis may come from additional signals, source training, or updates during deployment. This critical review matches within-study comparisons by physical input, access to target data, and prediction timing. Across four leave-one-speed-out motor tasks, concatenating acoustic and vibration features changed accuracy by −9.00 to +7.85 percentage points relative to vibration alone. Task averages cannot establish whether the better modality for a given fault changes with speed. In a current–vibration bearing study, initial calibration on 24 randomly sampled unlabeled windows per held-out condition reduced the equally weighted mean missed-fault rate by 6.97 percentage points across four conditions, although the rate rose in three. This comparison cannot identify which fault classes suffer during continual updating. To examine how source training affects adaptation gains, we separately reanalyzed a single-channel bearing benchmark. Across three shared stream orders at a batch size of 16, changing training augmentation reversed the sign of the mean adaptation gain in 12 of 60 comparisons with three seeds and in 12 of 60 with five seeds. Only seven reversals were common to both analyses. Establishing whether multimodal domain generalization consistently increases test-time adaptation gains requires frozen and updated predictions from both training regimes on the same target stream, with errors traced by true class.</p>
+<p><strong>Keywords</strong>　multimodal fault diagnosis, varying operating conditions, domain generalization, test-time adaptation, multimodal fusion, class-wise recall</p>
+<h2 id="引言">1 引言</h2>
+<p>一台电机在 30 Hz 下接受故障诊断。只用振动时，模型的平均准确率为 56.42%。加入声音，直接拼接两路特征，准确率降至 47.42%。保留这两路输入并更换训练与融合方法，准确率又升至 66.23% <span class="citation" data-cites="Zhao2025MUGTN">(<a href="#ref-Zhao2025MUGTN" role="doc-biblioref">Zhao et al. 2025</a>, 表 7)</span>。若只看到第一个和最后一个分数，工程人员很容易把 9.81 个百分点的提高归给麦克风。中间那次比较改变了这个判断。</p>
+<h3 id="从新工况的首次预测到持续运行">1.1 从新工况的首次预测到持续运行</h3>
+<p>工况变化可以表现为两个稳态工作点之间的切换，也可以贯穿一段观测记录。以电机换速为例，在若干恒定转速下分别采集数据，留出一个转速测试，可以评价模型对该工作点的泛化能力。连续加减速还会改变单个分析窗口覆盖的转速范围。要判断模型在过渡过程中何时开始出错、需要多久恢复，必须保留速度轨迹与预测的时间对应关系。已有声振基准和变工况电机实验分别提供了研究这两类问题的基础 <span class="citation" data-cites="Dong2026MMDGBench Xia2026Dual">(<a href="#ref-Dong2026MMDGBench" role="doc-biblioref">Dong, Li, et al. 2026</a>; <a href="#ref-Xia2026Dual" role="doc-biblioref">Xia et al. 2026</a>)</span>。</p>
+<p>当部署前无法获得目标工况数据时，域泛化（domain generalization，DG）的目标是从一个或多个源工况学习可迁移的诊断规则。多模态模型还要解决一个训练问题。振动、声学和电流可能携带共同的故障信息，也可能各自保留只对某些故障有用的特征。强调跨工况一致性的训练约束应当保留哪些差异，取决于这些差异对新工况诊断的实际贡献 <span class="citation" data-cites="Dong2023SimMMDG Xia2026Dual">(<a href="#ref-Dong2023SimMMDG" role="doc-biblioref">Dong et al. 2023</a>; <a href="#ref-Xia2026Dual" role="doc-biblioref">Xia et al. 2026</a>)</span>。</p>
+<p>测试时适应（test-time adaptation，TTA）允许模型在部署时利用无标签目标观测改变统计量、参数或决策规则。机械诊断中已有工作将源端原型学习与部署时的类别不均衡处理结合，也有工作以师生模型应对动态工况下持续变化的输入分布和类别比例 <span class="citation" data-cites="Wang2026PADG Tian2026CTDA">(<a href="#ref-Wang2026PADG" role="doc-biblioref">H. Wang, Yang, and Zhang 2026</a>; <a href="#ref-Tian2026CTDA" role="doc-biblioref">Tian et al. 2026</a>)</span>。这使“首次预测”具有明确的时间含义。模型第一次输出类别前，如果已经利用了本批样本的均值和方差，其信息条件就与完全沿用源域统计量的冻结推理有所不同 <span class="citation" data-cites="Wang2021Tent">(<a href="#ref-Wang2021Tent" role="doc-biblioref">D. Wang et al. 2021</a>)</span>。</p>
+<h3 id="为什么要把训练与部署放在同一条时间线上">1.2 为什么要把训练与部署放在同一条时间线上</h3>
+<p>在选择传感器时，独立模型的排名只回答哪一路信号单独使用时更准确。要判断移除一个传感器会有什么后果，还要区分两种情形。设备在运行中丢失信号时，原模型只能在缺失输入下继续预测。设计下一代设备时，开发者可以用剩余传感器重新训练模型。这两项试验对同一路信号可能给出不同的评价 <span class="citation" data-cites="Xia2026Dual Zhao2025MUGTN">(<a href="#ref-Xia2026Dual" role="doc-biblioref">Xia et al. 2026</a>; <a href="#ref-Zhao2025MUGTN" role="doc-biblioref">Zhao et al. 2025</a>)</span>。</p>
+<p>部署也会改变比较结果。假设系统已能可靠识别正常状态，更新后纠正了一批故障间错分，却将部分故障判成正常。故障分类准确率和告警可靠性可能沿不同方向变化。若两个系统还采用了不同的源域训练方式，仅凭适应后的分数，无法知道领先的一方有多少优势在首次接触目标数据前就已具备。<a href="#fig-1">图 1</a> 因此在每个训练起点保留一条冻结路径。</p>
+<figure id="fig-1"><img alt="两种起点各自生成冻结和更新两条路径。无标签更新只用于后续批次，目标真值只用于事后评分。" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjY2MCIgdmlld0JveD0iMCAwIDEwMDAgNjYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPuWbviAx44CA6K6t57uD6LW354K55LiO5peg5qCH562+6YOo572y55qE5Lqk5Y+J5a+554WnPC90aXRsZT48ZGVzYyBpZD0iZGVzYyI+5ZCM5LiA6K6t57uD6LW354K55YiG5Ye65Ya757uT5ZKM5pu05paw5Lik5Lu95Ymv5pys44CC5pu05paw5Y+q5b2x5ZON5ZCO57ut5om55qyh77yM55yf5YC85Y+q55So5LqO5LqL5ZCO6K+E5Lu344CCPC9kZXNjPgo8ZyBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgTWljcm9zb2Z0IFlhSGVpLCBQaW5nRmFuZyBTQywgc2Fucy1zZXJpZiI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjY2MCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIiByeD0iMCIvPgo8cmVjdCB4PSIxMiIgeT0iMTAiIHdpZHRoPSI5NzYiIGhlaWdodD0iODUiIGZpbGw9IiMxMjJlNDYiIHN0cm9rZT0ibm9uZSIgcng9IjgiLz4KPHRleHQgeD0iMzQiIHk9IjQ1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPlJRMSAgIOWbuuWumuS8oOaEn+WZqOmFjee9rjwvdGV4dD4KPHRleHQgeD0iMzQiIHk9Ijc3IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiNmZmZmZmYiPuaMr+WKqOOAgeWjsOWtpuOAgeWjsOaMr+iBlOWQiOWIhuWIq+mHjeWkjeS4i+WbvuOAguWbuuWumuebruagh+agt+acrOOAgeaJueasoemhuuW6j+WSjOivhOWIhueql+WPo+OAgjwvdGV4dD4KPHRleHQgeD0iMjkiIHk9IjEzOSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIyZTQ2Ij7mupDln5/orq3nu4M8L3RleHQ+Cjx0ZXh0IHg9IjI4MiIgeT0iMTM5IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMjJlNDYiPuWGu+e7k+i3r+W+hDwvdGV4dD4KPHRleHQgeD0iNTY5IiB5PSIxMzkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMmU0NiI+5pu05paw6Lev5b6E44CAwrfjgIDlhYjpooTmtYvlkI7mm7TmlrA8L3RleHQ+CjxyZWN0IHg9IjEyIiB5PSIxNTgiIHdpZHRoPSIxNzQiIGhlaWdodD0iMTE2IiBmaWxsPSIjZWRmM2Y3IiBzdHJva2U9IiNiOWNiZDQiIHJ4PSI2Ii8+CjxyZWN0IHg9IjI2MCIgeT0iMTU4IiB3aWR0aD0iMjE5IiBoZWlnaHQ9IjExNiIgZmlsbD0iI2VkZjNmNyIgc3Ryb2tlPSIjYjljYmQ0IiByeD0iNiIvPgo8cmVjdCB4PSI1NTQiIHk9IjE1OCIgd2lkdGg9IjQzNCIgaGVpZ2h0PSIxMTYiIGZpbGw9IiNlM2YzZWYiIHN0cm9rZT0iI2I5Y2JkNCIgcng9IjYiLz4KPHRleHQgeD0iOTkiIHk9IjIwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMmU0NiI+5bi46KeE6K6t57uDPC90ZXh0Pgo8dGV4dCB4PSI5OSIgeT0iMjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDM1ODZhIj7otbfngrkgMDwvdGV4dD4KPGxpbmUgeDE9IjE4NiIgeTE9IjIxNiIgeDI9IjIxNSIgeTI9IjIxNiIgc3Ryb2tlPSIjMTIyZTQ2IiBzdHJva2Utd2lkdGg9IjMiLz4KPGxpbmUgeDE9IjIxNSIgeTE9IjIxNiIgeDI9IjI0OSIgeTI9IjIxNiIgc3Ryb2tlPSIjMTIyZTQ2IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTI1NyAyMTZsLTEyIC03djE0WiIgZmlsbD0iIzEyMmU0NiIvPgo8bGluZSB4MT0iMjE1IiB5MT0iMjE2IiB4Mj0iMjE1IiB5Mj0iMjg2IiBzdHJva2U9IiMwMDZlNzAiIHN0cm9rZS13aWR0aD0iMyIvPgo8bGluZSB4MT0iMjE1IiB5MT0iMjg2IiB4Mj0iNTE1IiB5Mj0iMjg2IiBzdHJva2U9IiMwMDZlNzAiIHN0cm9rZS13aWR0aD0iMyIvPgo8bGluZSB4MT0iNTE1IiB5MT0iMjg2IiB4Mj0iNTE1IiB5Mj0iMjE2IiBzdHJva2U9IiMwMDZlNzAiIHN0cm9rZS13aWR0aD0iMyIvPgo8bGluZSB4MT0iNTE1IiB5MT0iMjE2IiB4Mj0iNTQzIiB5Mj0iMjE2IiBzdHJva2U9IiMwMDZlNzAiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNNTUxIDIxNmwtMTIgLTd2MTRaIiBmaWxsPSIjMDA2ZTcwIi8+Cjx0ZXh0IHg9IjM2OSIgeT0iMjA0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIyZTQ2Ij5G4oKAICAg6YCQ5om56aKE5rWLPC90ZXh0Pgo8dGV4dCB4PSIzNjkiIHk9IjI0MSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzQzNTg2YSI+5L+d55WZ5rqQ5qih5Z6L54q25oCBPC90ZXh0Pgo8dGV4dCB4PSI1NzUiIHk9IjIwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDA2ZTcwIj5U4oKAICAg5pys5om56aKE5rWL5bm26K6w5b2VPC90ZXh0Pgo8dGV4dCB4PSI1NzUiIHk9IjI0MyIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDA2ZTcwIj7ml6DmoIfnrb7mm7TmlrA8L3RleHQ+CjxsaW5lIHgxPSI2OTYiIHkxPSIyMzYiIHgyPSI3NzIiIHkyPSIyMzYiIHN0cm9rZT0iIzAwNmU3MCIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGQ9Ik03ODAgMjM2bC0xMiAtN3YxNFoiIGZpbGw9IiMwMDZlNzAiLz4KPHRleHQgeD0iNzk2IiB5PSIyNDMiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzAwNmU3MCI+5LiL5LiA5om56aKE5rWLPC90ZXh0Pgo8cmVjdCB4PSIxMiIgeT0iMzAwIiB3aWR0aD0iMTc0IiBoZWlnaHQ9IjExNiIgZmlsbD0iI2VkZjNmNyIgc3Ryb2tlPSIjYjljYmQ0IiByeD0iNiIvPgo8cmVjdCB4PSIyNjAiIHk9IjMwMCIgd2lkdGg9IjIxOSIgaGVpZ2h0PSIxMTYiIGZpbGw9IiNlZGYzZjciIHN0cm9rZT0iI2I5Y2JkNCIgcng9IjYiLz4KPHJlY3QgeD0iNTU0IiB5PSIzMDAiIHdpZHRoPSI0MzQiIGhlaWdodD0iMTE2IiBmaWxsPSIjZTNmM2VmIiBzdHJva2U9IiNiOWNiZDQiIHJ4PSI2Ii8+Cjx0ZXh0IHg9Ijk5IiB5PSIzNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMjJlNDYiPuWfn+azm+WMluiuree7gzwvdGV4dD4KPHRleHQgeD0iOTkiIHk9IjM4MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzQzNTg2YSI+6LW354K5IDE8L3RleHQ+CjxsaW5lIHgxPSIxODYiIHkxPSIzNTgiIHgyPSIyMTUiIHkyPSIzNTgiIHN0cm9rZT0iIzEyMmU0NiIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxsaW5lIHgxPSIyMTUiIHkxPSIzNTgiIHgyPSIyNDkiIHkyPSIzNTgiIHN0cm9rZT0iIzEyMmU0NiIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGQ9Ik0yNTcgMzU4bC0xMiAtN3YxNFoiIGZpbGw9IiMxMjJlNDYiLz4KPGxpbmUgeDE9IjIxNSIgeTE9IjM1OCIgeDI9IjIxNSIgeTI9IjQyOCIgc3Ryb2tlPSIjMDA2ZTcwIiBzdHJva2Utd2lkdGg9IjMiLz4KPGxpbmUgeDE9IjIxNSIgeTE9IjQyOCIgeDI9IjUxNSIgeTI9IjQyOCIgc3Ryb2tlPSIjMDA2ZTcwIiBzdHJva2Utd2lkdGg9IjMiLz4KPGxpbmUgeDE9IjUxNSIgeTE9IjQyOCIgeDI9IjUxNSIgeTI9IjM1OCIgc3Ryb2tlPSIjMDA2ZTcwIiBzdHJva2Utd2lkdGg9IjMiLz4KPGxpbmUgeDE9IjUxNSIgeTE9IjM1OCIgeDI9IjU0MyIgeTI9IjM1OCIgc3Ryb2tlPSIjMDA2ZTcwIiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTU1MSAzNThsLTEyIC03djE0WiIgZmlsbD0iIzAwNmU3MCIvPgo8dGV4dCB4PSIzNjkiIHk9IjM0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMmU0NiI+RuKCgSAgIOmAkOaJuemihOa1izwvdGV4dD4KPHRleHQgeD0iMzY5IiB5PSIzODMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MzU4NmEiPuS/neeVmea6kOaooeWei+eKtuaAgTwvdGV4dD4KPHRleHQgeD0iNTc1IiB5PSIzNDIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzAwNmU3MCI+VOKCgSAgIOacrOaJuemihOa1i+W5tuiusOW9lTwvdGV4dD4KPHRleHQgeD0iNTc1IiB5PSIzODUiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzAwNmU3MCI+5peg5qCH562+5pu05pawPC90ZXh0Pgo8bGluZSB4MT0iNjk2IiB5MT0iMzc4IiB4Mj0iNzcyIiB5Mj0iMzc4IiBzdHJva2U9IiMwMDZlNzAiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNNzgwIDM3OGwtMTIgLTd2MTRaIiBmaWxsPSIjMDA2ZTcwIi8+Cjx0ZXh0IHg9Ijc5NiIgeT0iMzg1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwMDZlNzAiPuS4i+S4gOaJuemihOa1izwvdGV4dD4KPHRleHQgeD0iMjQiIHk9IjQ2OSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYTg0MzE5Ij7lm57mlL7mnYPpmZA8L3RleHQ+Cjx0ZXh0IHg9IjE1MSIgeT0iNDY5IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMjJlNDYiPuWIhuWIq+azqOaYjuiDveWQpuS/neeVmeebruagh+WOhuWPsuOAgeiDveWQpuiwg+eUqOemu+e6v+agt+acrOWPiuWFtuagh+etvuOAguS4jeWQjOadg+mZkOWIhuW8gOavlOi+g+OAgjwvdGV4dD4KPGxpbmUgeDE9IjEyIiB5MT0iNDg5IiB4Mj0iOTg4IiB5Mj0iNDg5IiBzdHJva2U9IiNiOWNiZDQiIHN0cm9rZS13aWR0aD0iMSIvPgo8cmVjdCB4PSIxMyIgeT0iNTEzIiB3aWR0aD0iMTY3IiBoZWlnaHQ9IjQ4IiBmaWxsPSIjZWRmM2Y3IiBzdHJva2U9Im5vbmUiIHJ4PSI0Ii8+Cjx0ZXh0IHg9Ijk2IiB5PSI1NDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMjJlNDYiPuebruagh+ecn+Wunuagh+etvjwvdGV4dD4KPGxpbmUgeDE9IjE4MCIgeTE9IjUzNyIgeDI9IjIyNiIgeTI9IjUzNyIgc3Ryb2tlPSIjMTIyZTQ2IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTIzNCA1MzdsLTEyIC03djE0WiIgZmlsbD0iIzEyMmU0NiIvPgo8dGV4dCB4PSIyNDkiIHk9IjU0NSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIyZTQ2Ij7kuovlkI7or4TliIY8L3RleHQ+Cjx0ZXh0IHg9IjM2NyIgeT0iNTQ1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMjJlNDYiPuWbm+adoei3r+W+hOS9v+eUqOWQjOS4gOaJueagt+acrOeahOmihOa1i+iusOW9le+8jOaMieW3peWGteWSjOexu+WIq+mFjeWvueOAgjwvdGV4dD4KPHJlY3QgeD0iMTIiIHk9IjU4NSIgd2lkdGg9IjQ4MCIgaGVpZ2h0PSI2NCIgZmlsbD0iIzEyMmU0NiIgc3Ryb2tlPSJub25lIiByeD0iNiIvPgo8cmVjdCB4PSI1MDYiIHk9IjU4NSIgd2lkdGg9IjQ4MiIgaGVpZ2h0PSI2NCIgZmlsbD0iIzAwNmU3MCIgc3Ryb2tlPSJub25lIiByeD0iNiIvPgo8dGV4dCB4PSIyNTIiIHk9IjYyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+UlEyICAg6YCQ57G75q+U6L6D5Ya757uT5LiO5pu05paw55qE5ryP5oql5ZKM6K+v5oqlPC90ZXh0Pgo8dGV4dCB4PSI3NDciIHk9IjYyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+UlEzICAg5q+U6L6D5Lik6KGM5aKe55uKICAoVOKCgSDiiJIgRuKCgSkg4oiSIChU4oKAIOKIkiBG4oKAKTwvdGV4dD4KPC9nPjwvc3ZnPgo="><figcaption><strong>图 1　同一目标流上的四条诊断路径。</strong> 对每套传感器配置，常规训练和域泛化训练各产生一个起点。每个起点复制为冻结与适应两份，分别记录同一批样本的预测。图示协议先预测后更新。若更新后重推本批，或改变离线样本的访问权限，应单列比较。</figcaption></figure>
+<h3 id="已有综述与本文的研究问题">1.3 已有综述与本文的研究问题</h3>
+<p>已有综述讨论了如何融合多源信号、训练可迁移的模型以及更新部署中的模型。本文追问，看到一次性能改善后，凭什么决定更换传感器、调整训练或开启在线更新？<a href="#tab-1">表 1</a> 展示了更换参照如何改变这三项判断。</p>
+<div class="sheet"><table id="tab-1"><caption>表 1　与既有综述的分工及本文复算改变的判断</caption>
+
+<thead>
+<tr class="header">
+<th scope="col">最接近的综述及其覆盖范围</th>
+<th scope="col">本文在研究内部复算的结果</th>
+<th scope="col">对诊断决策的影响与边界</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>传感器融合综述讨论模态消融和缺失输入测试 <span class="citation" data-cites="Bhusare2026Fusion Wang2026Industrial">(<a href="#ref-Bhusare2026Fusion" role="doc-biblioref">Bhusare and Sayyad 2026, sec. 4.2</a>; <a href="#ref-Wang2026Industrial" role="doc-biblioref">Yangfeng Wang et al. 2026</a>)</span></td>
+<td>电机 T3 中电流减声学的独立准确率差为 −38.14 个百分点，遮挡损失差为 +10.73 个百分点</td>
+<td>单独使用时落后的信号，缺失时可能造成更大损失。不能按独立排名直接决定删去哪个传感器</td>
+</tr>
+<tr class="even">
+<td>机械验证审查区分物理独立性和域偏移，在线适应综述强调流构成 <span class="citation" data-cites="Horvath2026Audit Zhao2024DGFD Lin2027OOD Wang2025OTTA">(<a href="#ref-Horvath2026Audit" role="doc-biblioref">Horvath 2026, sec. 2.6</a>; <a href="#ref-Zhao2024DGFD" role="doc-biblioref">Zhao, Zio, and Shen 2024</a>; <a href="#ref-Lin2027OOD" role="doc-biblioref">Lin et al. 2027</a>; <a href="#ref-Wang2025OTTA" role="doc-biblioref">Z. Wang et al. 2025</a>)</span></td>
+<td>轴承初始校准 中，四工况等权的漏报率变化为 −6.97 个百分点，去掉低速工况后其余三项等权为 +1.80 个百分点</td>
+<td>同一组配对结果对工况构成敏感。无法从工况平均值判断哪类故障在持续更新后更易漏报</td>
+</tr>
+<tr class="odd">
+<td>多模态综述同时讨论 DG 与 TTA，部署综述分析适应所需的训练准备 <span class="citation" data-cites="Dong2026MM Xiao2024Beyond">(<a href="#ref-Dong2026MM" role="doc-biblioref">Dong, Liu, et al. 2026, secs. IV–V</a>; <a href="#ref-Xiao2024Beyond" role="doc-biblioref">Z. Xiao and Snoek 2024, sec. IV</a>)</span></td>
+<td>单通道轴承算例 中，80 组有 18 组的适应后排名与增益排名相反，仅 3 组同时出现两起点增益异号</td>
+<td>选择适应后的系统和决定是否更新已有系统需要不同参照。训练增强的结果不能替代多模态 DG 的检验</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　各行独立复算。第一行固定任务并比较不同信号，第二行用校准减未校准，第三行按 10 个方向、4 种顺序和 2 条规则计数。三行均不按独立论文数加权。</p>
+<p>本文的贡献在于将上述决策分别落实到可复查的实验对照，并在对照缺失时给出数据仍能约束的范围。三个问题按设备从传感器选用到部署更新的顺序展开。</p>
+<ol type="1">
+<li><strong>RQ1　工况变化如何影响不同模态对各类故障的诊断能力？</strong> 分开考察独立模型的诊断能力、融合模型对输入的依赖和增加一种信号后的净收益。</li>
+<li><strong>RQ2　在线适应改善了哪些类别，又损害了哪些类别？</strong> 核查能否在同一流上区分正常误报、故障漏报与故障间错分。只提供工况或整段结果时，明确这些结果能约束哪些错误。</li>
+<li><strong>RQ3　源域训练方式如何影响后续适应收益？</strong> 对常规训练与专门 DG 分别计算适应相对冻结的增益，分离训练起点差异与后续更新的贡献。</li>
+</ol>
+<p>第 2 章说明可比实验的选择方法。第 3–4 章从物理观测追溯到训练完成时的冻结参照。第 5–6 章固定参照，沿时间顺序核查部署更新的收益及代价。第 7 章更换训练起点，再比较同一更新规则的效果。第 8 章说明如何在同一批记录上检验三项判断。</p>
+<h2 id="综述方法与任务边界">2 综述方法与任务边界</h2>
+<h3 id="文献识别筛选和版本核对">2.1 文献识别、筛选和版本核对</h3>
+<p>本文以实验对照为单位开展批判性综述。检索以 2020 年以来的工作为主，向前追溯影响任务定义和评价协议的早期研究。检索词分为四组，分别覆盖机械故障诊断、物理传感器与融合、域泛化及测试时适应。对于题名和摘要只描述算法、实际使用的传感器仅见于实验部分的工作，另设不强制出现模态词的检索式。有关训练机制的通用多模态研究通过追引补充，单独标明其原始应用领域。</p>
+<p>截至 2026 年 12 月 22 日，前期定向检索和初筛形成 121 个工作编号。IEEE Xplore 两条扩展式分别返回 284 和 27 条记录，按编号合并为 308 条，保留 2020 年以来的 299 条。arXiv 补检按编号得到 43 条，保留同期 38 条。按 DOI、预印本编号、规范化题名及作者交叉匹配，IEEE 与前期重复 45 项，arXiv 与合并后的集合重复 15 项。再加定向追引的训练方法和轴承校准研究各一项，共登记 400 个工作编号。不同版本仅关联题录，数值依实际读取版本提取。题名相近而实验独立性不明的版本单列，不能作为独立复现。来源与去重过程见<a href="#fig-2">图 2</a>，扩展检索的范围见附录 A。</p>
+<figure id="fig-2"><img alt="从题录归并到重点核查的分流及证据用途" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDYzNiIgd2lkdGg9IjEwMDAiIGhlaWdodD0iNjM2IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPuWbviAy44CA5YCZ6YCJ5p2l5rqQ44CB5Y676YeN5LiO6YeN54K55qC45p+lPC90aXRsZT4KPGRlc2MgaWQ9ImRlc2MiPuWJjeacnzEyMemhueWKoElFRUXmlrDlop4yNTTpobnjgIFhclhpduaWsOWinjIz6aG55LiO6L+95byVMumhue+8jOWFsTQwMOmhueOAguWFtuS4remHjeeCuTMx6aG55YiG5Li65a6e6aqMMTjpobnjgIHku6PnoIEz6aG544CB5b6F5qC4MTDpobnjgILlhbbku5YzNjnpobnliIbliJfnlKjpgJTjgII8L2Rlc2M+CjxyZWN0IHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjYzNiIgZmlsbD0id2hpdGUiLz4KPGcgZm9udC1mYW1pbHk9Ik5vdG8gU2FucyBDSksgU0MsIE1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZmlsbD0iIzEzMmY0OSI+CjxwYXRoIGQ9Ik0xMjggMTQwVjE2OUg4NzBWMTQwTTM3NSAxNDBWMTY5TTYyNSAxNDBWMTY5TTUwMCAxNjlWMjAyTTUwMCAyNzNWMzAwSDIyOFYzMzBNNTAwIDMwMEg3MzBWMzMwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NTYwNzUiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNNDkwIDE4OWgyMGwtMTAgMTV6TTIxOCAzMTdoMjBsLTEwIDE1ek03MjAgMzE3aDIwbC0xMCAxNXoiIGZpbGw9IiM0NTYwNzUiLz4KPHJlY3QgeD0iMTEiIHk9IjEwIiB3aWR0aD0iMjM0IiBoZWlnaHQ9IjEzMCIgcng9IjciIGZpbGw9IiNlOWYwZjYiLz4KPHRleHQgeD0iMTI4IiB5PSI0NiIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEzMmY0OSI+5YmN5pyf5YCZ6YCJPC90ZXh0Pgo8dGV4dCB4PSIxMjgiIHk9Ijg0IiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTMyZjQ5Ij7mjInlt6XkvZzlvZLlubY8L3RleHQ+Cjx0ZXh0IHg9IjEyOCIgeT0iMTIyIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDA2OTZiIj4xMjEg6aG5PC90ZXh0Pgo8cmVjdCB4PSIyNTkiIHk9IjEwIiB3aWR0aD0iMjM0IiBoZWlnaHQ9IjEzMCIgcng9IjciIGZpbGw9IiNlOWYwZjYiLz4KPHRleHQgeD0iMzc2IiB5PSI0NiIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEzMmY0OSI+SUVFRSBYcGxvcmU8L3RleHQ+Cjx0ZXh0IHg9IjM3NiIgeT0iODQiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMzJmNDkiPjI5OSDpobnkuK3ph43lpI0gNDU8L3RleHQ+Cjx0ZXh0IHg9IjM3NiIgeT0iMTIyIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDA2OTZiIj7mlrDlop4gMjU0IOmhuTwvdGV4dD4KPHJlY3QgeD0iNTA3IiB5PSIxMCIgd2lkdGg9IjIzNCIgaGVpZ2h0PSIxMzAiIHJ4PSI3IiBmaWxsPSIjZTlmMGY2Ii8+Cjx0ZXh0IHg9IjYyNCIgeT0iNDYiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMzJmNDkiPmFyWGl2PC90ZXh0Pgo8dGV4dCB4PSI2MjQiIHk9Ijg0IiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTMyZjQ5Ij4zOCDpobnkuK3ph43lpI0gMTU8L3RleHQ+Cjx0ZXh0IHg9IjYyNCIgeT0iMTIyIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDA2OTZiIj7mlrDlop4gMjMg6aG5PC90ZXh0Pgo8cmVjdCB4PSI3NTUiIHk9IjEwIiB3aWR0aD0iMjM0IiBoZWlnaHQ9IjEzMCIgcng9IjciIGZpbGw9IiNlOWYwZjYiLz4KPHRleHQgeD0iODcyIiB5PSI0NiIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEzMmY0OSI+5a6a5ZCR6L+95byVPC90ZXh0Pgo8dGV4dCB4PSI4NzIiIHk9Ijg0IiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTMyZjQ5Ij7orq3nu4Pmlrnms5XkuI7moKHlh4Y8L3RleHQ+Cjx0ZXh0IHg9Ijg3MiIgeT0iMTIyIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDA2OTZiIj7mlrDlop4gMiDpobk8L3RleHQ+CjxyZWN0IHg9IjIzMyIgeT0iMjAzIiB3aWR0aD0iNTM0IiBoZWlnaHQ9IjcwIiByeD0iNyIgZmlsbD0iIzE3Mzc1NCIvPgo8dGV4dCB4PSI1MDAiIHk9IjI0OCIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiPueZu+iusCA0MDAg5Liq5bel5L2c57yW5Y+377yM5oyJ55So6YCU5YiG5rWBPC90ZXh0Pgo8cmVjdCB4PSIxMCIgeT0iMzMyIiB3aWR0aD0iNDM2IiBoZWlnaHQ9IjI0MiIgcng9IjciIGZpbGw9IiNlNGY0ZjAiLz4KPHJlY3QgeD0iMTAiIHk9IjMzMiIgd2lkdGg9IjQzNiIgaGVpZ2h0PSI1NiIgcng9IjciIGZpbGw9IiMwMDY5NjkiLz4KPHRleHQgeD0iMjI4IiB5PSIzNzAiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIj7ph43ngrnmoLjmn6XjgIAzMTwvdGV4dD4KPHRleHQgeD0iMzMiIHk9IjQyNyIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTczNzU0Ij7lrp7pqozmraPmlofmiJblhajmlofmj5Dlj5borrDlvZU8L3RleHQ+Cjx0ZXh0IHg9IjQyMyIgeT0iNDI3IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBmaWxsPSIjMDA2OTY5Ij4xODwvdGV4dD4KPHRleHQgeD0iMzMiIHk9IjQ4MiIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTczNzU0Ij7ku6Xlm7rlrprniYjmnKzku6PnoIHkuLrkuLs8L3RleHQ+Cjx0ZXh0IHg9IjQyMyIgeT0iNDgyIiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBmaWxsPSIjMDA2OTY5Ij4zPC90ZXh0Pgo8dGV4dCB4PSIzMyIgeT0iNTM3IiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxNzM3NTQiPumimOW9leaIluaRmOimgeetie+8jOWFs+mUruWvueeFp+W+heaguDwvdGV4dD4KPHRleHQgeD0iNDIzIiB5PSI1MzciIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJlbmQiIGZpbGw9IiMwMDY5NjkiPjEwPC90ZXh0Pgo8cmVjdCB4PSI0NjgiIHk9IjMzMiIgd2lkdGg9IjUyMiIgaGVpZ2h0PSIyNDIiIHJ4PSI3IiBmaWxsPSIjZWRmMmY2Ii8+CjxyZWN0IHg9IjQ2OCIgeT0iMzMyIiB3aWR0aD0iNTIyIiBoZWlnaHQ9IjU2IiByeD0iNyIgZmlsbD0iIzE3Mzc1NCIvPgo8dGV4dCB4PSI3MjkiIHk9IjM3MCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiPuWFtuS7lueUqOmAlOS4juW+heafpeiusOW9leOAgDM2OTwvdGV4dD4KPHRleHQgeD0iNDkxIiB5PSI0MjciIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzE3Mzc1NCI+5py65qKw5a6e6aqM5Y+C54WnIDXvvIzmlrnms5Xlj4LnhacgOTwvdGV4dD4KPHRleHQgeD0iOTY3IiB5PSI0MjciIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJlbmQiIGZpbGw9IiMxNzM3NTQiPjE0PC90ZXh0Pgo8dGV4dCB4PSI0OTEiIHk9IjQ2OSIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTczNzU0Ij7nu7zov7Dnur/ntKIgMTPvvIzovrnnlYzlj4LnhacgNzM8L3RleHQ+Cjx0ZXh0IHg9Ijk2NyIgeT0iNDY5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBmaWxsPSIjMTczNzU0Ij44NjwvdGV4dD4KPHRleHQgeD0iNDkxIiB5PSI1MTEiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzE3Mzc1NCI+56CU56m25a+56LGh5LiN56ymIDTvvIzljY/orq7lvoXmoLggMjY8L3RleHQ+Cjx0ZXh0IHg9Ijk2NyIgeT0iNTExIiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBmaWxsPSIjMTczNzU0Ij4zMDwvdGV4dD4KPHRleHQgeD0iNDkxIiB5PSI1NTMiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzE3Mzc1NCI+5LuF55WZ6aKY5b2VPC90ZXh0Pgo8dGV4dCB4PSI5NjciIHk9IjU1MyIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9ImVuZCIgZmlsbD0iIzE3Mzc1NCI+MjM5PC90ZXh0Pgo8dGV4dCB4PSI1MDAiIHk9IjYxNyIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzM4NTM2YiI+5YiG5rWB5L6d5o2u5Li65Y+v5qC45a6e55qE5p2Q5paZ5Y+K5YW255So6YCU44CC5pyq6I635YWo5paH5oiW5LuF55WZ6aKY5b2V77yM5Z2H5LiN5Luj6KGo5Y6f56CU56m257y65bCR5a+554Wn44CCPC90ZXh0Pgo8L2c+Cjwvc3ZnPgo="><figcaption><strong>图 2　批判性综述的候选来源与选例过程。</strong> 数字按工作编号统计，在前期候选基础上依次去重。分流表示本次审查的实际用途，未获全文和暂留题录均不作实验缺失的证据。另选 18 篇综述用于界定贡献，10 篇核查相关正文，8 篇依据摘要、图题或预览。其一也在综述追引记录中，两层计数不相加。</figcaption></figure>
+<p>我们优先核查三类研究。第一类能在同一设备任务上比较独立模态、输入遮挡或改变配置后的预测。第二类能在可识别的评分集上比较校准、冻结或更新效果。第三类描述了源端训练与适应的组合，可能提供两种训练起点的对照。对单通道、二元检测、离线迁移和跨领域方法，仅提取可说明比较逻辑或适用边界的部分。依据原表或公开得分复算时，要求指标、对照方向和评分对象可定位。摘要仅用于说明作者描述的方法。实现仅用于核查所读版本的执行路径。</p>
+<p>首轮重点复筛覆盖 29 项工作、32 个核查单元。两种源域设置、两套设备和两种校准方案分别使其中三项各多一个单元。补核两篇在线适应论文的摘要后，重点组共 31 项，其中 18 项有相关实验正文或全文提取记录，3 项主要依据代码，10 项仅核到题录、摘要或预览。其余 369 项中，14 项沿用早期机械对照或方法参照，13 项用于综述追引，73 项说明任务边界，4 项研究对象不符，26 项协议待核，239 项仅留题录。重点核查并不要求研究结果显著或方向为正。</p>
+<p>本次为单人辅助筛选，未进行独立双人复筛。Web of Science 与 Scopus 未取得可核验的结果集。选例及部分敏感性分析发生在查阅结果之后。下文用可追溯的例子检验哪些推断会失效，不据此估计全领域的效果分布或断言尚无其他研究。</p>
+<h3 id="研究对象与协议分类">2.2 研究对象与协议分类</h3>
+<p>核心任务为电机、轴承、齿轮箱及机器人机械部件在转速、负载或设备变化下的已知类别故障诊断。训练和评估采用相同的类别定义，推理时使用至少两种不同物理来源的观测。未知故障拒识、二元异常检测、单物理量多测点和跨领域方法作为相邻证据。健康状态估计与剩余寿命预测不属于本文的故障分类范围。</p>
+<p>物理模态按模型实际接收的观测确定。三轴加速度描述同一种物理量的不同方向。同一振动记录转换成频谱或时频图，增加了表示形式。转速若只用于划分工况或转换采样坐标，属于实验条件或预处理信息。若其测量序列与其他信号共同参与分类，则作为输入单列。对于训练时可用、部署时缺失的信号，还需区分教师模型获得的信息和实际部署模型接收的信息。 这些区分在机器人诊断中尤为重要，同一个控制量既可能用于描述动作，也可能直接参与判断 <span class="citation" data-cites="Qiao2026Robots">(<a href="#ref-Qiao2026Robots" role="doc-biblioref">Qiao et al. 2026, sec. 2</a>)</span>。</p>
+<p>传统机械域适应研究常按差异度量、对抗学习或重构方式归纳方法 <span class="citation" data-cites="Zhang2023DA">(<a href="#ref-Zhang2023DA" role="doc-biblioref">Zhang et al. 2023</a>)</span>。本文另按目标数据首次参与模型构建或预测的时间划分学习设定，并核对源数据访问权限、目标监督、类别空间与更新协议 <span class="citation" data-cites="Liu2026Deployment Liang2025TTA">(<a href="#ref-Liu2026Deployment" role="doc-biblioref">Jindong Liu et al. 2026</a>; <a href="#ref-Liang2025TTA" role="doc-biblioref">Liang, He, and Tan 2025</a>)</span>。严格的源域泛化要求训练、验证、预处理参数估计和模型选择均不依赖目标工况。部署前已取得目标集合并据此调整模型的离线域适应单列。测试时才开始利用无标签目标样本的研究，进一步区分逐批更新、整域多轮优化和跨工况延续状态。在线适应描述样本到达与处理方式，持续适应强调模型状态能否跨环境保留。两者都不能单独确定每批的梯度步数 <span class="citation" data-cites="Wang2025OTTA Chen2026DiagConTA">(<a href="#ref-Wang2025OTTA" role="doc-biblioref">Z. Wang et al. 2025</a>; <a href="#ref-Chen2026DiagConTA" role="doc-biblioref">B. Chen et al. 2026</a>)</span>。</p>
+<div class="sheet"><table id="tab-2"><caption>表 2　代表性实验的输入、工况和信息条件</caption>
+
+<thead>
+<tr class="header">
+<th scope="col">研究与设备</th>
+<th scope="col">推理输入</th>
+<th scope="col">划分与工况轨迹</th>
+<th scope="col">目标使用及计分规则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ren 等，压缩机与轮对轴承 <span class="citation" data-cites="Ren2026UCF">(<a href="#ref-Ren2026UCF" role="doc-biblioref">Ren et al. 2026</a>)</span></td>
+<td>振动、声发射</td>
+<td>两套试验共 14 个跨工况任务</td>
+<td>源域训练，目标仅测试。按任务报告 5 次试验均值</td>
+</tr>
+<tr class="even">
+<td>Huang 与 Tong，自建轴承台架 <span class="citation" data-cites="Huang2026Distill">(<a href="#ref-Huang2026Distill" role="doc-biblioref">Huang and Tong 2026</a>)</span></td>
+<td>振动、空气声</td>
+<td>空载、半载、额定负载间的 3 个方向</td>
+<td>目标工况的 20% 用于验证，80% 用于测试，单列为目标可见</td>
+</tr>
+<tr class="odd">
+<td>Kaya 与 Esmaeili Jobani，电机轴承 <span class="citation" data-cites="Kaya2026IoT">(<a href="#ref-Kaya2026IoT" role="doc-biblioref">Kaya and Jobani 2026</a>)</span></td>
+<td>振动、相电流</td>
+<td>4 个工作点逐一留出，源侧按测量文件分组</td>
+<td>目标工况不参与训练与验证。单次划分与多种子结果分列</td>
+</tr>
+<tr class="even">
+<td>Xia 等，感应电机 <span class="citation" data-cites="Xia2026Dual">(<a href="#ref-Xia2026Dual" role="doc-biblioref">Xia et al. 2026</a>)</span></td>
+<td>振动、电流、空气声</td>
+<td>恒速训练，分别测试恒速、循环变速与循环变负载</td>
+<td>比较独立模型、完整模型与测试时置零。未按连续在线更新解释</td>
+</tr>
+<tr class="odd">
+<td>Dong 等，HUST 电机基准 <span class="citation" data-cites="Dong2026MMDGBench">(<a href="#ref-Dong2026MMDGBench" role="doc-biblioref">Dong, Li, et al. 2026</a>)</span></td>
+<td>振动、空气声</td>
+<td>4 个稳态转速，三源留一与单源迁移</td>
+<td>按训练域验证结果选模，冻结评分，排除目标监督参照</td>
+</tr>
+<tr class="even">
+<td>Wang 等，电机故障注入 <span class="citation" data-cites="Wang2026Replay">(<a href="#ref-Wang2026Replay" role="doc-biblioref">Yakun Wang et al. 2026</a>)</span></td>
+<td>采集八路，实际六路的对应关系待核</td>
+<td>20→30→15→40 N·m，每段先正常后注入一种故障</td>
+<td>完整法回放离线样本，每次更新 30 轮，整段评分。逐批计分及复位时点待核</td>
+</tr>
+<tr class="odd">
+<td>Liu 等，齿轮箱 <span class="citation" data-cites="Liu2026CGSA">(<a href="#ref-Liu2026CGSA" role="doc-biblioref">Jiaming Liu et al. 2026</a>)</span></td>
+<td>两组三轴振动</td>
+<td>原始数据先划分再分窗，段中注入故障</td>
+<td>先预测，后按可靠样本选择性更新。保留冻结参照，跨场景复位待核</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　按部署时实际接收的物理信号划分模态，试验次数与迁移方向分列。表中后两项用于解释部署协议。电机采集通道尚不能与模型输入逐一对应，齿轮箱则有多个振动测点。两者均不据此计为已确认的多物理模态在线适应实验。</p>
+<h3 id="证据提取与综合">2.3 证据提取与综合</h3>
+<p>参照已有实验级验证审查对物理独立性与工况偏移的区分 <span class="citation" data-cites="Horvath2026Audit">(<a href="#ref-Horvath2026Audit" role="doc-biblioref">Horvath 2026, sec. 2.6</a>)</span>，本文以研究内的一组可比实验为分析单位。先确认设备、类别定义、源域组成、目标方向和测试样本，再核查模型结构、初始化、训练预算、验证标准及重复试验。对于分窗信号，记录训练集与测试集是在原始记录级还是窗口级划分，检查重叠窗口能否跨集合出现。若一段连续测量产生大量窗口，窗口数只能说明评分样本量，不能据此认定存在同等数量的独立设备或独立运行。</p>
+<p>比较在线方法时还要匹配检查点、测试顺序、批次边界和状态复位规则。分别记录模型是否使用当前批统计量、计分前完成的参数更新次数，以及能否访问源样本或历史目标样本。对目标标签的使用，分别记录事后评分、构造实验顺序、调参和选模四种用途。有拒识或筛选时，同时报告覆盖率和共同样本上的性能，避免因剔除困难样本而高估改进。</p>
+<p>证据等级针对具体判断确定。<strong>直接证据</strong>具有回答该问题所需的配对条件。<strong>部分证据</strong>可以比较其中一个环节，例如同工况的融合准确率，但不能定位到故障类别。<strong>相邻证据</strong>说明机制或评估方法，其任务或输入超出核心范围。<strong>待核证据</strong>仍缺正文、配置或划分信息。同一项研究可以直接支持某个任务的分数比较，同时只为类别层面的解释提供部分证据。</p>
+<p><a href="#tab-8">表 8</a> 另按主张区分三种结论。<strong>限定实验观察</strong>指可由指定数据与协议直接复核的结果。<strong>部分支持结论</strong>有相关对照，但从场景推及类别、从单一输入推及多物理输入或从校准推及持续更新仍需额外证据。<strong>待验证假设</strong>给出尚需检验的方向。单篇研究的证据等级和综合结论的适用范围分别判断。例如，单通道实验能直接检验其自身的增益排序，对多模态部署仅提供相邻证据。</p>
+<p>定量综合优先采用同一研究、同一指标下的配对差值。准确率和漏报率以百分数表示，差值用百分点。宏平均 F1 保留原始比例或注明 0–100 标度，差值统一换算为宏平均 F1 点。正号表示前者高于参照，漏报率上升意味着诊断受损。除另有说明外，多个迁移方向等权汇总，并保留增益为负的方向。对原文列出的平均值直接作差时注明依据。对任务逐一复算时先作差再汇总。由于训练域、测试域和基础模型常被重复使用，方向数、种子数和方法数均不作为独立研究数。本文不合并不同研究的绝对分数进行算法排名。</p>
+<p>对训练起点 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">j\in\{0,1\}</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>j</mi></msub><annotation encoding="application/x-tex">F_j</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>j</mi></msub><annotation encoding="application/x-tex">T_j</annotation></semantics></math> 分别表示冻结与适应得分，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>j</mi></msub><mo>=</mo><msub><mi>T</mi><mi>j</mi></msub><mo>−</mo><msub><mi>F</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">G_j=T_j-F_j</annotation></semantics></math> 为适应增益，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><msub><mi>G</mi><mn>1</mn></msub><mo>−</mo><msub><mi>G</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">I=G_1-G_0</annotation></semantics></math> 为交互差。差值以可获得的最高精度计算，再按展示位数舍入。同一论文中，设备、评分集或部署权限改变就分列。原表仅给出均值时，配对指对齐实验条件后作差，不据此假定获得了配对种子或逐窗预测。</p>
+<h2 id="工况变化与模态异质性">3 工况变化与模态异质性</h2>
+<p>多传感器融合研究通常沿测量来源和融合层次组织方法 <span class="citation" data-cites="Kibrete2024Sensor Wang2026MSDF Xu2026Fusion">(<a href="#ref-Kibrete2024Sensor" role="doc-biblioref">Kibrete, Woldemichael, and Gebremedhen 2024</a>; <a href="#ref-Wang2026MSDF" role="doc-biblioref">Qi Wang et al. 2026</a>; <a href="#ref-Xu2026Fusion" role="doc-biblioref">Xu et al. 2026</a>)</span>。对引言中的电机，选择麦克风还要回答一个更具体的问题。它在哪些工况下提供了振动模型未能识别的故障信息？</p>
+<h3 id="工况发生变化时两路传感器观测到了什么">3.1 工况发生变化时，两路传感器观测到了什么</h3>
+<p>先考虑一段同步记录。电机壳体上的加速度计测量安装点的机械振动，麦克风记录传播到测点的声压，电流传感器记录定子回路中的电流。三者可以对应同一段运行过程，但物理量、传播路径与信号处理方式不同。研究中统称的“声信号”还需要细分。例如，Xia 等使用六个麦克风采集空气声，Ren 等在压缩机缸体上安装声发射传感器，声发射和振动信号的采样率分别为 200 kHz 和 12.8 kHz <span class="citation" data-cites="Xia2026Dual Ren2026UCF">(<a href="#ref-Xia2026Dual" role="doc-biblioref">Xia et al. 2026</a>; <a href="#ref-Ren2026UCF" role="doc-biblioref">Ren et al. 2026</a>)</span>。将两项工作都归入声振融合便于检索，解释结果时则应保留具体测量方式。</p>
+<p>比较多路信号首先需统一观测时间。Li 等的轴承试验以 51.2 kHz 采集振动，以 2 kHz 采集电流、转速和转矩。各路分别取 2048 点与 80 点，对应相同的 40 ms。分窗后，各路频域特征共同进入图模型 <span class="citation" data-cites="Li2026AGTN">(<a href="#ref-Li2026AGTN" role="doc-biblioref">G. Li et al. 2026</a>)</span>。Ren 等保留振动与声发射的原始采样率，在同步采集的基础上进行特征交互 <span class="citation" data-cites="Ren2026UCF">(<a href="#ref-Ren2026UCF" role="doc-biblioref">Ren et al. 2026</a>)</span>。两例说明，核查同步关系时需要了解窗口的起止时刻和物理时长。仅知道两路输入向量的长度，无法判断二者是否描述同一事件。</p>
+<p>即使物理时长相同，窗口覆盖的机械运动也随转速变化。若转速 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n(t)</annotation></semantics></math> 以 r/min 表示，时间以秒计，则长度为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 的窗口内，轴转过的圈数为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>60</mn></mfrac><msubsup><mo>∫</mo><mi>t</mi><mrow><mi>t</mi><mo>+</mo><mi>T</mi></mrow></msubsup><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>u</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N(t,T)=\frac{1}{60}\int_t^{t+T} n(u)\,\mathrm{d}u .
+</annotation></semantics></math></p>
+<p>Xia 等采用 0.2 s 的无重叠窗口。在 1200 和 2400 r/min 两个恒速工况下，一个窗口分别覆盖 4 和 8 转。在二者之间循环加减速时，窗口中的转数还取决于采样时刻和转速轨迹 <span class="citation" data-cites="Xia2026Dual">(<a href="#ref-Xia2026Dual" role="doc-biblioref">Xia et al. 2026</a>, 表 3–4)</span>。这个换算刻画了观测条件的变化。若要把准确率变化归因于冲击周期、背景噪声或电磁耦合中的某一因素，还需要有针对性的信号分析或受控实验。</p>
+<p>因此，本文将转速或负载改变、传感器位置或传播路径改变、人工加噪和通道缺失分别编码。前两类变化可能同时改变多个通道的分布，后两类常用于探查特定扰动下模型的敏感性。即使它们都使准确率下降，对应的工程措施也不同。转速变化涉及跨工作点泛化，通道失效还涉及是否允许缺失输入以及模型能否在缺失状态下运行。</p>
+<h3 id="如何判断同一故障的优势模态随工况改变">3.2 如何判断同一故障的优势模态随工况改变</h3>
+<p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>c</mi><mo>,</mo><mi>d</mi></mrow></msub><annotation encoding="application/x-tex">S_{c,d}</annotation></semantics></math> 为工况 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> 下真实类别为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>、两种输入均可用且两模型均给出预测的共同测试样本集。独立训练的模态模型 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> 对样本 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> 的预测记为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mrow><mi>m</mi><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">\hat y_{m,i}</annotation></semantics></math>。当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>S</mi><mrow><mi>c</mi><mo>,</mo><mi>d</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">|S_{c,d}|&gt;0</annotation></semantics></math> 时，定义</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>S</mi><mrow><mi>c</mi><mo>,</mo><mi>d</mi></mrow></msub></mrow></munder><mn>𝟏</mn><mrow><mo stretchy="true" form="prefix">[</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mrow><mi>m</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mi>c</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>S</mi><mrow><mi>c</mi><mo>,</mo><mi>d</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>r</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>r</mi><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+r_m(c,d)=\frac{\sum_{i\in S_{c,d}}\mathbf{1}[\hat y_{m,i}=c]}{|S_{c,d}|},
+\qquad
+D_{a,b}(c,d)=r_a(c,d)-r_b(c,d).
+</annotation></semantics></math></p>
+<p>固定类别、源模型和判决规则后，若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><msub><mi>d</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>D</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_{a,b}(c,d_1)D_{a,b}(c,d_2)&lt;0</annotation></semantics></math>，两路召回率的排序在这两个工况间反转。差值为零记为并列，某一工况没有共同样本时不判定。若因缺失或拒识缩小了样本集，应另报覆盖率。接近零的差异要结合支持数和独立重复解释。若更换测试工况时也重选了源域，排序变化只能归于迁移任务整体。</p>
+<p>现有结果常常只给出了上述比较的一部分。Sowmya 等的部件诊断实验中，采用径向基核支持向量机时，轴任务上声学和振动准确率分别为 77.01% 和 68.20%，轴承任务上分别为 67.40% 和 86.04% <span class="citation" data-cites="Sowmya2025Sound">(<a href="#ref-Sowmya2025Sound" role="doc-biblioref">Sowmya, Saimurugan, and Venkatesh 2025</a>, 表 7–9)</span>。声学相对振动的差值从 +8.81 个百分点变成 −18.64 个百分点，但比较对象也从轴的二分类换成了轴承的四分类。这一结果说明传感器评价与诊断任务有关，不能据此判断某一故障在换速后更适合由哪一路信号识别。</p>
+<p>另一类研究已经区分了故障类别，却缺少对应的工况维度。Ali 等分别利用电流和振动识别定子健康、匝间短路和线圈间短路，给出了两种输入的混淆矩阵。随后展示的转子分类涉及另一组状态 <span class="citation" data-cites="Ali2026Hypergraph">(<a href="#ref-Ali2026Hypergraph" role="doc-biblioref">Ali et al. 2026</a>, 作者稿图 5–6)</span>。将两张图并排能够比较不同部件任务的难点，仍缺少同一定子故障在第二个工作点的对照。</p>
+<p>还需确认类别结果与工况结果来自同一划分。Wang 等在两个转速训练、一个转速留出的试验中，报告 MTMAGNet 在留出 3000 r/min 时的准确率为 75.36%。同文逐类表中，3000 r/min 下七个类别各有 80 个样本，列出的召回率均为 1 <span class="citation" data-cites="Wang2026MTMAG">(<a href="#ref-Wang2026MTMAG" role="doc-biblioref">T. Wang et al. 2026</a>, 表 11–12)</span>。用这七行的显示值复算，准确率为 560/560，对应表 10 的同速准确率 100%，与表 11 的留出转速结果相差 24.64 个百分点。数值吻合仍不能证明使用了同一划分。<a href="#fig-3">图 3</a>B 将转速与类别结果分列。</p>
+<h3 id="独立表现模型依赖和融合互补">3.3 独立表现、模型依赖和融合互补</h3>
+<p>用一种信号训练诊断模型，回答的是该信号单独能支持多好的识别。固定已训练的融合模型，把其中一路置零，则测量模型对这种输入干预的敏感程度。若工程问题是能否取消某个传感器，更有针对性的对照是在相同划分和相近预算下，用其余信号重新训练模型。</p>
+<p>Xia 等的感应电机试验可以在同一组任务中直接比较前两种判断。作者用三轴振动的短时傅里叶变换、声学的梅尔频谱和三相电流的原始波形作为输入。独立模型保留域级解耦，电流分支采用一维网络，振动和声学分支采用二维网络 <span class="citation" data-cites="Xia2026Dual">(<a href="#ref-Xia2026Dual" role="doc-biblioref">Xia et al. 2026</a>, 作者稿第 4 节)</span>。因此独立准确率同时反映传感器、输入表示和编码器的作用。</p>
+<p>设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>m</mi></msub><annotation encoding="application/x-tex">A_m</annotation></semantics></math> 为单模态 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> 的独立准确率，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>F</mi></msub><annotation encoding="application/x-tex">A_F</annotation></semantics></math> 为完整融合模型的准确率，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mrow><mi>F</mi><mo>,</mo><mi>−</mi><mi>m</mi></mrow></msub><annotation encoding="application/x-tex">A_{F,-m}</annotation></semantics></math> 为推理时遮挡该模态后的准确率。用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>m</mi></msub><mo>=</mo><msub><mi>A</mi><mi>F</mi></msub><mo>−</mo><msub><mi>A</mi><mrow><mi>F</mi><mo>,</mo><mi>−</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_m=A_F-A_{F,-m}</annotation></semantics></math> 表示遮挡损失。以下标 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi></mrow><annotation encoding="application/x-tex">\mathrm{cur}</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi></mrow><annotation encoding="application/x-tex">\mathrm{aco}</annotation></semantics></math> 分别表示电流与声学，任务 T3 中二者独立准确率分别为 22.76% 和 60.90%，相差 −38.14 个百分点。完整模型准确率为 96.24%。遮挡电流后降至 85.32%，遮挡声学后为 96.05%，故电流的遮挡损失比声学多 10.73 个百分点。</p>
+<figure id="fig-3"><img alt="九个任务的独立准确率差与遮挡损失差，以及分工况和逐类证据的可用范围" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9Ijg4MiIgdmlld0JveD0iMCAwIDEwMDAgODgyIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPuWbviAz44CA54us56uL6K+G5Yir5LiO6YGu5oyh5o2f5aSxPC90aXRsZT48ZGVzYyBpZD0iZGVzYyI+5Lmd5Liq5Lu75Yqh55qE54us56uL5YeG56Gu546H5beu5Z2H5Li66LSf77yM6YGu5oyh5o2f5aSx5beu5Z2H5Li65q2j44CC5LiL6KGo5Yy65YiG5ZCE56CU56m25Y+v6YWN5a+555qE6IyD5Zu044CCPC9kZXNjPgo8ZyBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgTWljcm9zb2Z0IFlhSGVpLCBQaW5nRmFuZyBTQywgc2Fucy1zZXJpZiI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9Ijg4MiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIiByeD0iMCIvPgo8dGV4dCB4PSIyMCIgeT0iMzkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMmU0NiI+QSAgICDnlLXmtYHlh4/lo7DlraY8L3RleHQ+Cjx0ZXh0IHg9Ijk3MyIgeT0iMzkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MzU4NmEiPueUteacuuS7u+WKoSAgwrcgIOWHhuehrueOh+eZvuWIhueCuTwvdGV4dD4KPHRleHQgeD0iNTkzIiB5PSI4NiIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzAwNmU3MCI+54us56uL5YeG56Gu546H5beuICAgIOKGkDwvdGV4dD4KPHRleHQgeD0iNjUzIiB5PSI4NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYTg0MzE5Ij7ihpIgICAg6YGu5oyh5o2f5aSx5beuPC90ZXh0Pgo8bGluZSB4MT0iMjIzIiB5MT0iMTEwIiB4Mj0iMjIzIiB5Mj0iNDc5IiBzdHJva2U9IiNiOWNiZDQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSIyMjMiIHk9IjUwNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzQzNTg2YSI+4oiSNDA8L3RleHQ+CjxsaW5lIHgxPSIzMjMiIHkxPSIxMTAiIHgyPSIzMjMiIHkyPSI0NzkiIHN0cm9rZT0iI2I5Y2JkNCIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjMyMyIgeT0iNTA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDM1ODZhIj7iiJIzMDwvdGV4dD4KPGxpbmUgeDE9IjQyMyIgeTE9IjExMCIgeDI9IjQyMyIgeTI9IjQ3OSIgc3Ryb2tlPSIjYjljYmQ0IiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iNDIzIiB5PSI1MDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MzU4NmEiPuKIkjIwPC90ZXh0Pgo8bGluZSB4MT0iNTIzIiB5MT0iMTEwIiB4Mj0iNTIzIiB5Mj0iNDc5IiBzdHJva2U9IiNiOWNiZDQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI1MjMiIHk9IjUwNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzQzNTg2YSI+4oiSMTA8L3RleHQ+CjxsaW5lIHgxPSI2MjMiIHkxPSIxMTAiIHgyPSI2MjMiIHkyPSI0NzkiIHN0cm9rZT0iIzEyMmU0NiIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjYyMyIgeT0iNTA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDM1ODZhIj4wPC90ZXh0Pgo8bGluZSB4MT0iNzIzIiB5MT0iMTEwIiB4Mj0iNzIzIiB5Mj0iNDc5IiBzdHJva2U9IiNiOWNiZDQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI3MjMiIHk9IjUwNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzQzNTg2YSI+MTA8L3RleHQ+CjxsaW5lIHgxPSI4MjMiIHkxPSIxMTAiIHgyPSI4MjMiIHkyPSI0NzkiIHN0cm9rZT0iI2I5Y2JkNCIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjgyMyIgeT0iNTA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDM1ODZhIj4yMDwvdGV4dD4KPHRleHQgeD0iMTEyIiB5PSIxMzUiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMmU0NiI+VDE8L3RleHQ+CjxyZWN0IHg9IjU5Mi4wMCIgeT0iMTE4IiB3aWR0aD0iMzEuMDAiIGhlaWdodD0iMjAiIGZpbGw9IiMwMDZlNzAiIHN0cm9rZT0ibm9uZSIgcng9IjAiLz4KPHRleHQgeD0iNTgzLjAwIiB5PSIxMzUiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwMDZlNzAiPuKIkjMuMTA8L3RleHQ+CjxyZWN0IHg9IjYyMyIgeT0iMTE4IiB3aWR0aD0iNDIuMTAiIGhlaWdodD0iMjAiIGZpbGw9IiNhODQzMTkiIHN0cm9rZT0ibm9uZSIgcng9IjAiLz4KPHRleHQgeD0iNjc0LjEwIiB5PSIxMzUiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2E4NDMxOSI+KzQuMjE8L3RleHQ+Cjx0ZXh0IHg9IjExMiIgeT0iMTc2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMjJlNDYiPlQyPC90ZXh0Pgo8cmVjdCB4PSI1MjAuMjAiIHk9IjE1OSIgd2lkdGg9IjEwMi44MCIgaGVpZ2h0PSIyMCIgZmlsbD0iIzAwNmU3MCIgc3Ryb2tlPSJub25lIiByeD0iMCIvPgo8dGV4dCB4PSI1MTEuMjAiIHk9IjE3NiIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzAwNmU3MCI+4oiSMTAuMjg8L3RleHQ+CjxyZWN0IHg9IjYyMyIgeT0iMTU5IiB3aWR0aD0iMjA5LjYwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjYTg0MzE5IiBzdHJva2U9Im5vbmUiIHJ4PSIwIi8+Cjx0ZXh0IHg9Ijg0MS42MCIgeT0iMTc2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNhODQzMTkiPisyMC45NjwvdGV4dD4KPHRleHQgeD0iMTEyIiB5PSIyMTciIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMmU0NiI+VDM8L3RleHQ+CjxyZWN0IHg9IjI0MS42MCIgeT0iMjAwIiB3aWR0aD0iMzgxLjQwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjMDA2ZTcwIiBzdHJva2U9Im5vbmUiIHJ4PSIwIi8+Cjx0ZXh0IHg9IjIzMi42MCIgeT0iMjE3IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDA2ZTcwIj7iiJIzOC4xNDwvdGV4dD4KPHJlY3QgeD0iNjIzIiB5PSIyMDAiIHdpZHRoPSIxMDcuMzAiIGhlaWdodD0iMjAiIGZpbGw9IiNhODQzMTkiIHN0cm9rZT0ibm9uZSIgcng9IjAiLz4KPHRleHQgeD0iNzM5LjMwIiB5PSIyMTciIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2E4NDMxOSI+KzEwLjczPC90ZXh0Pgo8dGV4dCB4PSIxMTIiIHk9IjI1OCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIyZTQ2Ij5UNDwvdGV4dD4KPHJlY3QgeD0iNTM4LjQwIiB5PSIyNDEiIHdpZHRoPSI4NC42MCIgaGVpZ2h0PSIyMCIgZmlsbD0iIzAwNmU3MCIgc3Ryb2tlPSJub25lIiByeD0iMCIvPgo8dGV4dCB4PSI1MjkuNDAiIHk9IjI1OCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzAwNmU3MCI+4oiSOC40NjwvdGV4dD4KPHJlY3QgeD0iNjIzIiB5PSIyNDEiIHdpZHRoPSIxMTEuMDAiIGhlaWdodD0iMjAiIGZpbGw9IiNhODQzMTkiIHN0cm9rZT0ibm9uZSIgcng9IjAiLz4KPHRleHQgeD0iNzQzLjAwIiB5PSIyNTgiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2E4NDMxOSI+KzExLjEwPC90ZXh0Pgo8dGV4dCB4PSIxMTIiIHk9IjI5OSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIyZTQ2Ij5UNTwvdGV4dD4KPHJlY3QgeD0iNDgzLjMwIiB5PSIyODIiIHdpZHRoPSIxMzkuNzAiIGhlaWdodD0iMjAiIGZpbGw9IiMwMDZlNzAiIHN0cm9rZT0ibm9uZSIgcng9IjAiLz4KPHRleHQgeD0iNDc0LjMwIiB5PSIyOTkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwMDZlNzAiPuKIkjEzLjk3PC90ZXh0Pgo8cmVjdCB4PSI2MjMiIHk9IjI4MiIgd2lkdGg9IjgzLjkwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjYTg0MzE5IiBzdHJva2U9Im5vbmUiIHJ4PSIwIi8+Cjx0ZXh0IHg9IjcxNS45MCIgeT0iMjk5IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNhODQzMTkiPis4LjM5PC90ZXh0Pgo8dGV4dCB4PSIxMTIiIHk9IjM0MCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIyZTQ2Ij5UNjwvdGV4dD4KPHJlY3QgeD0iNTI5LjYwIiB5PSIzMjMiIHdpZHRoPSI5My40MCIgaGVpZ2h0PSIyMCIgZmlsbD0iIzAwNmU3MCIgc3Ryb2tlPSJub25lIiByeD0iMCIvPgo8dGV4dCB4PSI1MjAuNjAiIHk9IjM0MCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzAwNmU3MCI+4oiSOS4zNDwvdGV4dD4KPHJlY3QgeD0iNjIzIiB5PSIzMjMiIHdpZHRoPSI4My40MCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2E4NDMxOSIgc3Ryb2tlPSJub25lIiByeD0iMCIvPgo8dGV4dCB4PSI3MTUuNDAiIHk9IjM0MCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYTg0MzE5Ij4rOC4zNDwvdGV4dD4KPHRleHQgeD0iMTEyIiB5PSIzODEiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMmU0NiI+VDc8L3RleHQ+CjxyZWN0IHg9IjUyNi4yMCIgeT0iMzY0IiB3aWR0aD0iOTYuODAiIGhlaWdodD0iMjAiIGZpbGw9IiMwMDZlNzAiIHN0cm9rZT0ibm9uZSIgcng9IjAiLz4KPHRleHQgeD0iNTE3LjIwIiB5PSIzODEiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwMDZlNzAiPuKIkjkuNjg8L3RleHQ+CjxyZWN0IHg9IjYyMyIgeT0iMzY0IiB3aWR0aD0iODIuNjAiIGhlaWdodD0iMjAiIGZpbGw9IiNhODQzMTkiIHN0cm9rZT0ibm9uZSIgcng9IjAiLz4KPHRleHQgeD0iNzE0LjYwIiB5PSIzODEiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2E4NDMxOSI+KzguMjY8L3RleHQ+Cjx0ZXh0IHg9IjExMiIgeT0iNDIyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMjJlNDYiPlQ4PC90ZXh0Pgo8cmVjdCB4PSI0ODYuOTAiIHk9IjQwNSIgd2lkdGg9IjEzNi4xMCIgaGVpZ2h0PSIyMCIgZmlsbD0iIzAwNmU3MCIgc3Ryb2tlPSJub25lIiByeD0iMCIvPgo8dGV4dCB4PSI0NzcuOTAiIHk9IjQyMiIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzAwNmU3MCI+4oiSMTMuNjE8L3RleHQ+CjxyZWN0IHg9IjYyMyIgeT0iNDA1IiB3aWR0aD0iNjQuNjAiIGhlaWdodD0iMjAiIGZpbGw9IiNhODQzMTkiIHN0cm9rZT0ibm9uZSIgcng9IjAiLz4KPHRleHQgeD0iNjk2LjYwIiB5PSI0MjIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2E4NDMxOSI+KzYuNDY8L3RleHQ+Cjx0ZXh0IHg9IjExMiIgeT0iNDYzIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMjJlNDYiPlQ5PC90ZXh0Pgo8cmVjdCB4PSI0ODYuOTAiIHk9IjQ0NiIgd2lkdGg9IjEzNi4xMCIgaGVpZ2h0PSIyMCIgZmlsbD0iIzAwNmU3MCIgc3Ryb2tlPSJub25lIiByeD0iMCIvPgo8dGV4dCB4PSI0NzcuOTAiIHk9IjQ2MyIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzAwNmU3MCI+4oiSMTMuNjE8L3RleHQ+CjxyZWN0IHg9IjYyMyIgeT0iNDQ2IiB3aWR0aD0iNjQuNjAiIGhlaWdodD0iMjAiIGZpbGw9IiNhODQzMTkiIHN0cm9rZT0ibm9uZSIgcng9IjAiLz4KPHRleHQgeD0iNjk2LjYwIiB5PSI0NjMiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2E4NDMxOSI+KzYuNDY8L3RleHQ+Cjx0ZXh0IHg9IjU0IiB5PSIxOTciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM0MzU4NmEiPuaBkuWumjwvdGV4dD4KPHRleHQgeD0iNTQiIHk9IjM0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzQzNTg2YSI+5b6q546v5Y+Y6YCfPC90ZXh0Pgo8dGV4dCB4PSI1NCIgeT0iNDQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNDM1ODZhIj7lvqrnjq/otJ/ovb08L3RleHQ+CjxsaW5lIHgxPSIxMiIgeTE9IjI3MiIgeDI9Ijk4OCIgeTI9IjI3MiIgc3Ryb2tlPSIjYjljYmQ0IiBzdHJva2Utd2lkdGg9IjEiLz4KPGxpbmUgeDE9IjEyIiB5MT0iMzk1IiB4Mj0iOTg4IiB5Mj0iMzk1IiBzdHJva2U9IiNiOWNiZDQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSIyMCIgeT0iNTUzIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMjJlNDYiPkIgICAg546w5pyJ5a6e6aqM6IO95q+U6L6D5Yiw5ZOq5LiA5bGC77yfPC90ZXh0Pgo8cmVjdCB4PSIxMiIgeT0iNTc2IiB3aWR0aD0iOTc2IiBoZWlnaHQ9IjQ5IiBmaWxsPSIjMTIyZTQ2IiBzdHJva2U9Im5vbmUiIHJ4PSIwIi8+Cjx0ZXh0IHg9IjI0IiB5PSI2MDgiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+56CU56m25LiO5Ye65aSEPC90ZXh0Pgo8dGV4dCB4PSIyODQiIHk9IjYwOCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj7lj6/lr7nnhafnmoTnu5Pmnpw8L3RleHQ+Cjx0ZXh0IHg9IjY2MSIgeT0iNjA4IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPuWbnuetlOWQjOS4gOaVhemanOi3qOW3peWGtemXrumimOi/mOmcgDwvdGV4dD4KPHJlY3QgeD0iMTIiIHk9IjYyNSIgd2lkdGg9Ijk3NiIgaGVpZ2h0PSI0OSIgZmlsbD0iI2VkZjNmNyIgc3Ryb2tlPSJub25lIiByeD0iMCIvPgo8dGV4dCB4PSIyNCIgeT0iNjU3IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMjJlNDYiPlhpYSDnrYkgIMK3ICDooaggNuOAgTc8L3RleHQ+Cjx0ZXh0IHg9IjI4NCIgeT0iNjU3IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMjJlNDYiPuS5nemhueS7u+WKoeeahOeLrOeri+ivhuWIq+S4jumBruaMoeaNn+WksTwvdGV4dD4KPHRleHQgeD0iNjYxIiB5PSI2NTciIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzEyMmU0NiI+5ZCM5LiA5pWF6Zqc6Leo5bel5Ya155qE5Y2V5qih5oCB5Y+s5Zue546HPC90ZXh0Pgo8cmVjdCB4PSIxMiIgeT0iNjc0IiB3aWR0aD0iOTc2IiBoZWlnaHQ9IjQ5IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9Im5vbmUiIHJ4PSIwIi8+Cjx0ZXh0IHg9IjI0IiB5PSI3MDYiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzEyMmU0NiI+WmhhbyDnrYkgIMK3ICDooaggNuOAgTfvvIzlm74gMTA8L3RleHQ+Cjx0ZXh0IHg9IjI4NCIgeT0iNzA2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMjJlNDYiPuWNgeS6jOmhueeLrOeri+aooeWei+e7k+aenOWPiiBUNSDogZTlkIjliIbnsbvlpLQ8L3RleHQ+Cjx0ZXh0IHg9IjY2MSIgeT0iNzA2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMjJlNDYiPueLrOeri+aooeWei+WIhuW3peWGteeahOmAkOexu+e7k+aenDwvdGV4dD4KPHJlY3QgeD0iMTIiIHk9IjcyMyIgd2lkdGg9Ijk3NiIgaGVpZ2h0PSI0OSIgZmlsbD0iI2VkZjNmNyIgc3Ryb2tlPSJub25lIiByeD0iMCIvPgo8dGV4dCB4PSIyNCIgeT0iNzU1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMjJlNDYiPktheWEg562JICDCtyAg6KGoIDbjgIE4PC90ZXh0Pgo8dGV4dCB4PSIyODQiIHk9Ijc1NSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTIyZTQ2Ij7lm5vkuKrnlZnlh7rlt6XkvZzngrnnmoTlro/lubPlnYcgRjE8L3RleHQ+Cjx0ZXh0IHg9IjY2MSIgeT0iNzU1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMjJlNDYiPumAkOaVhemanOeahOeLrOeri+aooeaAgeWvueeFpzwvdGV4dD4KPHJlY3QgeD0iMTIiIHk9Ijc3MiIgd2lkdGg9Ijk3NiIgaGVpZ2h0PSI0OSIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIiByeD0iMCIvPgo8dGV4dCB4PSIyNCIgeT0iODA0IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMjJlNDYiPkFsaSDnrYkgIMK3ICDlm74gNeOAgTY8L3RleHQ+Cjx0ZXh0IHg9IjI4NCIgeT0iODA0IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMjJlNDYiPuWQjOS4gOWumuWtkOS7u+WKoeeahOWIhuS/oeWPt+exu+WIq+e7k+aenDwvdGV4dD4KPHRleHQgeD0iNjYxIiB5PSI4MDQiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzEyMmU0NiI+56ys5LqM5bel5Ya15LiO5Y+v6YWN5a+55qC35pysPC90ZXh0Pgo8cmVjdCB4PSIxMiIgeT0iODIxIiB3aWR0aD0iOTc2IiBoZWlnaHQ9IjQ5IiBmaWxsPSIjZWRmM2Y3IiBzdHJva2U9Im5vbmUiIHJ4PSIwIi8+Cjx0ZXh0IHg9IjI0IiB5PSI4NTMiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzEyMmU0NiI+V2FuZyDnrYkgIMK3ICDooaggMTHjgIExMjwvdGV4dD4KPHRleHQgeD0iMjg0IiB5PSI4NTMiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzEyMmU0NiI+55WZ5LiA6L2s6YCf5YeG56Gu546H5LiO5Y2V6YCf6YCQ57G75oyH5qCHPC90ZXh0Pgo8dGV4dCB4PSI2NjEiIHk9Ijg1MyIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTIyZTQ2Ij7nm7jlkIznlZnlh7rliJLliIbnmoTni6znq4vmqKHmgIHnu5Pmnpw8L3RleHQ+CjxsaW5lIHgxPSIxMiIgeTE9Ijg3MCIgeDI9Ijk4OCIgeTI9Ijg3MCIgc3Ryb2tlPSIjYjljYmQ0IiBzdHJva2Utd2lkdGg9IjEiLz4KPC9nPjwvc3ZnPgo="><figcaption><strong>图 3　独立使用与推理遮挡给出的模态排序。</strong> A 的每一行固定一个源域组合与目标工况，比较五次试验的准确率均值，单位为百分点。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>−</mo><msub><mi>A</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{\mathrm{cur}}-A_{\mathrm{aco}}</annotation></semantics></math> 取自分别训练的电流和声学模型，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>−</mo><msub><mi>L</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{\mathrm{cur}}-L_{\mathrm{aco}}</annotation></semantics></math> 固定融合模型，分别将电流或声学置零。T8、T9 的负载变化率不同，但这两列差值按原表均相同。九行共用设备及部分源工况，不能视为九次独立验证。B 分列任务、工况和类别结果的可配对范围 <span class="citation" data-cites="Xia2026Dual Zhao2025MUGTN Kaya2026IoT Ali2026Hypergraph Wang2026MTMAG">(<a href="#ref-Xia2026Dual" role="doc-biblioref">Xia et al. 2026</a>, 表 6–7; <a href="#ref-Zhao2025MUGTN" role="doc-biblioref">Zhao et al. 2025</a>; <a href="#ref-Kaya2026IoT" role="doc-biblioref">Kaya and Jobani 2026</a>; <a href="#ref-Ali2026Hypergraph" role="doc-biblioref">Ali et al. 2026</a>; <a href="#ref-Wang2026MTMAG" role="doc-biblioref">T. Wang et al. 2026</a>)</span>。其中 Xia、Ali 与 Wang 的表图位置按附录 A 所述版本标记。</figcaption></figure>
+<p>九项任务的独立准确率差均为负，遮挡损失差均为正。将 T8、T9 合看作一组时，八组的两列差值仍一负一正。按原表九任务均值列，电流和声学的独立准确率分别为 29.34% 和 42.70%，遮挡损失分别为 10.31 和 0.87 个百分点。振动实验只随机屏蔽一个轴向通道，干预程度与另外两种信号不同，<a href="#fig-3">图 3</a> 未将其并入排序。该结果表明，低独立准确率与高遮挡敏感性可以同时出现。其原因可能是电流补充了其他分支难以识别的信息，也可能是置零造成了训练中少见的输入组合。仅凭遮挡损失无法区分这两种解释。</p>
+<p>要直接检验互补性，可以从单个样本的错误入手。对同一批测试样本，先核对独立模型 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> 出错而模型 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> 正确的样本，再检查融合模型 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 实际纠正了其中多少。融合模型也可能在原来正确的样本上引入新错误。记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>m</mi></msub><annotation encoding="application/x-tex">C_m</annotation></semantics></math> 为模型 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> 预测正确的样本集合，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> 为共同测试样本数，则以比例表示的准确率满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>F</mi></msub><mo>−</mo><msub><mi>A</mi><mi>a</mi></msub><mo>=</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>C</mi><mi>F</mi></msub><mo>\</mo><msub><mi>C</mi><mi>a</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>C</mi><mi>a</mi></msub><mo>\</mo><msub><mi>C</mi><mi>F</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><mi>N</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_F-A_a=\frac{|C_F\setminus C_a|-|C_a\setminus C_F|}{N}.
+</annotation></semantics></math></p>
+<p>右侧两项分别反映融合后新增的正确预测与丢失的正确预测。若要确认某次纠错与另一个模态的正确判断重合，还需统计 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>C</mi><mi>F</mi></msub><mo>\</mo><msub><mi>C</mi><mi>a</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><msub><mi>C</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">(C_F\setminus C_a)\cap C_b</annotation></semantics></math>。两个独立模型均出错而融合正确的情形也应单列。总体分数只能给出净变化，即使两张混淆矩阵具有相同的类别支持数，也不能恢复样本之间的对应关系。</p>
+<h2 id="源域训练怎样改善未知工况诊断">4 源域训练怎样改善未知工况诊断</h2>
+<h3 id="训练方法改变了哪一部分">4.1 训练方法改变了哪一部分</h3>
+<p>已有机械诊断综述按任务、算法和学习机制组织域泛化方法，并提供代表性算法的比较 <span class="citation" data-cites="Shao2025Progress Xiao2025DG Chen2025DG">(<a href="#ref-Shao2025Progress" role="doc-biblioref">Shao et al. 2025</a>; <a href="#ref-Xiao2025DG" role="doc-biblioref">Y. Xiao et al. 2025</a>; <a href="#ref-Chen2025DG" role="doc-biblioref">Y. Chen et al. 2025</a>)</span>。对同一组同步信号，本文先辨认方法改变的是样本构造、分支表征、优化过程还是融合决策，再判断可用哪个模型作参照。</p>
+<p><strong>跨工况样本构造。</strong> 一般的信号增强可以在每个分支独立实施。多模态模型还需考虑增强后各路观测之间的对应关系。Xia 等按模态从另一源工况选取同类别样本进行混合，每一路以 0.5 的概率触发该操作 <span class="citation" data-cites="Xia2026Dual">(<a href="#ref-Xia2026Dual" role="doc-biblioref">Xia et al. 2026</a>, 作者稿第 3.2 节)</span>。这种采样需要知道源样本的工况和类别。它在保持类别一致的条件下改变了不同分支的工况组合，因而应当在同步采集的真实目标样本上评价。若从人工混合信号直接解释机械部件的物理耦合，解释会超出增强试验的范围。</p>
+<p><strong>共享信息与模态特有信息。</strong> 两种观测可以反映同一故障，却不必具有相同的波形特征。SimMMDG 将表征分为模态共享和特有部分，用监督对比学习约束共享表示，并通过跨模态翻译建立联系 <span class="citation" data-cites="Dong2023SimMMDG">(<a href="#ref-Dong2023SimMMDG" role="doc-biblioref">Dong et al. 2023</a>)</span>。Xia 等进一步区分模态差异与工况差异，先在各分支分离跨模态一致和特有的信息，再从融合特征中区分跨域稳定和工况相关的成分 <span class="citation" data-cites="Xia2026Dual">(<a href="#ref-Xia2026Dual" role="doc-biblioref">Xia et al. 2026</a>)</span>。这里有两个不同的问题。一个特征可以只在电流中出现，却在多个负载下稳定存在。若简单地把“只在一路信号中出现”作为滤除依据，就可能同时丢掉有诊断价值的特征。</p>
+<p><strong>分支梯度与训练目标。</strong> 在同一编码器上，类别判别和域不变约束产生的梯度可能指向不同方向。不同编码器还可能以不同速度收敛。Li 等提出的梯度调制与投影方法（GMP）分别处理分类和域不变目标的梯度，依据语义置信度和域置信度调节各模态的贡献，并在目标冲突时调整梯度方向。该方法使用源域标识，原始验证针对音视频任务 <span class="citation" data-cites="Li2026GMP">(<a href="#ref-Li2026GMP" role="doc-biblioref">H. Li et al. 2026</a>)</span>。其在机械声振输入上的表现需另查机械基准 <span class="citation" data-cites="Dong2026MMDGBench">(<a href="#ref-Dong2026MMDGBench" role="doc-biblioref">Dong, Li, et al. 2026</a>)</span>。即使训练时某一分支受到较强的梯度调制，也不能据此确定该分支在新工况下应当优先更新。</p>
+<p><strong>跨模态交互与决策。</strong> Ren 等先在振动和声发射分支间建立双向交互，再利用门控筛选通道，并依据预测的不确定性融合信息 <span class="citation" data-cites="Ren2026UCF">(<a href="#ref-Ren2026UCF" role="doc-biblioref">Ren et al. 2026</a>)</span>。Zhao 等的 MUGTN 结合信息增强拼接、互信息约束和多层次集成，另设传感器缺失时的模态翻译机制 <span class="citation" data-cites="Zhao2025MUGTN">(<a href="#ref-Zhao2025MUGTN" role="doc-biblioref">Zhao et al. 2025</a>)</span>。模型针对不同样本输出不同权重，可以完全由固定参数的前向计算实现。分类时使用了自适应权重，并不足以把该方法归入测试时更新。</p>
+<h3 id="怎样分离传感器配置与训练方法的收益">4.2 怎样分离传感器配置与训练方法的收益</h3>
+<p>设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>a</mi></msub><annotation encoding="application/x-tex">A_a</annotation></semantics></math> 为独立单模态基线的得分，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>P</mi></msub><annotation encoding="application/x-tex">A_P</annotation></semantics></math> 为加入另一种物理信号后采用简单拼接的得分，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>F</mi></msub><annotation encoding="application/x-tex">A_F</annotation></semantics></math> 为使用相同多模态输入的完整方法得分。三个模型在相同目标样本上按同一指标计分时，总差值可写为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>F</mi></msub><mo>−</mo><msub><mi>A</mi><mi>a</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>P</mi></msub><mo>−</mo><msub><mi>A</mi><mi>a</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>F</mi></msub><mo>−</mo><msub><mi>A</mi><mi>P</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_F-A_a=(A_P-A_a)+(A_F-A_P).
+</annotation></semantics></math></p>
+<p>第一项表示从单模态模型转到指定拼接方案后发生的变化。若增加信号同时增加了编码器和参数量，这一项也包含容量变化。第二项固定了输入集合，反映相对于该拼接基线的整套方法差异。要把它进一步归给某一训练约束，需要具有相同骨干、预训练、训练预算和选模规则的消融实验。</p>
+<div class="sheet"><table id="tab-3a"><caption>表 3a　不同对照可以识别的改进来源</caption>
+
+<thead>
+<tr class="header">
+<th scope="col">比较</th>
+<th scope="col">应固定的条件</th>
+<th scope="col">可解释的结果</th>
+<th scope="col">容易混入的因素</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>分别训练两个单模态模型</td>
+<td>目标任务、类别、测试样本</td>
+<td>各自独立诊断能力</td>
+<td>特征表示、骨干容量</td>
+</tr>
+<tr class="even">
+<td>同一联合模型的两个分类头</td>
+<td>联合训练过程、检查点</td>
+<td>联合训练后各分支的读出表现</td>
+<td>共享参数、分支间监督</td>
+</tr>
+<tr class="odd">
+<td>推理时遮挡某一路</td>
+<td>检查点、其余输入、计分样本</td>
+<td>对给定缺失方式的敏感性</td>
+<td>置零引入的异常分布</td>
+</tr>
+<tr class="even">
+<td>移除一路后重新训练</td>
+<td>数据划分、可比预算、选模准则</td>
+<td>传感器配置改变后的可达性能</td>
+<td>结构调整、超参数重新选择</td>
+</tr>
+<tr class="odd">
+<td>同输入下更换训练或融合方法</td>
+<td>输入集合、工况划分、评分规则</td>
+<td>训练与融合方案相对基线的改进</td>
+<td>同时改变的损失、优化器及额外监督</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　表中列出对照设计。每项比较均要求相同目标样本和相同指标，数值差按改变后的配置减参照配置。</p>
+<p>Zhao 等在 5、10、20、30 Hz 间轮换留出一个转速，用其余三个训练。四项任务的独立振动均值都高于独立声学，故<a href="#tab-3b">表 3b</a> 始终以振动为单路参照。</p>
+<div class="sheet"><table id="tab-3b"><caption>表 3b　声振齐全时，电机四个留出转速上的准确率与分步差值</caption>
+
+<thead>
+<tr class="header">
+<th scope="col">任务与转速</th>
+<th style="text-align: right;">振动 M1</th>
+<th style="text-align: right;">声学 M2</th>
+<th style="text-align: right;">拼接 M4</th>
+<th style="text-align: right;">MUGTN</th>
+<th style="text-align: right;">M4−M1</th>
+<th style="text-align: right;">MUGTN−M4</th>
+<th style="text-align: right;">MUGTN−M1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T9　5 Hz</td>
+<td style="text-align: right;">63.87</td>
+<td style="text-align: right;">49.23</td>
+<td style="text-align: right;">71.72</td>
+<td style="text-align: right;">82.16</td>
+<td style="text-align: right;">+7.85</td>
+<td style="text-align: right;">+10.44</td>
+<td style="text-align: right;">+18.29</td>
+</tr>
+<tr class="even">
+<td>T10　10 Hz</td>
+<td style="text-align: right;">73.31</td>
+<td style="text-align: right;">61.89</td>
+<td style="text-align: right;">77.26</td>
+<td style="text-align: right;">82.70</td>
+<td style="text-align: right;">+3.95</td>
+<td style="text-align: right;">+5.44</td>
+<td style="text-align: right;">+9.39</td>
+</tr>
+<tr class="odd">
+<td>T11　20 Hz</td>
+<td style="text-align: right;">79.01</td>
+<td style="text-align: right;">59.14</td>
+<td style="text-align: right;">71.32</td>
+<td style="text-align: right;">80.68</td>
+<td style="text-align: right;">−7.69</td>
+<td style="text-align: right;">+9.36</td>
+<td style="text-align: right;">+1.67</td>
+</tr>
+<tr class="even">
+<td>T12　30 Hz</td>
+<td style="text-align: right;">56.42</td>
+<td style="text-align: right;">28.13</td>
+<td style="text-align: right;">47.42</td>
+<td style="text-align: right;">66.23</td>
+<td style="text-align: right;">−9.00</td>
+<td style="text-align: right;">+18.81</td>
+<td style="text-align: right;">+9.81</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　前四个得分列为准确率（%）。每行固定声振齐全场景中的源目标划分与评价指标，比较各模型十次试验的均值 <span class="citation" data-cites="Zhao2025MUGTN">(<a href="#ref-Zhao2025MUGTN" role="doc-biblioref">Zhao et al. 2025</a>, 表 4、5、7)</span>。M1 到 M4 同时增加声音和特征拼接，表示与容量未作等量控制。M4 到完整方法保持输入种类，改变融合和训练设计。后三列按显示值相减，单位为百分点。换行也更换源转速组合。原文未在此表提供每次重复的配对结果。</p>
+<p>30 Hz 下，拼接损失 9.00 个百分点，改用完整方法挽回 18.81 个百分点，合计提高 9.81 个百分点。若把总差额归给麦克风，会遗漏第一步的下降。20 Hz 下，已配置两路输入的用户更换算法可比较 +9.36 个百分点，仅有振动时评价整套升级则应看 +1.67 个百分点。</p>
+<p>原文的轴承试验提供了另一个角度。在八项任务中，独立声学模型均高于振动模型。特征拼接在其中五项超过声学，原表平均准确率却从 74.89% 降至 74.68%。例如 T6 从 49.63% 降至 42.23%，单个方向的损失就达到 7.40 个百分点 <span class="citation" data-cites="Zhao2025MUGTN">(<a href="#ref-Zhao2025MUGTN" role="doc-biblioref">Zhao et al. 2025</a>, 表 6)</span>。因此，应同时报告获益任务数、平均变化与主要负向任务。该文图 10 的 T5 混淆矩阵来自同一联合网络的分类头和集成结果，不能用来恢复表 6 中两个独立模型的逐类表现。</p>
+<p>电流与振动联合诊断还涉及传感器实际启用的频率。Bian 等在 Paderborn 轴承数据上将每个工况依次留作测试，三个轴承的身份跨工况保持不变。仅用电流初筛的宏平均 F1 的工况均值（0–100） 为 24.38，始终联合使用电流与振动的确认模型为 91.08。保守策略对全部窗口都启用了振动确认，因而达到相同的 91.08，却没有减少振动采集 <span class="citation" data-cites="Bian2026Acquisition">(<a href="#ref-Bian2026Acquisition" role="doc-biblioref">Bian et al. 2026, sec. 4.3</a>、5.6，表 6)</span>。初筛和确认同时改变了输入与分类器，原表也缺少独立振动模型。由此可以比较两条诊断路径，却无法把两者的差额全部归于振动信号。</p>
+<h3 id="工况重复划分与初始性能如何改变结论">4.3 工况、重复划分与初始性能如何改变结论</h3>
+<p><strong>平均变化接近零时，先检查各工作点。</strong> 在 Paderborn 轴承的四个工作点上，Kaya 与 Esmaeili Jobani 分别比较振动、电流和二者的早期融合。按表 6 均值列，一维卷积网络的宏平均 F1 从 0.8591 变为 0.8595。按表中工作点顺序，早期融合相对振动的差值依次为 +3.71、−2.50、+0.71 和 −1.73 个宏平均 F1 点 <span class="citation" data-cites="Kaya2026IoT">(<a href="#ref-Kaya2026IoT" role="doc-biblioref">Kaya and Jobani 2026</a>, 表 6)</span>。平均表现接近，包含着方向相反的局部变化。</p>
+<p>重复实验又给出了不同的判断。在 N15_M07_F10 工况，单次划分时的差值为 −1.73 个宏平均 F1 点。该研究表 8 中，三个种子下的宏平均 F1 均值分别为振动 0.7991、融合 0.9248，差值变为 +12.57 个宏平均 F1 点。该试验同时改变模型初始化和源侧训练、验证文件的分组，目标工况保持不变 <span class="citation" data-cites="Kaya2026IoT">(<a href="#ref-Kaya2026IoT" role="doc-biblioref">Kaya and Jobani 2026</a>, 第 3.4 节及表 8)</span>。因此，单次结果的符号不能代表对这一工况的稳定判断，也无法仅据上述变化分离初始化与数据划分的作用。</p>
+<p><strong>比较动态工况时，保留基线的剩余提升空间。</strong> Xia 等的 T5–T7 均从三个恒速源工况迁移到 1200 至 2400 r/min 之间的循环变速工况，速度变化率分别为 150、300 和 600 r/min/s。完整模型相对独立振动模型的准确率分别提高 17.25、16.27 和 15.93 个百分点。T8、T9 则在 1800 r/min 下循环改变负载，两项任务都只提高 0.31 个百分点 <span class="citation" data-cites="Xia2026Dual">(<a href="#ref-Xia2026Dual" role="doc-biblioref">Xia et al. 2026</a>, 作者稿表 3、4、6)</span>。在这两个变负载任务中，振动基线已经达到 99.66%，准确率最多再增加 0.34 个百分点。因而，这组结果无法支持“声学和电流对变负载普遍不重要”的推断。</p>
+<p>同一实验还可用于比较训练组件。保留三种输入，关闭跨工况混合时，九任务平均准确率为 82.33%，完整模型为 88.32%。关闭模态级解耦时，平均值为 87.85%，但其在 T5–T7 的准确率均略高于完整模型 <span class="citation" data-cites="Xia2026Dual">(<a href="#ref-Xia2026Dual" role="doc-biblioref">Xia et al. 2026</a>, 作者稿表 5)</span>。不同组件的作用随任务而异。上述消融均从完整方法中分别移除一个组件，其差值不能直接相加，也不宜用均值上的微小差异推断稳定优势。</p>
+<p><strong>固定输入时，再比较不同源端训练方法。</strong> Dong 等在 HUST 电机基准中统一了数据划分、优化器和源域验证选模规则。本文以声振经验风险最小化（empirical risk minimization，ERM）为参照，排除利用目标监督的 Oracle，按每个方向复算表 2 和表 10 的八种方法 <span class="citation" data-cites="Dong2026MMDGBench">(<a href="#ref-Dong2026MMDGBench" role="doc-biblioref">Dong, Li, et al. 2026</a>)</span>。三源留一的 32 个方法与方向组合中，27 个高于 ERM。单源迁移的 96 个组合中，69 个高于 ERM。以结合模态丢弃与协同蒸馏的 MBCD 为例，对方向等权平均后，三源留一的差值为 −0.76 个百分点，单源迁移为 +2.67 个百分点。单源结果内部又从 −13.45 到 +18.25 个百分点不等。</p>
+<p>上述比较说明，同一训练方法在同一输入配置下也会出现正负两种结果。两种协议同时改变了已见工况范围和源目标配对，不能把均差的变化直接解释为源域数量的作用。Zhao 等的电机试验与 HUST 基准在试验平台、六种健康状态、转速和采样率上也高度相似 <span class="citation" data-cites="Zhao2025MUGTN Dong2026MMDGBench">(<a href="#ref-Zhao2025MUGTN" role="doc-biblioref">Zhao et al. 2025</a>; <a href="#ref-Dong2026MMDGBench" role="doc-biblioref">Dong, Li, et al. 2026</a>)</span>。在核实原始记录及划分之前，本文分别报告研究内对照，不把两者相加作为独立设备上的重复验证。</p>
+<h3 id="对-rq1-的回答及其对部署评价的影响">4.4 对 RQ1 的回答及其对部署评价的影响</h3>
+<p>电机和轴承的任务均值足以检验两件事。独立排名一致时，拼接仍可能使某些任务退化。单用时较弱的信号也可能更影响融合模型的预测。</p>
+<p>固定模型换速后，同一故障的优势模态是否改变，仍需两路模型在共同样本上的逐类召回。下一步固定选定的输入和检查点，只改变部署时使用无标签目标数据的方式。</p>
+<h2 id="无标签部署中哪些信息可以用于适应">5 无标签部署中哪些信息可以用于适应</h2>
+<p>从第 4 章选定的同一检查点出发，面对换速后的首批窗口，可以沿用源域统计量，用本批统计量直接分类，或先更新参数再重新诊断该批。三者都可以不读取故障标签，输出所用的信息却不同。要比较它们对正常误报和故障漏报的影响，需要先确定哪一次预测真正交给设备维护人员。</p>
+<h3 id="当前批的预测发生在哪一次更新之前">5.1 当前批的预测发生在哪一次更新之前</h3>
+<p>记第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 批无标签观测为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>t</mi></msub><annotation encoding="application/x-tex">X_t</annotation></semantics></math>，收到它之前保留的状态为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">s_{t-1}</annotation></semantics></math>，其中可包含模型参数、归一化统计量、优化器状态与缓存。用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 表示预测过程，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> 表示一次状态更新。在同一批上，两个常用的计分时点可写为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>t</mi></msub><mo>;</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>s</mi><mi>t</mi></msub><mo>=</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>X</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>t</mi></msub><mo>;</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\hat y_t^{(0)}=P(X_t;s_{t-1}),\qquad
+s_t=U(s_{t-1},X_t),\qquad
+\hat y_t^{(1)}=P(X_t;s_t).
+</annotation></semantics></math></p>
+<p>上标表示计分使用的输出已经受本批多少次更新影响。若系统需要在首次前向结束后立即告警，应保存第一次输出。若能够等待一次优化和再次前向计算，第二次输出也有工程意义。首个时点仍可能利用当前整批的统计量，因此逐批先预测和逐样本即时预测要分开评价。若每批都从源模型重新开始，上一批的纠正不会累积到下一批。若跨负载切换保留状态，则新负载初期还会受此前运行历史影响 <span class="citation" data-cites="Wang2025OTTA Wang2021Tent">(<a href="#ref-Wang2025OTTA" role="doc-biblioref">Z. Wang et al. 2025</a>; <a href="#ref-Wang2021Tent" role="doc-biblioref">D. Wang et al. 2021</a>)</span>。</p>
+<p>例如，<a href="#tab-4">表 4</a> 的 DtCC 与 SGTA 在计分前均已利用一次本批优化，只有前者把这条路径更新后的参数传给下一批。判断跨批累积风险，需要把计分时点与状态延续分开核查。</p>
+<div class="sheet"><table id="tab-4"><caption>表 4　无标签部署实验中模型可用的信息与计分时点</caption>
+
+<thead>
+<tr class="header">
+<th scope="col">研究与依据</th>
+<th scope="col">输入与数据权限</th>
+<th scope="col">批量与更新预算</th>
+<th scope="col">计分时点与状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CGSA，算法 1 <span class="citation" data-cites="Liu2026CGSA">(<a href="#ref-Liu2026CGSA" role="doc-biblioref">Jiaming Liu et al. 2026</a>)</span></td>
+<td>故障注入流，冻结参照与近期工况队列</td>
+<td>256，筛选后更新学生特征提取器和分类器，空集跳过</td>
+<td>先预测再筛选，跨场景复位待核</td>
+</tr>
+<tr class="even">
+<td>FD，主分析代码 <span class="citation" data-cites="Simhaa2026Hidden">(<a href="#ref-Simhaa2026Hidden" role="doc-biblioref">Simhaa T T 2026</a>)</span></td>
+<td>单通道轴承，四种顺序，保留源统计量</td>
+<td>16，当前批 BN 仅换统计量，Tent 另更新一次缩放与偏置</td>
+<td>使用本批统计量，梯度更新前计分。流内延续，换规则复位</td>
+</tr>
+<tr class="odd">
+<td>DtCC，测试入口 <span class="citation" data-cites="Zhu2024Cloud">(<a href="#ref-Zhu2024Cloud" role="doc-biblioref">M. Zhu et al. 2024</a>)</span></td>
+<td>初测有序，适应打乱。分类器权重初始化特征库，追加目标特征与伪标签</td>
+<td>128，每批优化 BN 两步</td>
+<td>第一步后、第二步前计分，批间延续</td>
+</tr>
+<tr class="even">
+<td>SGTA，测试入口 <span class="citation" data-cites="Zhao2026SGTA">(<a href="#ref-Zhao2026SGTA" role="doc-biblioref">Zhao et al. 2026</a>)</span></td>
+<td>振动，本批伪标签</td>
+<td>100，主调用每批一步</td>
+<td>更新后重推本批，下批复位模型和优化器</td>
+</tr>
+<tr class="odd">
+<td>双库回放，表 I <span class="citation" data-cites="Wang2026Replay">(<a href="#ref-Wang2026Replay" role="doc-biblioref">Yakun Wang et al. 2026</a>)</span></td>
+<td>故障注入流，在线库容量 1024，另存带标签离线样本</td>
+<td>128，每次更新 30 轮</td>
+<td>先前模型给伪标签，计分与复位时点待核</td>
+</tr>
+<tr class="even">
+<td>DiagConTA <span class="citation" data-cites="Chen2026DiagConTA">(<a href="#ref-Chen2026DiagConTA" role="doc-biblioref">B. Chen et al. 2026</a>)</span></td>
+<td>振动频谱，无源样本回放，按域渐进筛选</td>
+<td>128，报告训练 40 轮</td>
+<td>按域持续适应，逐批计分时点待核</td>
+</tr>
+<tr class="odd">
+<td>初始校准 <span class="citation" data-cites="Bian2026Acquisition">(<a href="#ref-Bian2026Acquisition" role="doc-biblioref">Bian et al. 2026</a>)</span></td>
+<td>电流和振动，留出工况内预取 24 窗</td>
+<td>一次估计特征均值和标准差，固定岭分类器</td>
+<td>仅评余下 456 窗，不再更新</td>
+</tr>
+<tr class="even">
+<td>DSDA，公开演示 <span class="citation" data-cites="Han2026DSDA">(<a href="#ref-Han2026DSDA" role="doc-biblioref">Han, Liu, Liu, et al. 2026</a>)</span></td>
+<td>齿轮箱多通道振动，离线与在线样本</td>
+<td>128，逐批更新分类器，每 8 批更新特征提取器并重拟合分类器</td>
+<td>先预测后更新，跨轮复位待核</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　预算列首个独立数字为每批样本数。初始校准单列取窗数。“待核”表示所读版本不足以确定该步骤。FD 的无适应参照固定使用源统计量，内部按 256 个样本分块推理。DtCC 的两条路径即使覆盖同一组样本，也需要恢复样本标识和先后顺序才能追踪错误。SGTA 的主调用把置信门限设为 0，单凭函数提供筛选参数，不能认定该次调用排除了低置信样本。代码入口与原表限定了这些判断的版本和适用范围。</p>
+<p>DSDA 的精简演示将健康序列的前半段与磨损序列的后半段连接。若按批次统计更新成本，逐批修正分类器与周期性重训特征提取器的代价应分列。加载代码还在离线抽样与在线组流时引用相同的稳速文件。窗长 1 024、步长 16 时，相邻窗口共享 1 008 个采样点。判断两阶段是否接触了相同片段，需要比对文件标识和窗口起止位置。仅凭该演示无法确定实际重叠比例或论文其他实验的划分方式。</p>
+<p>在线适应研究已将效率和超参数敏感性纳入评价 <span class="citation" data-cites="Wang2025OTTA">(<a href="#ref-Wang2025OTTA" role="doc-biblioref">Z. Wang et al. 2025, secs. 4.3–4.4</a>)</span>。机械告警还应区分凑齐一批所需的时间、收到数据后到首次输出的延迟，以及维持后续更新所需的算力。Liu 等在齿轮箱实验中报告，CGSA 处理完整在线流耗时 1.71 s，吞吐量为每秒 14 001 个样本，峰值显存为 216 MB。同表的 Tent-Full 分别为 1.14 s、每秒 21 215 个样本和 155 MB <span class="citation" data-cites="Liu2026CGSA">(<a href="#ref-Liu2026CGSA" role="doc-biblioref">Jiaming Liu et al. 2026</a>, 表 V)</span>。这些结果可用于比较该试验平台上的计算负担。要推断一次故障告警的等待时间，还需知道分窗步长、批次到达间隔、是否并行更新及最慢批次的耗时。</p>
+<h3 id="多模态模型中哪一部分在改变">5.2 多模态模型中哪一部分在改变</h3>
+<p>将振动与声学观测分别送入编码器，再用融合模块输出故障概率。若只在融合后的分类头调整归一化参数，两条分支的表征可以保持不变。若两个编码器中的归一化层均参与优化，同一个融合损失可以同时改变两路表征。若控制器根据分支状态决定只更新其中一路，实验还必须说明选择依据和被保留分支的状态。仅凭模型接收两路传感器输入，无法确定它采用了哪一种更新方式。</p>
+<p>熵最小化用输出概率分布的集中程度构造目标。Tent 同时涉及当前批的归一化统计量和仿射参数的梯度更新 <span class="citation" data-cites="Wang2021Tent">(<a href="#ref-Wang2021Tent" role="doc-biblioref">D. Wang et al. 2021</a>)</span>。两者对预测的影响可以从第一批就有所不同。若计分取梯度更新前的输出，第一批相对冻结模型的变化已可能来自批统计量。此时要衡量进一步优化参数的价值，最接近的参照是使用同一批统计量、保持仿射参数固定的模型。第 6 章将用这一对照检查适应收益的来源。</p>
+<p>Zhu 等的 TFCTA 将时频一致性与实例感知的批重归一化结合 <span class="citation" data-cites="Zhu2026TFCTA">(<a href="#ref-Zhu2026TFCTA" role="doc-biblioref">J. Zhu et al. 2026</a>, 摘要)</span>。同一条振动记录也可生成时域和频域两种表示。若未核实各路表示对应的传感器，就无法从时频一致性推断模型能识别哪一种物理传感器发生了退化。 Guo 提出的 STraTA-Factory 也融合时频特征，并在推理阶段无标签更新轻量模块 <span class="citation" data-cites="Guo2025STraTA">(<a href="#ref-Guo2025STraTA" role="doc-biblioref">Guo 2025</a>, 摘要)</span>。摘要中列举工业传感器的背景说明，尚不足以确定实验样本实际包含哪些物理量，也无法判定更新前后的哪一次预测用于计分。</p>
+<p>伪标签方法还需说明谁提供监督，以及错误可能保留多久。Wang 等将高置信目标样本写入在线库，并在完整方法中回放带标签的离线样本 <span class="citation" data-cites="Wang2026Replay">(<a href="#ref-Wang2026Replay" role="doc-biblioref">Yakun Wang et al. 2026, sec. II</a>)</span>。若某类故障被持续高置信地错判，单靠置信门限仍可能反复选中错误样本。CoTTA 在视觉任务中通过教师权重平均、增强预测平均与部分源参数随机恢复缓解长期漂移 <span class="citation" data-cites="Wang2022CoTTA">(<a href="#ref-Wang2022CoTTA" role="doc-biblioref">Qin Wang et al. 2022</a>)</span>。这两条路径分别保留了可用于再训练的原始样本和可用于约束更新的模型信息。前者还取决于现场能否保存并调用历史数据。</p>
+<p>跨模态方法进一步区分了调整融合和选择更新对象。READ 在音视频任务中改变模态之间的注意力分配，Chen 等则针对只有一种模态发生分布偏移的设定，用选择模块调用相应的模态适配器 <span class="citation" data-cites="Yang2024READ Chen2025Selective">(<a href="#ref-Yang2024READ" role="doc-biblioref">Yang et al. 2024</a>; <a href="#ref-Chen2025Selective" role="doc-biblioref">M. Chen et al. 2025</a>)</span>。将这类方法用于变速机械时，至少要分开测试单个传感器受扰和两路观测随转速共同变化两种情形。前一种情形可以检查选择器是否找到了受扰通道。后一种情形中，两个分支可能对同一故障同时失准，即使预测一致，也仍需用事后标签评价其正确性。</p>
+<h3 id="筛选更新样本能否保护当前诊断">5.3 筛选更新样本能否保护当前诊断</h3>
+<p>选择哪些样本用于学习、选择哪个模型发出诊断、决定是否拒绝本次诊断，是三种不同的动作。CGSA 在输出本批预测后，联合考察伪标签置信度与工况响应相对队列历史的偏差，决定是否将样本用于学生模型更新 <span class="citation" data-cites="Liu2026CGSA">(<a href="#ref-Liu2026CGSA" role="doc-biblioref">Jiaming Liu et al. 2026</a>, 算法 1)</span>。即使可靠集为空，该批也已有诊断输出。跳过更新只会影响后续状态，无法收回本批已发出的错误判断。</p>
+<p>Han 等的 MCCDA 也将目标样本的可信度评估用于记忆更新和在线优化 <span class="citation" data-cites="Han2026MCCDA">(<a href="#ref-Han2026MCCDA" role="doc-biblioref">Han, Liu, Wang, et al. 2026</a>, 摘要)</span>。要判断筛选是否使某类故障长期得不到更新机会，需将每类到达数、写入记忆的数量和后续识别结果按时间对应。仅有筛选机制的描述，还无法判断哪些类别受到保护。</p>
+<p>不同筛选方法对类别构成的假设也不同。Mou 的 EATA-Prior 约束所选样本的平均预测分布，使其接近均衡的源域类别先验。作者报告在 SEU 与 PHM2009 的五项齿轮箱任务上，宏平均 F1 均高于 EATA，并指出先验变化会限制方法的适用性 <span class="citation" data-cites="Mou2026Prior">(<a href="#ref-Mou2026Prior" role="doc-biblioref">Mou 2026</a>, 摘要)</span>。这里比较了两种更新规则。若生产中正常样本远多于故障样本，仍须加入冻结参照，并将真实类别比例、入选比例与误报率一并报告。另一类方法使用少样本适配器和持续积累的目标数据 <span class="citation" data-cites="Chen2025CDODF">(<a href="#ref-Chen2025CDODF" role="doc-biblioref">Z. Chen et al. 2025</a>, 摘要)</span>。在确认少量标签来自哪个域、在何时可用之前，不能将它与无标签逐批更新等同。</p>
+<p>若目的是避免错误告警，回退规则必须在发出诊断前做出选择。对于有独立分类头的声振模型，可以记录当前预测熵、两路预测分歧及其随时间的变化。分歧只能表明两路判断不同。要确定应信任哪一路，还需验证选择器在不同工况和故障下的表现。若编码器没有可独立解释的类别输出，则应先说明分支评分如何获得，避免把注意力权重直接当作正确概率。</p>
+<p>本文建议在同一检查点和目标流上同时运行冻结、始终更新与选择性更新三条路径。若还允许回退到冻结输出，应另设仅改变输出选择、保持更新历史一致的对照。阈值在接触目标真值前确定，记录更新比例、回退比例、实际交付诊断的比例与延迟。这样才能判断改善来自减少有害更新、临时改用另一项预测，还是减少了参与评分的困难样本。</p>
+<h2 id="整体性能改善是否伴随类别损失">6 整体性能改善是否伴随类别损失</h2>
+<p>当正常窗口占据大部分运行时间时，减少误报足以抵消一部分新增漏报。本章固定训练起点，先在同一场景内比较冻结与更新，再检查整段准确率对类别损失的约束，最后分别考察初始校准的工况构成与持续处理的样本顺序。两者都可能改变平均收益，所需的对照却不同。</p>
+<h3 id="获益场景的数量与平均收益">6.1 获益场景的数量与平均收益</h3>
+<p>Wang 等在 20、30、15 和 40 N·m 四个负载上评价电机诊断。前两个负载在源训练中未见，后两个已见。每个负载段先正常运行，再于序列的 30%、50% 或 70% 位置注入一种故障。因此“动态偏心”标记的是一段先正常、后动态偏心的运行过程。原表报告五次试验的整段准确率均值及标准差 <span class="citation" data-cites="Wang2026Replay">(<a href="#ref-Wang2026Replay" role="doc-biblioref">Yakun Wang et al. 2026, sec. III</a> 与表 I)</span>。</p>
+<p>本文以冻结的域对抗网络（DANN）为参照，分别核算两种更新规则的收益。原文 Without Replay 在更新时仅从在线库取样，Proposed 还回放有标签的离线样本。方法部分说明在线库初始样本取自离线库，未单列消融组是否另行初始化 <span class="citation" data-cites="Wang2026Replay">(<a href="#ref-Wang2026Replay" role="doc-biblioref">Yakun Wang et al. 2026, secs. II-B–C</a>、III)</span>。因此“仅在线库”只限定更新时的取样权限，不能由此认定部署全程未接触源样本。每种故障有 4 个负载与 3 个注入位置，表 5a 对场景等权，均值差严格大于零记为获益。</p>
+<div class="sheet"><table id="tab-5a"><caption>表 5a　注入场景的准确率变化及其可支持的类别判断</caption>
+
+<thead>
+<tr class="header">
+<th scope="col">注入故障</th>
+<th style="text-align: right;">仅在线库</th>
+<th style="text-align: right;">获益场景数</th>
+<th style="text-align: right;">双库回放</th>
+<th style="text-align: right;">获益场景数</th>
+<th scope="col">分类别召回率变化</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>动态偏心</td>
+<td style="text-align: right;">−38.15</td>
+<td style="text-align: right;">0/12</td>
+<td style="text-align: right;">+5.10</td>
+<td style="text-align: right;">12/12</td>
+<td>原表未分列</td>
+</tr>
+<tr class="even">
+<td>静态偏心</td>
+<td style="text-align: right;">+2.95</td>
+<td style="text-align: right;">12/12</td>
+<td style="text-align: right;">+2.98</td>
+<td style="text-align: right;">12/12</td>
+<td>原表未分列</td>
+</tr>
+<tr class="odd">
+<td>电压不平衡</td>
+<td style="text-align: right;">+2.63</td>
+<td style="text-align: right;">10/12</td>
+<td style="text-align: right;">+2.96</td>
+<td style="text-align: right;">12/12</td>
+<td>原表未分列</td>
+</tr>
+<tr class="even">
+<td>全部场景</td>
+<td style="text-align: right;">−10.86</td>
+<td style="text-align: right;">22/36</td>
+<td style="text-align: right;">+3.68</td>
+<td style="text-align: right;">36/36</td>
+<td>无法按场景均值还原</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　Wang 等表 I 的场景准确率变化为更新减 DANN 冻结，单位为百分点。每类 4 个负载 × 3 个注入位置等权，分数表示正增益场景数占比。整段准确率未分列正常与故障召回率。</p>
+<p>仅使用在线库时，36 个场景有 22 个获益，中位数为 +0.50 个百分点，平均值却为 −10.86 个百分点。原因在于动态偏心的 12 个场景全部退化，平均损失远大于另外两组的收益。加入离线样本回放后，全部 36 个场景的平均准确率均高于各自的冻结值，增益中位数为 +2.50 个百分点。两组的更新权限和参照须分别报告。表中尚无逐次配对预测，不能由 36 个正向均值推断每次运行、每个真实类别都获益。</p>
+<p>按负载是否在训练中出现重新分组，差异仍然存在。对先到达的未知负载（20、30 N·m）和后到达的已知负载（15、40 N·m），仅用在线库时各有 11/18 个场景获益，平均准确率分别变化 −8.42 和 −13.30 个百分点。完整回放在两组各有 18/18 个场景获益，平均提高 5.67 和 1.69 个百分点 <span class="citation" data-cites="Wang2026Replay">(<a href="#ref-Wang2026Replay" role="doc-biblioref">Yakun Wang et al. 2026</a>, 表 I)</span>。两组获益场景数相同，平均变化幅度却不同。负载是否已知与到达顺序同时变化，无法据此判断后半段收益较小究竟源于负载差异还是先前更新的累积影响。</p>
+<p>同一研究还可能出现总分提高、某类故障所在的整条流得分下降。Liu 等在电机试验中以离线 SupCon 模型初始化六种在线比较方法 <span class="citation" data-cites="Liu2026CGSA">(<a href="#ref-Liu2026CGSA" role="doc-biblioref">Jiaming Liu et al. 2026</a>, 表 IV、图 5 及比较方法说明)</span>。按原表均值复算，Tent-Full、CoTTA、DPLOT 和 SURGEON 的总准确率提高了 1.8 至 2.1 个百分点，轴承滚珠故障场景却下降了 5.3 至 6.0 个百分点。以更新全部参数的 Tent-Full 为例，电压不平衡、静态偏心和滚珠故障三条流的变化依次为 +5.5、+6.1 和 −5.9 个百分点。滚珠故障流在第二段负载下的准确率从 79.3% 降至 53.1%。在上述四种方法中，滚珠故障流第一段的提高幅度为 5.9 至 9.0 个百分点，第二段均下降 21.5 至 26.8 个百分点，第三段仅下降 0.1 至 0.2 个百分点。第二段横跨故障注入时点，既可能增加正常误报，也可能降低故障识别率。仅有分段准确率无法区分两者。原文交代了同步采集的八路信号，但未逐列标明电机模型使用的六路输入。电机表 IV可定位受损时段，无法将其归因于某个传感器。</p>
+<h3 id="整段得分能在多大程度上约束逐类损失">6.2 整段得分能在多大程度上约束逐类损失</h3>
+<p>若能够取到预测记录，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>c</mi></msub><annotation encoding="application/x-tex">n_c</annotation></semantics></math> 表示同一条流中真实类别 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> 的样本数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> 为总样本数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>r</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">\Delta r_c</annotation></semantics></math> 为适应后相对冻结的召回率变化。在两条路径覆盖完全相同的样本且逐样本等权时，准确率变化可写成</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>c</mi><mo>:</mo><msub><mi>n</mi><mi>c</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><mfrac><msub><mi>n</mi><mi>c</mi></msub><mi>N</mi></mfrac><mi>Δ</mi><msub><mi>r</mi><mi>c</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta\mathrm{Acc}=\sum_{c:n_c&gt;0}\frac{n_c}{N}\Delta r_c.
+</annotation></semantics></math></p>
+<p>因此，整体提高只约束按类别占比加权后的和。对每个实际出现的类别，还应给出支持数、冻结与适应后的召回率、两者之差，并报告最差变化和适应后最低召回率。前者指向退化最明显的类别，后者指向最终仍最难识别的类别。未出现的类别不参与该流的召回率计算。宏平均 F1 同时依赖各类精确率和召回率，不能代入这一准确率分解式。</p>
+<p><strong>整段准确率能给出怎样的界？</strong> 只考虑正常和一种注入故障两类真实状态。要求两条路径计分样本相同、逐窗等权，各次试验的正常窗占比同为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>p</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le p&lt;1</annotation></semantics></math>。预测仍可能落入其他故障类。下式所有准确率和召回率均为 0–1 比例。对任一路径，记正常与故障召回率为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>,</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">H,R</annotation></semantics></math>。由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>p</mi><mi>H</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">A=pH+(1-p)R</annotation></semantics></math> 及 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>H</mi><mo>,</mo><mi>R</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le H,R\le1</annotation></semantics></math>，可得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mfrac><mrow><mi>A</mi><mo>−</mo><mi>p</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>R</mi><mo>≤</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mfrac><mi>A</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L(A)=\max\left(0,\frac{A-p}{1-p}\right)\le R\le
+U(A)=\min\left(1,\frac{A}{1-p}\right).
+</annotation></semantics></math></p>
+<p>设冻结与更新准确率分别为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>f</mi></msub><mo>,</mo><msub><mi>A</mi><mi>u</mi></msub></mrow><annotation encoding="application/x-tex">A_f,A_u</annotation></semantics></math>。由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> 固定，对重复试验求均值后上述线性关系仍成立。记故障召回降幅为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>F</mi></msub><mo>=</mo><msub><mi>R</mi><mi>f</mi></msub><mo>−</mo><msub><mi>R</mi><mi>u</mi></msub></mrow><annotation encoding="application/x-tex">D_F=R_f-R_u</annotation></semantics></math>，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>f</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>D</mi><mi>F</mi></msub><mo>≤</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>f</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L(A_f)-U(A_u)\le D_F\le U(A_f)-L(A_u).
+</annotation></semantics></math></p>
+<p>先考察<strong>仅在线库</strong>消融。若 40 N·m 动态偏心场景的实际正常窗占比确为 0.30，代入表 I 的五次均值 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>f</mi></msub><mo>=</mo><mn>0.952</mn></mrow><annotation encoding="application/x-tex">A_f=0.952</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>u</mi></msub><mo>=</mo><mn>0.433</mn></mrow><annotation encoding="application/x-tex">A_u=0.433</annotation></semantics></math>，可得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>0.952</mn><mo>−</mo><mn>0.30</mn><mo>−</mo><mn>0.433</mn></mrow><mn>0.70</mn></mfrac><mo>≤</mo><msub><mi>D</mi><mi>F</mi></msub><mo>≤</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>0.433</mn><mo>−</mo><mn>0.30</mn></mrow><mn>0.70</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{0.952-0.30-0.433}{0.70}\le D_F\le 1-\frac{0.433-0.30}{0.70}.
+</annotation></semantics></math></p>
+<p>按显示值，平均召回降幅约在 <strong>31.29 至 81.00 个百分点</strong>之间。对同一注入位置的四个负载，条件下界从 20.14 到 31.29 个百分点 <span class="citation" data-cites="Wang2026Replay">(<a href="#ref-Wang2026Replay" role="doc-biblioref">Yakun Wang et al. 2026</a>, 表 I)</span>。</p>
+<p>注入位置不一定等于计分权重。若每次正常窗占比均在 0.29 至 0.31，且两项准确率各允许 0.0005 的舍入误差，则逐次用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>f</mi></msub><mo>−</mo><msub><mi>A</mi><mi>u</mi></msub><mo>≤</mo><mi>p</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>D</mi><mi>F</mi></msub><mo>≤</mo><mn>0.31</mn><mo>+</mo><mn>0.69</mn><msub><mi>D</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">A_f-A_u\le p+(1-p)D_F\le0.31+0.69D_F</annotation></semantics></math>，再平均，得到保守下界 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.518</mn><mo>−</mo><mn>0.31</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>0.69</mn></mrow><annotation encoding="application/x-tex">(0.518-0.31)/0.69</annotation></semantics></math>，约 30.14 个百分点。若按批等权或舍弃部分窗，须重新核定权重。<strong>双库回放</strong>在同一场景报告 100% 准确率，上述下降界不适用于它。此例也不能证明整体提高时某类受损。</p>
+<p><strong>召回率下降后的错误去向也影响维护决策。</strong> 以真实类别为行、预测类别为列，正常行进入故障列记为误报，故障行进入正常列记为漏报，故障行进入其他故障列记为故障类型错分。后两类都降低具体故障的召回率，只有漏报直接减少被识别为异常的故障样本。两张同口径混淆矩阵可以给出每种错误的净变化。若要区分更新纠正了多少旧错误、又引入了多少新错误，须按设备、原始记录和窗口时间匹配两条路径的预测，同时保留每批的更新与复位事件。</p>
+<p>故障检测还要分别看预警时间与正常期误报。Sun 等报告，A-C 泵的二级密封泄漏在无适应基线下提前预警天数为 0，采用 TAAD 后为 14 天。与此同时，该泵正常期误报率由 0 升至 7% <span class="citation" data-cites="Sun2024TAAD">(<a href="#ref-Sun2024TAAD" role="doc-biblioref">Sun et al. 2024</a>, 表 3–4)</span>。两项指标分别来自故障前和正常运行时段，不能据此恢复多分类任务中各类故障的召回变化。</p>
+<p>对动态告警阈值也要核对比较对象。Jensen 等在 KAIST 旋转机械试验中使用振动、温度和电流，留出 2 和 4 N·m 时报告的二元检测召回率为 99.72% <span class="citation" data-cites="Jensen2026Reconstruction">(<a href="#ref-Jensen2026Reconstruction" role="doc-biblioref">Jensen et al. 2026, sec. 5.1.2</a>、表 6–7)</span>。表 7 消融的是重构损失。要确定阈值更新本身减少了多少漏报，还需固定重构模型和目标流，对照固定阈值与动态阈值的告警记录。</p>
+<h3 id="初始校准的平均收益取决于哪些工况">6.3 初始校准的平均收益取决于哪些工况</h3>
+<p>对于部署初期的一次性校准，首先要对齐参与评分的窗口。Bian 等在每个留出工况的 480 窗中，按记录编号轮流取三只轴承的数据，用前 24 窗的无标签特征估计均值和标准差，保持全输入分类器权重不变。在余下同一批 456 窗上，四个工况的宏平均 F1 均值 从 90.90 提高到 96.44，增加 5.54 个宏平均 F1 点，改善主要来自留出 900 r/min 的试验 <span class="citation" data-cites="Bian2026Acquisition">(<a href="#ref-Bian2026Acquisition" role="doc-biblioref">Bian et al. 2026, sec. 5.6</a>，图 7)</span>。第 4 章的 91.08 包含了校准所用的窗口，不能充当这里的基线。该顺序模拟多台设备共同校准，既未测量前 24 窗内的告警质量，也未提供单台设备连续更新时的逐类损益。</p>
+<div class="sheet"><table id="tab-5a-s"><caption>表 5a 附表　电流与振动联合诊断中两种初始校准方案的分工况变化</caption>
+
+<thead>
+<tr class="header">
+<th scope="col">留出工况</th>
+<th style="text-align: right;">顺序校准宏平均 F1</th>
+<th style="text-align: right;">随机校准宏平均 F1</th>
+<th style="text-align: right;">随机校准漏报率</th>
+<th style="text-align: right;">漏报率上升次数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N09_M07_F10</td>
+<td style="text-align: right;">+26.52</td>
+<td style="text-align: right;">+22.48</td>
+<td style="text-align: right;">−33.28</td>
+<td style="text-align: right;">0/25</td>
+</tr>
+<tr class="even">
+<td>N15_M01_F10</td>
+<td style="text-align: right;">−0.44</td>
+<td style="text-align: right;">−3.77</td>
+<td style="text-align: right;">+2.06</td>
+<td style="text-align: right;">22/25</td>
+</tr>
+<tr class="odd">
+<td>N15_M07_F04</td>
+<td style="text-align: right;">−0.22</td>
+<td style="text-align: right;">−2.45</td>
+<td style="text-align: right;">+0.92</td>
+<td style="text-align: right;">17/25</td>
+</tr>
+<tr class="even">
+<td>N15_M07_F10</td>
+<td style="text-align: right;">−3.70</td>
+<td style="text-align: right;">−2.39</td>
+<td style="text-align: right;">+2.40</td>
+<td style="text-align: right;">22/25</td>
+</tr>
+<tr class="odd">
+<td>四工况等权均值或合计</td>
+<td style="text-align: right;">+5.54</td>
+<td style="text-align: right;">+3.47</td>
+<td style="text-align: right;">−6.97</td>
+<td style="text-align: right;">61/100</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　宏平均 F1 差用点，漏报率差用百分点。末列按每工况 25 次随机划分计数。各差值为校准后减校准前。顺序列取图 7 的全输入分类器，随机列取补充材料 S1 的策略试验 <span class="citation" data-cites="Bian2026Acquisition">(<a href="#ref-Bian2026Acquisition" role="doc-biblioref">Bian et al. 2026</a>, 补充材料 S1)</span>。后者每次无放回抽取 24 窗估计两级特征统计量，保持权重、原型与决策参数不变。两条策略对同一批余下的 456 窗评分，振动确认启用率均为 100%。两列同时改变了抽样与采集策略，不能相减来估计顺序的独立效应。两项试验均只在评分前校准一次。</p>
+<p>随机试验的漏报率以真实内圈和外圈故障窗为分母，以其中被判为正常的窗为分子。先逐次作差，再对每工况的 25 次划分取均值，最后等权平均四工况。<strong>61/100 统计的是漏报率上升的重复划分</strong>，多次划分共享记录。低速工况下降 33.28 个百分点，抵消了三个高速工况的上升。校准预算增至 48、96 窗时，三个高速工况平均漏报率仍各自上升。三种预算共 300 对结果中，按归档精度未观察到同一对内宏平均 F1 和漏报率同时上升。</p>
+<p><strong>同一批结果可以按不同分母汇总。</strong> 若按真实故障窗数加权，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mi>d</mi><mi>r</mi></mrow></msub><annotation encoding="application/x-tex">n_{dr}</annotation></semantics></math> 为工况 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> 第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> 次划分的故障窗数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>m</mi><mrow><mi>d</mi><mi>r</mi></mrow><mn>0</mn></msubsup><mo>,</mo><msubsup><mi>m</mi><mrow><mi>d</mi><mi>r</mi></mrow><mn>1</mn></msubsup></mrow><annotation encoding="application/x-tex">m^0_{dr},m^1_{dr}</annotation></semantics></math> 分别为校准前后的漏报数。按补充包中的随机种子和抽样规则重建索引，再由归档漏报率反推整数计数。24 窗预算下的漏报率变化以百分点表示为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mfrac><mrow><munder><mo>∑</mo><mrow><mi>d</mi><mo>,</mo><mi>r</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>m</mi><mrow><mi>d</mi><mi>r</mi></mrow><mn>1</mn></msubsup><mo>−</mo><msubsup><mi>m</mi><mrow><mi>d</mi><mi>r</mi></mrow><mn>0</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><munder><mo>∑</mo><mrow><mi>d</mi><mo>,</mo><mi>r</mi></mrow></munder><msub><mi>n</mi><mrow><mi>d</mi><mi>r</mi></mrow></msub></mrow></mfrac><mo>=</mo><mn>100</mn><mfrac><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>129</mn><mo>−</mo><mn>3</mn><mspace width="0.167em"></mspace><mn>252</mn></mrow><mrow><mn>30</mn><mspace width="0.167em"></mspace><mn>401</mn></mrow></mfrac><mo>≈</mo><mi>−</mi><mn>6.98</mn></mrow><annotation encoding="application/x-tex">
+100\frac{\sum_{d,r}(m^1_{dr}-m^0_{dr})}{\sum_{d,r}n_{dr}}
+=100\frac{1\,129-3\,252}{30\,401}\approx-6.98
+</annotation></semantics></math></p>
+<p>该结果与工况等权的 −6.97 个百分点接近。分母是重复计入的故障窗次。按现场运行时长汇总还需知道各工况的暴露时间。要据此估计全部故障中的漏报比例，还需各工况单位时间的故障窗数。</p>
+<p><strong>哪些工况决定变化方向？</strong> 记低速权重为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>，其余三工况的条件加权变化为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>。按工况均值，漏报率变化为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>33.281</mn><mi>w</mi><mo>+</mo><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-33.281w+b(1-w)</annotation></semantics></math> 个百分点，零点为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>b</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>+</mo><mn>33.281</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w=b/(b+33.281)</annotation></semantics></math>。其余三项等权时 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≈</mo><mn>1.795</mn></mrow><annotation encoding="application/x-tex">b\approx1.795</annotation></semantics></math>，零点约为 5.12%。允许其余三项按任意非负权重分配时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> 介于 0.92432 和 2.40056 之间，零点介于 <strong>2.70% 与 6.73%</strong>。低速占 25% 时改善方向不变，落在两端之间时还需知道高速工况的构成。此范围只反映权重敏感性，不含抽样误差，不能作为上线阈值。</p>
+<p><strong>评估对新记录的泛化还需核查校准集的划分单位。</strong> 本文按补充材料中的随机种子和每条记录 8 个窗口的顺序重建划分 <span class="citation" data-cites="Bian2026Acquisition">(<a href="#ref-Bian2026Acquisition" role="doc-biblioref">Bian et al. 2026</a>, 补充材料 S1)</span>。在 24 窗预算的 100 次划分中，校准与评分没有共用同一窗口索引，但 45,600 个累计评分窗次中有 13,880 个与校准窗来自同一条记录，占 30.44%。48 和 96 窗时该比例分别为 52.30% 和 79.58%。顺序方案在整条记录边界切分，仍然沿用相同的轴承。估计对新轴承的效果还需按轴承身份隔离数据。</p>
+<h3 id="在同一批样本上改变到达顺序">6.4 在同一批样本上改变到达顺序</h3>
+<p>自然运行、随机混合和按类连续排列的目标流具有不同的局部类别组成。在自然记录中，工况变化、故障出现与时间顺序可能相互关联。随机打乱保留总体类别组成，却改变了同批和相邻批中的样本搭配。按类别连续排列则可以检验长时间观察到同一类别时的敏感性，但不能据此还原真实设备的运行轨迹。</p>
+<p>下文以 Simhaa 公开的 FD 单通道轴承实验为贯穿算例 <span class="citation" data-cites="Simhaa2026Hidden">(<a href="#ref-Simhaa2026Hidden" role="doc-biblioref">Simhaa T T 2026</a>)</span>。表 5b、5c、6b 及<a href="#fig-4">图 4</a> 共用 Part 6 的十个方向和三个种子，表 6b 附表另用 Part 7 核查重复条件，均计为同一项研究。原论文表 38 的常规训练结果对应五个种子，不能作为表 5b 三种子结果的冻结参照。先固定卷积网络、源域标准化和常规训练起点，在同一方向与种子内比较冻结、仅采用当前批 BN 统计量和 Tent 三种规则。除随机打乱与按类连续外，实验还按类别用 Dirichlet 分布把样本分配到 20 个依次出现的区段，再打乱各段内部顺序。较小的浓度参数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> 使每一类更倾向于集中在少数区段。真实标签用于离线编排和最终评分，所选更新规则不读取标签。四种顺序均由实验构造。</p>
+<div class="sheet"><table id="tab-5b"><caption>表 5b　常规训练起点下，流顺序与两步比较的结果</caption>
+
+<thead>
+<tr class="header">
+<th scope="col">目标顺序</th>
+<th style="text-align: right;">当前批 BN−冻结</th>
+<th style="text-align: right;">Tent−冻结</th>
+<th style="text-align: right;">Tent−当前批 BN</th>
+<th style="text-align: right;">Tent 优于冻结</th>
+<th style="text-align: right;">Tent 优于当前批 BN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>随机打乱</td>
+<td style="text-align: right;">+21.37</td>
+<td style="text-align: right;">+21.77</td>
+<td style="text-align: right;">+0.40</td>
+<td style="text-align: right;">7/10</td>
+<td style="text-align: right;">9/10</td>
+</tr>
+<tr class="even">
+<td>Dirichlet <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=1</annotation></semantics></math></td>
+<td style="text-align: right;">+12.61</td>
+<td style="text-align: right;">+12.45</td>
+<td style="text-align: right;">−0.16</td>
+<td style="text-align: right;">5/10</td>
+<td style="text-align: right;">3/10</td>
+</tr>
+<tr class="odd">
+<td>Dirichlet <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">\alpha=0.1</annotation></semantics></math></td>
+<td style="text-align: right;">−19.96</td>
+<td style="text-align: right;">−20.55</td>
+<td style="text-align: right;">−0.59</td>
+<td style="text-align: right;">2/10</td>
+<td style="text-align: right;">1/10</td>
+</tr>
+<tr class="even">
+<td>按类连续</td>
+<td style="text-align: right;">−36.38</td>
+<td style="text-align: right;">−36.77</td>
+<td style="text-align: right;">−0.39</td>
+<td style="text-align: right;">2/10</td>
+<td style="text-align: right;">3/10</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　FD 单通道轴承，批量 16。末两列为正增益方向数占比。差值为整条流的宏平均 F1 点数，按 0–100 标度计算。冻结起点均值为 70.46。先对同一方向的三个种子作配对差并取均值，再对十个方向等权汇总。方向计数依据各方向未舍入均值的正负。三条路径各自从同一检查点开始，计分时点见<a href="#tab-4">表 4</a>。逐方向数据只给出整条流的得分，未提供各类支持数和召回率。</p>
+<p>随机打乱时，Tent 增益的 21.77 个宏平均 F1 点中，仅换用当前批统计量就有 21.37 点，进一步优化仿射参数对应 0.40 点。按类连续时，尚未更新参数，得分已低于冻结值 36.38 点。故不能把整段退化全部归给熵最小化。均值还掩盖了方向差异。随机流中常规组 Tent 在 0→1 提高 62.82 点，在 3→1 则从满分下降 0.57 点。</p>
+<p><strong>对 RQ2 的回答。</strong> 初始校准可定位工况级漏报变化，在线电机试验可定位受损的混合故障段，单通道算例可检验批次组成的影响。这些证据来自不同实验。要确定多物理在线流中哪些故障在总分改善时更易漏报，仍需同一检查点和目标流的逐类对照。</p>
+<h2 id="源域训练如何改变部署收益">7 源域训练如何改变部署收益</h2>
+<p>以齿轮箱诊断为例，Liu 等的基线准确率为 77.9%，经离线工况对抗学习（CAL）后为 86.8%，接入完整在线策略后达到 91.8% <span class="citation" data-cites="Liu2026CGSA">(<a href="#ref-Liu2026CGSA" role="doc-biblioref">Jiaming Liu et al. 2026</a>, 表 VI)</span>。沿这一路径计算，训练阶段提高 8.9 个百分点，后续更新又提高 5.0 个百分点。若要判断 CAL 是否让模型更适合在线更新，还差一个比较。由常规训练得到的模型使用相同在线策略后，准确率能提高多少？</p>
+<h3 id="哪些实验能够分离训练与部署的贡献">7.1 哪些实验能够分离训练与部署的贡献</h3>
+<p>记常规训练与另一种训练的冻结得分为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>0</mn></msub><mo>,</mo><msub><mi>F</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">F_0,F_1</annotation></semantics></math>，施加相同适应规则后的得分为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>0</mn></msub><mo>,</mo><msub><mi>T</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">T_0,T_1</annotation></semantics></math>。在同一方向、同一目标流和相同计分时点下，适应后两组的得分差可以分解为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>1</mn></msub><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>F</mi><mn>1</mn></msub><mo>−</mo><msub><mi>F</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>I</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>I</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mn>1</mn></msub><mo>−</mo><msub><mi>F</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mn>0</mn></msub><mo>−</mo><msub><mi>F</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T_1-T_0=(F_1-F_0)+I,\qquad
+I=(T_1-F_1)-(T_0-F_0).
+</annotation></semantics></math></p>
+<p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>j</mi></msub><mo>=</mo><msub><mi>T</mi><mi>j</mi></msub><mo>−</mo><msub><mi>F</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">G_j=T_j-F_j</annotation></semantics></math>。设备选型比较 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>1</mn></msub><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">T_1-T_0</annotation></semantics></math>，决定是否更新看本组 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>j</mi></msub><annotation encoding="application/x-tex">G_j</annotation></semantics></math>，检验训练起点是否改变更新收益则看交互差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><msub><mi>G</mi><mn>1</mn></msub><mo>−</mo><msub><mi>G</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">I=G_1-G_0</annotation></semantics></math>。两组都退化时，正交互差也可能只表示第二组损失较小。</p>
+<p>回到 <a href="#在同一批样本上改变到达顺序">§6.4</a>，记两起点仅使用当前批 BN 时的得分为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>j</mi></msub><annotation encoding="application/x-tex">B_j</annotation></semantics></math>。令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mi>B</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>B</mi><mn>1</mn></msub><mo>−</mo><msub><mi>F</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>B</mi><mn>0</mn></msub><mo>−</mo><msub><mi>F</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta_B=(B_1-F_1)-(B_0-F_0)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mi>T</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mn>1</mn></msub><mo>−</mo><msub><mi>B</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mn>0</mn></msub><mo>−</mo><msub><mi>B</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta_T=(T_1-B_1)-(T_0-B_0)</annotation></semantics></math>。当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>j</mi></msub><annotation encoding="application/x-tex">T_j</annotation></semantics></math> 取 Tent 得分时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><msub><mi>Δ</mi><mi>B</mi></msub><mo>+</mo><msub><mi>Δ</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">I=\Delta_B+\Delta_T</annotation></semantics></math>。这是从同一检查点分别运行的三条评测路径之间的差值分解，不能按先后接续的训练阶段解释。</p>
+<div class="sheet"><table id="tab-5c"><caption>表 5c　改变训练起点后，适应增益的差异出现在哪一步</caption>
+
+<thead>
+<tr class="header">
+<th scope="col">目标顺序</th>
+<th style="text-align: right;">常规组增益 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>0</mn></msub><annotation encoding="application/x-tex">G_0</annotation></semantics></math></th>
+<th style="text-align: right;">增强组增益 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>1</mn></msub><annotation encoding="application/x-tex">G_1</annotation></semantics></math></th>
+<th style="text-align: right;">统计量差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Δ</mi><mi>B</mi></msub><annotation encoding="application/x-tex">\Delta_B</annotation></semantics></math></th>
+<th style="text-align: right;">仿射更新差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Δ</mi><mi>T</mi></msub><annotation encoding="application/x-tex">\Delta_T</annotation></semantics></math></th>
+<th style="text-align: right;">交互差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>随机打乱</td>
+<td style="text-align: right;">+21.77</td>
+<td style="text-align: right;">+12.32</td>
+<td style="text-align: right;">−9.11</td>
+<td style="text-align: right;">−0.33</td>
+<td style="text-align: right;">−9.45</td>
+</tr>
+<tr class="even">
+<td>Dirichlet <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=1</annotation></semantics></math></td>
+<td style="text-align: right;">+12.45</td>
+<td style="text-align: right;">+4.59</td>
+<td style="text-align: right;">−7.88</td>
+<td style="text-align: right;">+0.01</td>
+<td style="text-align: right;">−7.86</td>
+</tr>
+<tr class="odd">
+<td>Dirichlet <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">\alpha=0.1</annotation></semantics></math></td>
+<td style="text-align: right;">−20.55</td>
+<td style="text-align: right;">−24.41</td>
+<td style="text-align: right;">−3.20</td>
+<td style="text-align: right;">−0.66</td>
+<td style="text-align: right;">−3.86</td>
+</tr>
+<tr class="even">
+<td>按类连续</td>
+<td style="text-align: right;">−36.77</td>
+<td style="text-align: right;">−39.77</td>
+<td style="text-align: right;">−2.46</td>
+<td style="text-align: right;">−0.54</td>
+<td style="text-align: right;">−3.00</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　FD 单通道轴承，批量 16，每行 10 个方向 × 3 个种子等权。两组增益均为 Tent 减本组冻结，后三列为增强组减常规组，单位为宏平均 F1 点。各列先用未舍入值计算，再独立舍入。随机流中，两组差异主要出现在换用当前批统计量的对照（−9.11 点），仿射更新再对应 −0.33 点。若只有一种训练起点经历了更新，就无法完成这项分解。表 6a 列出机械诊断中的几种实际情况。</p>
+<div class="sheet"><table id="tab-6a"><caption>表 6a　机械诊断研究中的冻结与适应准确率（%）及缺项原因</caption>
+
+<thead>
+<tr class="header">
+<th scope="col">研究与任务</th>
+<th scope="col"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mn>0</mn></msub><annotation encoding="application/x-tex">F_0</annotation></semantics></math></th>
+<th scope="col"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mn>0</mn></msub><annotation encoding="application/x-tex">T_0</annotation></semantics></math></th>
+<th scope="col"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mn>1</mn></msub><annotation encoding="application/x-tex">F_1</annotation></semantics></math></th>
+<th scope="col"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mn>1</mn></msub><annotation encoding="application/x-tex">T_1</annotation></semantics></math></th>
+<th scope="col">起点、权限及比较范围</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dong 等，电机声振，三源留一 <span class="citation" data-cites="Dong2026MMDGBench">(<a href="#ref-Dong2026MMDGBench" role="doc-biblioref">Dong, Li, et al. 2026</a>, 表 2)</span></td>
+<td class="num">69.90</td>
+<td>原表缺列</td>
+<td class="num">78.23</td>
+<td>原表缺列</td>
+<td>ERM 与 MOOSA，4 个留出转速，冻结差 +8.33</td>
+</tr>
+<tr class="even">
+<td>Dong 等，电机声振，单源迁移 <span class="citation" data-cites="Dong2026MMDGBench">(<a href="#ref-Dong2026MMDGBench" role="doc-biblioref">Dong, Li, et al. 2026</a>, 表 10)</span></td>
+<td class="num">42.63</td>
+<td>原表缺列</td>
+<td class="num">47.49</td>
+<td>原表缺列</td>
+<td>ERM 与 MOOSA，12 个方向，冻结差 +4.86，1 个方向下降</td>
+</tr>
+<tr class="odd">
+<td>Wang 等，电机，仅在线库 <span class="citation" data-cites="Wang2026Replay">(<a href="#ref-Wang2026Replay" role="doc-biblioref">Yakun Wang et al. 2026</a>, 表 I)</span></td>
+<td class="num">84.94</td>
+<td>原表缺列</td>
+<td class="num">96.01</td>
+<td class="num">85.15</td>
+<td>MLP 与 DANN，更新仅取在线样本，DANN 增益 −10.86</td>
+</tr>
+<tr class="even">
+<td>Wang 等，同一电机，双库回放</td>
+<td class="num">84.94</td>
+<td>原表缺列</td>
+<td class="num">96.01</td>
+<td class="num">99.69</td>
+<td>MLP 与 DANN，另取带标签离线样本，DANN 增益 +3.68</td>
+</tr>
+<tr class="odd">
+<td>Liu 等，齿轮箱多测点振动 <span class="citation" data-cites="Liu2026CGSA">(<a href="#ref-Liu2026CGSA" role="doc-biblioref">Jiaming Liu et al. 2026</a>, 表 VI)</span></td>
+<td class="num">77.9</td>
+<td>原表缺列</td>
+<td class="num">86.8</td>
+<td class="num">91.8</td>
+<td>基线与 CAL，CAL 增益 +5.0</td>
+</tr>
+<tr class="even">
+<td>Chen 等，SDUST 振动频谱 <span class="citation" data-cites="Chen2026DiagConTA">(<a href="#ref-Chen2026DiagConTA" role="doc-biblioref">B. Chen et al. 2026</a>, 表 III、图 6(a))</span></td>
+<td>口径待核</td>
+<td class="num">85.88</td>
+<td>口径待核</td>
+<td class="num">91.10</td>
+<td>去掉与保留原型对比学习，终点差 +5.22。冻结图按域分列</td>
+</tr>
+<tr class="odd">
+<td>Zhao 等，振动，SGTA <span class="citation" data-cites="Zhao2026SGTA">(<a href="#ref-Zhao2026SGTA" role="doc-biblioref">Zhao et al. 2026</a>)</span></td>
+<td colspan="4">仅代码</td>
+<td>仅确认同一专门训练起点可冻结或逐批更新后重推</td>
+</tr>
+<tr class="even">
+<td>Goodarzi 等，两种集成配置 <span class="citation" data-cites="Goodarzi2025NC">(<a href="#ref-Goodarzi2025NC" role="doc-biblioref">Goodarzi and Schütze 2025</a>, 图 4、表 4–5)</span></td>
+<td colspan="4">指标不匹配</td>
+<td>适应前报准确率，适应后报 AUROC 和指定召回率下的误报率</td>
+</tr>
+<tr class="odd">
+<td>Wang 等，PADG <span class="citation" data-cites="Wang2026PADG">(<a href="#ref-Wang2026PADG" role="doc-biblioref">H. Wang, Yang, and Zhang 2026</a>)</span></td>
+<td colspan="4">未获全文</td>
+<td>预览未能确认推理输入、对照组及权限</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　每行先列参照训练（下标 0），再列另一训练（下标 1）。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 为冻结，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> 为适应。冻结差和终点差均为组 1 减组 0，增益为本组适应减冻结，单位为百分点。Wang 等表 I 的两行分别对同一批 36 个场景等权，六路输入映射及在线库初始化待核。仅前两行确认声振联合推理。不同研究的任务与汇总分母各异，不跨行排名。</p>
+<p><strong>缺项</strong>　“原表缺列”仅限所引表未列所需组。“口径待核”表示已有结果但汇总范围未对齐。“仅代码”只核实执行路径。“指标不匹配”整行不作差。“未获全文”表示查阅范围有限。缺项均不填零。具体推理与更新权限见表 4 与 <a href="#获益场景的数量与平均收益">§6.1</a>。</p>
+<p>训练端的对照尤其容易和部署端的对照混淆。以 Dong 等的结果为例，三源留一与单源迁移中 MOOSA 的平均优势相差 3.47 个百分点。两组均采用冻结推理，源域组成、方向集合也随之变化。甚至只看同一个目标域 D1，分别从 D2、D3 和 D4 迁移时，MOOSA 相对 ERM 的准确率差依次为 +5.92、+5.25 和 −3.33 个百分点 <span class="citation" data-cites="Dong2026MMDGBench">(<a href="#ref-Dong2026MMDGBench" role="doc-biblioref">Dong, Li, et al. 2026</a>, 表 10)</span>。若用其中一个方向的冻结得分去扣减另一个方向的适应得分，源域选择造成的差异也会进入所谓的适应收益。</p>
+<p><strong>缺失常规起点的更新结果时。</strong> 先假定相同适应器能够在常规起点运行，并能保持样本、回放权限、预算和计分规则不变。若这一条件不成立，交互差没有对应的实验解释。以下准确率用 0–100 标度，差值用百分点。仅缺 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mn>0</mn></msub><annotation encoding="application/x-tex">T_0</annotation></semantics></math> 时，由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>T</mi><mn>0</mn></msub><mo>≤</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">0\le T_0\le100</annotation></semantics></math> 得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mn>1</mn></msub><mo>−</mo><msub><mi>F</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>100</mn><mo>−</mo><msub><mi>F</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>I</mi><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mn>1</mn></msub><mo>−</mo><msub><mi>F</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>F</mi><mn>0</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(T_1-F_1)-(100-F_0)\leq I\leq(T_1-F_1)+F_0.
+</annotation></semantics></math></p>
+<p>以 30 N·m、70% 处注入电压不平衡为例，MLP 冻结均值为 99.8%，最多再提高 0.2 个百分点。表中按原文的显示均值计算 <span class="citation" data-cites="Wang2026Replay">(<a href="#ref-Wang2026Replay" role="doc-biblioref">Yakun Wang et al. 2026</a>, 表 I)</span>。</p>
+<div class="sheet"><table id="tab-6a-s"><caption>表 6a 附表　30 N·m、70% 处注入电压不平衡时的交互差界</caption>
+
+<thead>
+<tr class="header">
+<th scope="col">同一场景的更新规则</th>
+<th scope="col">实测均值，DANN 冻结 → 更新</th>
+<th scope="col">未测项</th>
+<th scope="col">可推出的交互差范围（百分点）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>仅在线库</td>
+<td class="num">87.1% → 99.6%</td>
+<td>MLP 配仅在线库</td>
+<td>[12.3, 112.3]</td>
+</tr>
+<tr class="even">
+<td>双库回放</td>
+<td class="num">87.1% → 99.9%</td>
+<td>MLP 配双库</td>
+<td>[12.6, 112.6]</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　取 Wang 等表 I 同一场景的五次平均准确率。MLP 冻结为 99.8%，假定其相同权限下的更新准确率在 0% 至 100% 之间。区间为 DANN 增益减 MLP 增益的可行范围。双库回放的更新收益至少相对多 12.6 个百分点，仍可能没有弥补冻结时落后的 12.7 个百分点。上界可超过 100 个百分点，因为交互差比较两个有符号增益。两个区间均未填补缺失的 MLP 结果。</p>
+<p>在36 个场景中，两种规则均在相同的 5 个场景中得到正下界。即使三项已知准确率各允许 0.05 个百分点的显示误差，这 5 项的下界至多各下移 0.15 个百分点，仍为正。按 36 场景等权，显示值给出的平均交互差范围分别为 [−25.92, +74.08] 和 [−11.38, +88.62] 个百分点。两者均跨零，不能把局部优势推广到全部场景。范围由缺失结果和得分上下限决定，不表示统计置信区间。</p>
+<p>对于两种集成模型，即使适应前后都有结果，也必须在相同评分集上补齐同一指标，才能估计交互差。AUROC 衡量不同阈值下的排序能力，无法从中恢复给定决策阈值下的分类准确率。</p>
+<p>另一类研究把源端表征设计与在线规则配套使用。PADG 将源端原型学习与类别不均衡条件下的目标流适应结合起来。现有预览尚不足以核实各组推理输入及完整消融。SGTA 的<a href="https://github.com/CHAOZHAO-1/SGTA/blob/49944eb5f40bff1d0f50962800534db4697e240f/SGTA_Testing.py#L184-L210">公开测试入口</a>则可以确认常规测试与在线测试调用的是同一个专门训练起点。Wu 等在源端使用数据增强，在部署端结合自监督权重平均与同类记忆库 <span class="citation" data-cites="Wu2025Online">(<a href="#ref-Wu2025Online" role="doc-biblioref">Wu et al. 2025</a>, 摘要)</span>。仅凭这两步的描述，无法判断取消源端增强后，同一更新器相对其冻结起点的增益如何变化。</p>
+<h3 id="更换训练起点后是否仍应开启更新">7.2 更换训练起点后，是否仍应开启更新</h3>
+<p><a href="#fig-4">图 4</a> 把表 5c 的增益差还原为系统排名 <span class="citation" data-cites="Simhaa2026Hidden">(<a href="#ref-Simhaa2026Hidden" role="doc-biblioref">Simhaa T T 2026</a>)</span>。随机流中，增强模型冻结时领先 3.80 个宏平均 F1 点，但 Tent 增益少 9.45 点，最终落后 5.65 点。按类连续时增强组仍领先 0.80 点，两组却都比各自冻结时差。若允许关闭更新，适应后的排名不足以决定用哪套系统。</p>
+<figure id="fig-4"><img alt="图 4　两种源域训练在四种目标流顺序下从冻结到 Tent 的变化" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjkxNiIgdmlld0JveD0iMCAwIDEwMDAgOTE2IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPuWbviA044CA6K6t57uD5aKe5by65a+55Ya757uT5LiOIFRlbnQg57uI54K555qE5b2x5ZONPC90aXRsZT48ZGVzYyBpZD0iZGVzYyI+5q+P5qC85Y2B5pa55ZCR44CB5LiJ56eN5a2Q44CC5oyJ57G76L+e57ut5ZKMIM6xIOS4uiAwLjEg5pe277yM5LiJ5Liq56eN5a2Q55qE57uI54K55beu5bm25LiN5ZCM5Y+344CCPC9kZXNjPgo8ZyBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgTWljcm9zb2Z0IFlhSGVpLCBQaW5nRmFuZyBTQywgc2Fucy1zZXJpZiI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjkxNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIiByeD0iMCIvPgo8dGV4dCB4PSIyMiIgeT0iMzciIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMmU0NiI+5a6P5bmz5Z2HIEYx77yIMOKAkzEwMO+8iTwvdGV4dD4KPGxpbmUgeDE9IjM5MiIgeTE9IjI5IiB4Mj0iNDc1IiB5Mj0iMjkiIHN0cm9rZT0iIzAwNmU3MCIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxjaXJjbGUgY3g9IjQzNCIgY3k9IjI5IiByPSIxMCIgc3Ryb2tlPSIjMDA2ZTcwIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9IndoaXRlIi8+Cjx0ZXh0IHg9IjQ5MiIgeT0iMzciIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMmU0NiI+5bi46KeE6K6t57uDPC90ZXh0Pgo8bGluZSB4MT0iNjc0IiB5MT0iMjkiIHgyPSI3NTciIHkyPSIyOSIgc3Ryb2tlPSIjYTg0MzE5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IjEwIDYiLz4KPHBhdGggZD0iTTcxNiAyMmw3IDcgLTcgNyAtNyAtN1oiIGZpbGw9IiNhODQzMTkiLz4KPHRleHQgeD0iNzc0IiB5PSIzNyIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIyZTQ2Ij7lgY/np7vlop7lvLrorq3nu4M8L3RleHQ+CjxyZWN0IHg9IjEwIiB5PSI2MyIgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIzODAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2I5Y2JkNCIgcng9IjciLz4KPHJlY3QgeD0iMTEiIHk9IjY0IiB3aWR0aD0iNDc4IiBoZWlnaHQ9IjQ4IiBmaWxsPSIjZWRmM2Y3IiBzdHJva2U9Im5vbmUiIHJ4PSI2Ii8+Cjx0ZXh0IHg9IjI3IiB5PSI5NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIyZTQ2Ij5BICAgIOmaj+acuuaJk+S5sTwvdGV4dD4KPHRleHQgeD0iNDczIiB5PSI5NiIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2E4NDMxOSI+57uI54K55beuIOKIkjUuNjU8L3RleHQ+CjxsaW5lIHgxPSI3MyIgeTE9IjI5Ny4wMDAiIHgyPSI0NjUiIHkyPSIyOTcuMDAwIiBzdHJva2U9IiNiOWNiZDQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI1OSIgeT0iMzAzLjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzQzNTg2YSI+MjA8L3RleHQ+CjxsaW5lIHgxPSI3MyIgeTE9IjI1Ni4wMDAiIHgyPSI0NjUiIHkyPSIyNTYuMDAwIiBzdHJva2U9IiNiOWNiZDQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI1OSIgeT0iMjYyLjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzQzNTg2YSI+NDA8L3RleHQ+CjxsaW5lIHgxPSI3MyIgeTE9IjIxNS4wMDAiIHgyPSI0NjUiIHkyPSIyMTUuMDAwIiBzdHJva2U9IiNiOWNiZDQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI1OSIgeT0iMjIxLjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzQzNTg2YSI+NjA8L3RleHQ+CjxsaW5lIHgxPSI3MyIgeTE9IjE3NC4wMDAiIHgyPSI0NjUiIHkyPSIxNzQuMDAwIiBzdHJva2U9IiNiOWNiZDQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI1OSIgeT0iMTgwLjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzQzNTg2YSI+ODA8L3RleHQ+CjxsaW5lIHgxPSI3MyIgeTE9IjEzMy4wMDAiIHgyPSI0NjUiIHkyPSIxMzMuMDAwIiBzdHJva2U9IiNiOWNiZDQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI1OSIgeT0iMTM5LjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzQzNTg2YSI+MTAwPC90ZXh0Pgo8bGluZSB4MT0iMTczIiB5MT0iMTkzLjU2NSIgeDI9IjM2MyIgeTI9IjE0OC45NDIiIHN0cm9rZT0iIzAwNmU3MCIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxsaW5lIHgxPSIxNzMiIHkxPSIxODUuNzc4IiB4Mj0iMzYzIiB5Mj0iMTYwLjUyNSIgc3Ryb2tlPSIjYTg0MzE5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IjEwIDYiLz4KPGNpcmNsZSBjeD0iMTczIiBjeT0iMTkzLjU2NSIgcj0iMTAiIHN0cm9rZT0iIzAwNmU3MCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTczIDE3OC43NzhsNyA3IC03IDcgLTcgLTdaIiBmaWxsPSIjYTg0MzE5Ii8+Cjx0ZXh0IHg9IjE3MyIgeT0iMzI3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIyZTQ2Ij7lhrvnu5M8L3RleHQ+CjxjaXJjbGUgY3g9Ijk4IiBjeT0iMzU1IiByPSIxMCIgc3Ryb2tlPSIjMDA2ZTcwIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9IndoaXRlIi8+Cjx0ZXh0IHg9IjEzOSIgeT0iMzYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDA2ZTcwIj43MC40NjwvdGV4dD4KPHBhdGggZD0iTTE5MCAzNDhsNyA3IC03IDcgLTcgLTdaIiBmaWxsPSIjYTg0MzE5Ii8+Cjx0ZXh0IHg9IjIzMSIgeT0iMzYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYTg0MzE5Ij43NC4yNTwvdGV4dD4KPGNpcmNsZSBjeD0iMzYzIiBjeT0iMTQ4Ljk0MiIgcj0iMTAiIHN0cm9rZT0iIzAwNmU3MCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzYzIDE1My41MjVsNyA3IC03IDcgLTcgLTdaIiBmaWxsPSIjYTg0MzE5Ii8+Cjx0ZXh0IHg9IjM2MyIgeT0iMzI3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIyZTQ2Ij5UZW50PC90ZXh0Pgo8Y2lyY2xlIGN4PSIyODgiIGN5PSIzNTUiIHI9IjEwIiBzdHJva2U9IiMwMDZlNzAiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0id2hpdGUiLz4KPHRleHQgeD0iMzI5IiB5PSIzNjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwMDZlNzAiPjkyLjIyPC90ZXh0Pgo8cGF0aCBkPSJNMzgwIDM0OGw3IDcgLTcgNyAtNyAtN1oiIGZpbGw9IiNhODQzMTkiLz4KPHRleHQgeD0iNDIxIiB5PSIzNjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNhODQzMTkiPjg2LjU3PC90ZXh0Pgo8bGluZSB4MT0iMjciIHkxPSIzODIiIHgyPSI0NzMiIHkyPSIzODIiIHN0cm9rZT0iI2I5Y2JkNCIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjI1MCIgeT0iNDE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNDM1ODZhIj7kuqTkupLlt64g4oiSOS40NSAgICDCtyAgICDnu4jngrnlt67ojIPlm7Qg4oiSNy40MSDoh7Mg4oiSNC4yMTwvdGV4dD4KPHJlY3QgeD0iNTEwIiB5PSI2MyIgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIzODAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2I5Y2JkNCIgcng9IjciLz4KPHJlY3QgeD0iNTExIiB5PSI2NCIgd2lkdGg9IjQ3OCIgaGVpZ2h0PSI0OCIgZmlsbD0iI2VkZjNmNyIgc3Ryb2tlPSJub25lIiByeD0iNiIvPgo8dGV4dCB4PSI1MjciIHk9Ijk2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMjJlNDYiPkIgICAgRGlyaWNobGV0ICAgzrEgPSAxPC90ZXh0Pgo8dGV4dCB4PSI5NzMiIHk9Ijk2IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYTg0MzE5Ij7nu4jngrnlt64g4oiSNC4wNzwvdGV4dD4KPGxpbmUgeDE9IjU3MyIgeTE9IjI5Ny4wMDAiIHgyPSI5NjUiIHkyPSIyOTcuMDAwIiBzdHJva2U9IiNiOWNiZDQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI1NTkiIHk9IjMwMy4wMDAiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MzU4NmEiPjIwPC90ZXh0Pgo8bGluZSB4MT0iNTczIiB5MT0iMjU2LjAwMCIgeDI9Ijk2NSIgeTI9IjI1Ni4wMDAiIHN0cm9rZT0iI2I5Y2JkNCIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjU1OSIgeT0iMjYyLjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzQzNTg2YSI+NDA8L3RleHQ+CjxsaW5lIHgxPSI1NzMiIHkxPSIyMTUuMDAwIiB4Mj0iOTY1IiB5Mj0iMjE1LjAwMCIgc3Ryb2tlPSIjYjljYmQ0IiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iNTU5IiB5PSIyMjEuMDAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDM1ODZhIj42MDwvdGV4dD4KPGxpbmUgeDE9IjU3MyIgeTE9IjE3NC4wMDAiIHgyPSI5NjUiIHkyPSIxNzQuMDAwIiBzdHJva2U9IiNiOWNiZDQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI1NTkiIHk9IjE4MC4wMDAiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MzU4NmEiPjgwPC90ZXh0Pgo8bGluZSB4MT0iNTczIiB5MT0iMTMzLjAwMCIgeDI9Ijk2NSIgeTI9IjEzMy4wMDAiIHN0cm9rZT0iI2I5Y2JkNCIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjU1OSIgeT0iMTM5LjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzQzNTg2YSI+MTAwPC90ZXh0Pgo8bGluZSB4MT0iNjczIiB5MT0iMTkzLjU2NSIgeDI9Ijg2MyIgeTI9IjE2OC4wNDMiIHN0cm9rZT0iIzAwNmU3MCIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxsaW5lIHgxPSI2NzMiIHkxPSIxODUuNzc4IiB4Mj0iODYzIiB5Mj0iMTc2LjM3OSIgc3Ryb2tlPSIjYTg0MzE5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IjEwIDYiLz4KPGNpcmNsZSBjeD0iNjczIiBjeT0iMTkzLjU2NSIgcj0iMTAiIHN0cm9rZT0iIzAwNmU3MCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNjczIDE3OC43NzhsNyA3IC03IDcgLTcgLTdaIiBmaWxsPSIjYTg0MzE5Ii8+Cjx0ZXh0IHg9IjY3MyIgeT0iMzI3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIyZTQ2Ij7lhrvnu5M8L3RleHQ+CjxjaXJjbGUgY3g9IjU5OCIgY3k9IjM1NSIgcj0iMTAiIHN0cm9rZT0iIzAwNmU3MCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJ3aGl0ZSIvPgo8dGV4dCB4PSI2MzkiIHk9IjM2MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzAwNmU3MCI+NzAuNDY8L3RleHQ+CjxwYXRoIGQ9Ik02OTAgMzQ4bDcgNyAtNyA3IC03IC03WiIgZmlsbD0iI2E4NDMxOSIvPgo8dGV4dCB4PSI3MzEiIHk9IjM2MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2E4NDMxOSI+NzQuMjU8L3RleHQ+CjxjaXJjbGUgY3g9Ijg2MyIgY3k9IjE2OC4wNDMiIHI9IjEwIiBzdHJva2U9IiMwMDZlNzAiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTg2MyAxNjkuMzc5bDcgNyAtNyA3IC03IC03WiIgZmlsbD0iI2E4NDMxOSIvPgo8dGV4dCB4PSI4NjMiIHk9IjMyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMmU0NiI+VGVudDwvdGV4dD4KPGNpcmNsZSBjeD0iNzg4IiBjeT0iMzU1IiByPSIxMCIgc3Ryb2tlPSIjMDA2ZTcwIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9IndoaXRlIi8+Cjx0ZXh0IHg9IjgyOSIgeT0iMzYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDA2ZTcwIj44Mi45MTwvdGV4dD4KPHBhdGggZD0iTTg4MCAzNDhsNyA3IC03IDcgLTcgLTdaIiBmaWxsPSIjYTg0MzE5Ii8+Cjx0ZXh0IHg9IjkyMSIgeT0iMzYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYTg0MzE5Ij43OC44NDwvdGV4dD4KPGxpbmUgeDE9IjUyNyIgeTE9IjM4MiIgeDI9Ijk3MyIgeTI9IjM4MiIgc3Ryb2tlPSIjYjljYmQ0IiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iNzUwIiB5PSI0MTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM0MzU4NmEiPuS6pOS6kuW3riDiiJI3Ljg2ICAgIMK3ICAgIOe7iOeCueW3ruiMg+WbtCDiiJI1LjkzIOiHsyDiiJIyLjE4PC90ZXh0Pgo8cmVjdCB4PSIxMCIgeT0iNDU5IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjM4MCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjYjljYmQ0IiByeD0iNyIvPgo8cmVjdCB4PSIxMSIgeT0iNDYwIiB3aWR0aD0iNDc4IiBoZWlnaHQ9IjQ4IiBmaWxsPSIjZWRmM2Y3IiBzdHJva2U9Im5vbmUiIHJ4PSI2Ii8+Cjx0ZXh0IHg9IjI3IiB5PSI0OTIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMmU0NiI+QyAgICBEaXJpY2hsZXQgICDOsSA9IDAuMTwvdGV4dD4KPHRleHQgeD0iNDczIiB5PSI0OTIiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNhODQzMTkiPui/kembtuWdh+W3riDiiJIwLjA2PC90ZXh0Pgo8bGluZSB4MT0iNzMiIHkxPSI2OTMuMDAwIiB4Mj0iNDY1IiB5Mj0iNjkzLjAwMCIgc3Ryb2tlPSIjYjljYmQ0IiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iNTkiIHk9IjY5OS4wMDAiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MzU4NmEiPjIwPC90ZXh0Pgo8bGluZSB4MT0iNzMiIHkxPSI2NTIuMDAwIiB4Mj0iNDY1IiB5Mj0iNjUyLjAwMCIgc3Ryb2tlPSIjYjljYmQ0IiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iNTkiIHk9IjY1OC4wMDAiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MzU4NmEiPjQwPC90ZXh0Pgo8bGluZSB4MT0iNzMiIHkxPSI2MTEuMDAwIiB4Mj0iNDY1IiB5Mj0iNjExLjAwMCIgc3Ryb2tlPSIjYjljYmQ0IiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iNTkiIHk9IjYxNy4wMDAiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MzU4NmEiPjYwPC90ZXh0Pgo8bGluZSB4MT0iNzMiIHkxPSI1NzAuMDAwIiB4Mj0iNDY1IiB5Mj0iNTcwLjAwMCIgc3Ryb2tlPSIjYjljYmQ0IiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iNTkiIHk9IjU3Ni4wMDAiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MzU4NmEiPjgwPC90ZXh0Pgo8bGluZSB4MT0iNzMiIHkxPSI1MjkuMDAwIiB4Mj0iNDY1IiB5Mj0iNTI5LjAwMCIgc3Ryb2tlPSIjYjljYmQ0IiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iNTkiIHk9IjUzNS4wMDAiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MzU4NmEiPjEwMDwvdGV4dD4KPGxpbmUgeDE9IjE3MyIgeTE9IjU4OS41NjUiIHgyPSIzNjMiIHkyPSI2MzEuNjgzIiBzdHJva2U9IiMwMDZlNzAiIHN0cm9rZS13aWR0aD0iNCIvPgo8bGluZSB4MT0iMTczIiB5MT0iNTgxLjc3OCIgeDI9IjM2MyIgeTI9IjYzMS44MTAiIHN0cm9rZT0iI2E4NDMxOSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSIxMCA2Ii8+CjxjaXJjbGUgY3g9IjE3MyIgY3k9IjU4OS41NjUiIHI9IjEwIiBzdHJva2U9IiMwMDZlNzAiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTE3MyA1NzQuNzc4bDcgNyAtNyA3IC03IC03WiIgZmlsbD0iI2E4NDMxOSIvPgo8dGV4dCB4PSIxNzMiIHk9IjcyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMmU0NiI+5Ya757uTPC90ZXh0Pgo8Y2lyY2xlIGN4PSI5OCIgY3k9Ijc1MSIgcj0iMTAiIHN0cm9rZT0iIzAwNmU3MCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJ3aGl0ZSIvPgo8dGV4dCB4PSIxMzkiIHk9Ijc1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzAwNmU3MCI+NzAuNDY8L3RleHQ+CjxwYXRoIGQ9Ik0xOTAgNzQ0bDcgNyAtNyA3IC03IC03WiIgZmlsbD0iI2E4NDMxOSIvPgo8dGV4dCB4PSIyMzEiIHk9Ijc1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2E4NDMxOSI+NzQuMjU8L3RleHQ+CjxjaXJjbGUgY3g9IjM2MyIgY3k9IjYzMS42ODMiIHI9IjEwIiBzdHJva2U9IiMwMDZlNzAiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTM2MyA2MjQuODEwbDcgNyAtNyA3IC03IC03WiIgZmlsbD0iI2E4NDMxOSIvPgo8dGV4dCB4PSIzNjMiIHk9IjcyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMmU0NiI+VGVudDwvdGV4dD4KPGNpcmNsZSBjeD0iMjg4IiBjeT0iNzUxIiByPSIxMCIgc3Ryb2tlPSIjMDA2ZTcwIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9IndoaXRlIi8+Cjx0ZXh0IHg9IjMyOSIgeT0iNzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDA2ZTcwIj40OS45MTwvdGV4dD4KPHBhdGggZD0iTTM4MCA3NDRsNyA3IC03IDcgLTcgLTdaIiBmaWxsPSIjYTg0MzE5Ii8+Cjx0ZXh0IHg9IjQyMSIgeT0iNzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYTg0MzE5Ij40OS44NTwvdGV4dD4KPGxpbmUgeDE9IjI3IiB5MT0iNzc4IiB4Mj0iNDczIiB5Mj0iNzc4IiBzdHJva2U9IiNiOWNiZDQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSIyNTAiIHk9IjgxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzQzNTg2YSI+5Lqk5LqS5beuIOKIkjMuODYgICAgwrcgICAg57uI54K55beu6IyD5Zu0IOKIkjEuMjUg6IezICsxLjMxPC90ZXh0Pgo8cmVjdCB4PSI1MTAiIHk9IjQ1OSIgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIzODAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2I5Y2JkNCIgcng9IjciLz4KPHJlY3QgeD0iNTExIiB5PSI0NjAiIHdpZHRoPSI0NzgiIGhlaWdodD0iNDgiIGZpbGw9IiNlZGYzZjciIHN0cm9rZT0ibm9uZSIgcng9IjYiLz4KPHRleHQgeD0iNTI3IiB5PSI0OTIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMmU0NiI+RCAgICDmjInnsbvov57nu608L3RleHQ+Cjx0ZXh0IHg9Ijk3MyIgeT0iNDkyIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYTg0MzE5Ij7nu4jngrnlt64gKzAuODA8L3RleHQ+CjxsaW5lIHgxPSI1NzMiIHkxPSI2OTMuMDAwIiB4Mj0iOTY1IiB5Mj0iNjkzLjAwMCIgc3Ryb2tlPSIjYjljYmQ0IiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iNTU5IiB5PSI2OTkuMDAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDM1ODZhIj4yMDwvdGV4dD4KPGxpbmUgeDE9IjU3MyIgeTE9IjY1Mi4wMDAiIHgyPSI5NjUiIHkyPSI2NTIuMDAwIiBzdHJva2U9IiNiOWNiZDQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI1NTkiIHk9IjY1OC4wMDAiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MzU4NmEiPjQwPC90ZXh0Pgo8bGluZSB4MT0iNTczIiB5MT0iNjExLjAwMCIgeDI9Ijk2NSIgeTI9IjYxMS4wMDAiIHN0cm9rZT0iI2I5Y2JkNCIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjU1OSIgeT0iNjE3LjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzQzNTg2YSI+NjA8L3RleHQ+CjxsaW5lIHgxPSI1NzMiIHkxPSI1NzAuMDAwIiB4Mj0iOTY1IiB5Mj0iNTcwLjAwMCIgc3Ryb2tlPSIjYjljYmQ0IiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iNTU5IiB5PSI1NzYuMDAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDM1ODZhIj44MDwvdGV4dD4KPGxpbmUgeDE9IjU3MyIgeTE9IjUyOS4wMDAiIHgyPSI5NjUiIHkyPSI1MjkuMDAwIiBzdHJva2U9IiNiOWNiZDQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI1NTkiIHk9IjUzNS4wMDAiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MzU4NmEiPjEwMDwvdGV4dD4KPGxpbmUgeDE9IjY3MyIgeTE9IjU4OS41NjUiIHgyPSI4NjMiIHkyPSI2NjQuOTQzIiBzdHJva2U9IiMwMDZlNzAiIHN0cm9rZS13aWR0aD0iNCIvPgo8bGluZSB4MT0iNjczIiB5MT0iNTgxLjc3OCIgeDI9Ijg2MyIgeTI9IjY2My4yOTkiIHN0cm9rZT0iI2E4NDMxOSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSIxMCA2Ii8+CjxjaXJjbGUgY3g9IjY3MyIgY3k9IjU4OS41NjUiIHI9IjEwIiBzdHJva2U9IiMwMDZlNzAiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTY3MyA1NzQuNzc4bDcgNyAtNyA3IC03IC03WiIgZmlsbD0iI2E4NDMxOSIvPgo8dGV4dCB4PSI2NzMiIHk9IjcyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEyMmU0NiI+5Ya757uTPC90ZXh0Pgo8Y2lyY2xlIGN4PSI1OTgiIGN5PSI3NTEiIHI9IjEwIiBzdHJva2U9IiMwMDZlNzAiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0id2hpdGUiLz4KPHRleHQgeD0iNjM5IiB5PSI3NTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwMDZlNzAiPjcwLjQ2PC90ZXh0Pgo8cGF0aCBkPSJNNjkwIDc0NGw3IDcgLTcgNyAtNyAtN1oiIGZpbGw9IiNhODQzMTkiLz4KPHRleHQgeD0iNzMxIiB5PSI3NTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNhODQzMTkiPjc0LjI1PC90ZXh0Pgo8Y2lyY2xlIGN4PSI4NjMiIGN5PSI2NjQuOTQzIiByPSIxMCIgc3Ryb2tlPSIjMDA2ZTcwIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik04NjMgNjU2LjI5OWw3IDcgLTcgNyAtNyAtN1oiIGZpbGw9IiNhODQzMTkiLz4KPHRleHQgeD0iODYzIiB5PSI3MjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMjJlNDYiPlRlbnQ8L3RleHQ+CjxjaXJjbGUgY3g9Ijc4OCIgY3k9Ijc1MSIgcj0iMTAiIHN0cm9rZT0iIzAwNmU3MCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJ3aGl0ZSIvPgo8dGV4dCB4PSI4MjkiIHk9Ijc1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzAwNmU3MCI+MzMuNjk8L3RleHQ+CjxwYXRoIGQ9Ik04ODAgNzQ0bDcgNyAtNyA3IC03IC03WiIgZmlsbD0iI2E4NDMxOSIvPgo8dGV4dCB4PSI5MjEiIHk9Ijc1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2E4NDMxOSI+MzQuNDk8L3RleHQ+CjxsaW5lIHgxPSI1MjciIHkxPSI3NzgiIHgyPSI5NzMiIHkyPSI3NzgiIHN0cm9rZT0iI2I5Y2JkNCIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9Ijc1MCIgeT0iODE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNDM1ODZhIj7kuqTkupLlt64g4oiSMy4wMCAgICDCtyAgICDnu4jngrnlt67ojIPlm7Qg4oiSMC45MSDoh7MgKzEuODg8L3RleHQ+Cjx0ZXh0IHg9IjUwMCIgeT0iODk1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIyZTQ2Ij7mr4/kuKrpnaLmnb/lkKsgMyDkuKrnp43lrZAgIMK3ICDmr4/kuKrnp43lrZDlhYjlj5YgMTAg5Liq5pa55ZCR5Z2H5YC8ICDCtyAg57uI54K55beu6IyD5Zu05oyJ56eN5a2Q57uf6K6hPC90ZXh0Pgo8L2c+PC9zdmc+Cg=="><figcaption><strong>图 4　源域训练起点与适应后得分的配对比较。</strong> 每条线连接同一种训练方式在冻结和 Tent 下的宏平均 F1，横向距离不表示时间。终点差为增强组减常规组的 Tent 得分，交互差为两组相对各自冻结起点的增益之差（增强减常规）。数据来自 Simhaa 的<a href="https://github.com/Simhaatt/domain-adaption/blob/76b7f768d788e8085b267efd7c5a0ddbb9cee83b/results/part6/p6_streams/tta.csv">公开实验记录</a>，由本文在批量 16 下按十个迁移方向和三个种子配对复算 <span class="citation" data-cites="Simhaa2026Hidden">(<a href="#ref-Simhaa2026Hidden" role="doc-biblioref">Simhaa T T 2026</a>)</span>。各组均值及差值分别由未舍入得分计算。每个种子先对十个方向等权，图中范围是三个种子的终点差最小值至最大值，单位为宏平均 F1 点。该范围不表示置信区间。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">\alpha=0.1</annotation></semantics></math> 时，终点差均值仅 −0.06 点，三个种子的差值分别为 +1.31、−0.24 和 −1.25 点，无法据此认定稳定优势。</figcaption></figure>
+<p>上述均值还可能掩盖迁移方向之间的差异，<a href="#tab-6b">表 6b</a> 因此逐方向检查两组增益的符号。</p>
+<div class="sheet"><table id="tab-6b"><caption>表 6b　单通道轴承实验中两种训练起点的适应收益方向</caption>
+
+<thead>
+<tr class="header">
+<th scope="col">适应规则</th>
+<th style="text-align: right;">两组均提高</th>
+<th style="text-align: right;">两组均下降</th>
+<th style="text-align: right;">常规提高、增强下降</th>
+<th style="text-align: right;">常规下降、增强提高</th>
+<th style="text-align: right;">三个种子均重现的异号项</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>仅当前批 BN</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1/8</td>
+</tr>
+<tr class="even">
+<td>Tent</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3/6</td>
+</tr>
+<tr class="odd">
+<td>合计</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4/14</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　FD，批量 16。按宏平均 F1 点计算增益。末列分母为两组平均增益异号的组合数，分子为三个种子均重现该符号组合的数量。每条规则包含十个方向与四种流顺序。每个组合内，常规组、偏移增强组各自先计算同种子下适应减冻结的宏平均 F1，再按三个种子取均值。正负号依据未舍入的均值判定，本例未出现零值。两种规则共享冻结得分，重复使用的数据和模型使这 80 项比较相互关联。</p>
+<p>方向 3→2 展示了同一系统在不同流顺序下可能面对的选择。对 Part 6 的三个种子逐次复算后取均值，四种顺序下增强组的 Tent 终点都高于常规组，增益却都更小。相对增强组自身的冻结值，随机打乱时升高 0.94 个宏平均 F1 点，Dirichlet <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=1</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">\alpha=0.1</annotation></semantics></math> 和按类连续时分别下降 7.18、35.27 和 51.32 点。</p>
+<p>以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=1</annotation></semantics></math> 为例，常规组从 75.30 升至 76.58，增强组从 84.69 降至 77.52。若只能在两个已适应的模型中选择，增强组仍领先 0.94 个宏平均 F1 点。若还允许冻结，四组中得分最高的是未更新的增强模型。三个种子都重现了常规组提高、增强组下降的结果。</p>
+<p><a href="#tab-6b">表 6b</a> 的 14 个异号组合集中在 10 个迁移方向中的 5 个，仅 4 个组合在三个种子上均重现。以随机打乱的方向 1→2 为例，Tent 给增强组带来的平均变化为 −0.20 个宏平均 F1 点，其中一个种子却提高了 1.75 点。若事后要求两个起点各自的平均收益绝对值均超过 1 点，仍有 10 组收益异号。接近零的变化和重复使用的方向使 14/80 无法解释为新设备发生反转的概率。</p>
+<p><strong>比较哪一组更值得更新，还会得到另一种计数。</strong> 80 组中，12 组出现增强组终点更高、更新收益更小，另有 6 组方向相反。在这 18 组终点差与交互差异号的结果中，仅 3 组同时满足<a href="#tab-6b">表 6b</a> 的两组增益异号。前一项检验两种排名能否互换，后一项检验开启更新的决定是否改变。逐方向结果和逐种子核查可分别复算两种判断。</p>
+<div class="sheet"><table id="tab-6b-s"><caption>表 6b 附表　同一单通道轴承基准中，种子和批量变化对配对结果的影响</caption>
+
+<thead>
+<tr class="header">
+<th style="text-align: right;">顺序数</th>
+<th style="text-align: right;">批量</th>
+<th style="text-align: right;">种子数</th>
+<th style="text-align: right;">两组收益异号</th>
+<th style="text-align: right;">其中逐种子均重现</th>
+<th style="text-align: right;">异号且两组增益绝对值均超过 1 点</th>
+<th style="text-align: right;">终点差与交互差异号</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">14/80</td>
+<td style="text-align: right;">4/14</td>
+<td style="text-align: right;">10/80</td>
+<td style="text-align: right;">18/80</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12/60</td>
+<td style="text-align: right;">2/12</td>
+<td style="text-align: right;">8/60</td>
+<td style="text-align: right;">12/60</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">12/60</td>
+<td style="text-align: right;">0/12</td>
+<td style="text-align: right;">8/60</td>
+<td style="text-align: right;">14/60</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6/40</td>
+<td style="text-align: right;">0/6</td>
+<td style="text-align: right;">4/40</td>
+<td style="text-align: right;">9/40</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9/40</td>
+<td style="text-align: right;">2/9</td>
+<td style="text-align: right;">4/40</td>
+<td style="text-align: right;">6/40</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　统计单位为方向 × 顺序 × 规则。增益为适应减冻结，终点差和交互差均按增强减常规，单位为宏平均 F1 点。逐种子重现以异号组为分母，其他比例以全部组合为分母。每种顺序有十个方向、两条规则。四顺序为表 6b 原分析。作者公开的 Part 7 短流数据未提供同配置的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=1</annotation></semantics></math>，比较种子时保留随机、按类连续和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">\alpha=0.1</annotation></semantics></math>。比较批量时进一步限定为前两种顺序。两版在共有的 900 个得分上逐项一致，前三个种子只用一次。批量指 BN 或 Tent 的处理批量。1 点为事后检查接近零的差异所用的界值。数据版本见附录 A。</p>
+<p><strong>固定批量后，反号总数相同，具体方向有变化。</strong> 在共有的 60 组比较中，由种子 0–2 扩至 0–4 后，12 个异号组合中有 7 个保留，5 个退出、5 个新增。五个种子均重现的组合为零。要求每个种子符号都一致的条件随种子数增加而更严格。为保持重复次数相同，我们从五个种子中遍取三个。十种取法下，异号组合数介于 4 与 12 之间，19 组至少出现一次，仅 3 组每次都出现。这里考察的是三次重复的均值，个别种子的符号仍可不同。各子集共享种子，不能当作十次独立验证。</p>
+<p><strong>回到方向 3→2。</strong> 随机流下增强组的 Tent 终点减常规组，从三个种子的 +0.091 变为五个种子的 −0.343 个宏平均 F1 点。五种子时两组相对自身冻结值仍平均提高 9.91 和 1.84 点，分别对应常规和增强训练。因此，终点排名的变化没有改变两组平均收益的正负。上述 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=1</annotation></semantics></math> 示例仍限三个种子。</p>
+<p><strong>换批量也会改变反号位置。</strong> 在五种子、两种顺序的 40 组比较中，两种批量分别出现 6 组与 9 组反号，仅 4 组重合。若要求两侧平均增益的绝对值均大于 1 个宏平均 F1 点，两者都只剩 4 组。种子同时影响训练和随机组流，批量也会改变批统计、样本组合及更新次数。上述结果用于检验判断的敏感性，不能单独归因于训练随机性或批量大小。</p>
+<h3 id="交互差的方向与适用范围">7.3 交互差的方向与适用范围</h3>
+<p>机械多模态研究中的完整对照仍有限。其他领域已经公开的成组结果可以检验同一判据在不同符号组合下应如何解释。<a href="#tab-6c">表 6c</a> 选取两项图像分类研究，分别在研究内部固定适应方法，比较经验风险最小化和相关性对齐（CORAL）两种训练起点。</p>
+<div class="sheet"><table id="tab-6c"><caption>表 6c　图像分类研究中的训练与部署对照，仅作计算示例</caption>
+
+<thead>
+<tr class="header">
+<th scope="col">研究及评价范围</th>
+<th style="text-align: right;">ERM 冻结 → 适应（%）</th>
+<th style="text-align: right;">CORAL 冻结 → 适应（%）</th>
+<th style="text-align: right;">ERM 增益</th>
+<th style="text-align: right;">CORAL 增益</th>
+<th style="text-align: right;">终点差</th>
+<th style="text-align: right;">交互差</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T3A，四个基准平均 <span class="citation" data-cites="Iwasawa2021T3A">(<a href="#ref-Iwasawa2021T3A" role="doc-biblioref">Iwasawa and Matsuo 2021</a>)</span></td>
+<td style="text-align: right;">68.60 → 70.10</td>
+<td style="text-align: right;">69.80 → 70.40</td>
+<td style="text-align: right;">+1.50</td>
+<td style="text-align: right;">+0.60</td>
+<td style="text-align: right;">+0.30</td>
+<td style="text-align: right;">−0.90</td>
+</tr>
+<tr class="even">
+<td>T3A，Terra</td>
+<td style="text-align: right;">46.50 → 47.00</td>
+<td style="text-align: right;">48.10 → 47.30</td>
+<td style="text-align: right;">+0.50</td>
+<td style="text-align: right;">−0.80</td>
+<td style="text-align: right;">+0.30</td>
+<td style="text-align: right;">−1.30</td>
+</tr>
+<tr class="odd">
+<td>TAST，四个基准平均 <span class="citation" data-cites="Jang2023TAST">(<a href="#ref-Jang2023TAST" role="doc-biblioref">Jang, Chung, and Chung 2023</a>)</span></td>
+<td style="text-align: right;">64.22 → 66.39</td>
+<td style="text-align: right;">63.57 → 65.30</td>
+<td style="text-align: right;">+2.17</td>
+<td style="text-align: right;">+1.73</td>
+<td style="text-align: right;">−1.09</td>
+<td style="text-align: right;">−0.44</td>
+</tr>
+<tr class="even">
+<td>TAST，Terra</td>
+<td style="text-align: right;">40.62 → 42.64</td>
+<td style="text-align: right;">36.51 → 39.21</td>
+<td style="text-align: right;">+2.02</td>
+<td style="text-align: right;">+2.70</td>
+<td style="text-align: right;">−3.43</td>
+<td style="text-align: right;">+0.68</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　每组增益为适应减冻结。差值以准确率百分点表示，终点差与交互差均以 CORAL 减 ERM。T3A 采用原表 1 带 † 的复现起点和对应的适应结果，TAST 采用表 1 与附录表 5 中使用 ResNet-18 的 TAST 行。均值行取各文原表平均列，Terra 是其中一个基准。不同论文的模型与调参过程分别保留，跨行不作算法优劣排序。</p>
+<p>T3A 的平均结果中，两组均有提升，CORAL 在冻结时领先的 1.20 个百分点经适应后只剩 0.30 个百分点。在 Terra 上，TAST 给 CORAL 带来的增益多出 0.68 个百分点，仍不足以弥补其冻结时落后的 4.11 个百分点。这两个实例说明，负交互差可以与两组同时提高并存，正交互差也能与最终得分较低并存。若要进一步声称两种训练起点的适应效果相当，还需预先定义可接受的差异范围，并用重复试验估计不确定性。</p>
+<p><strong>对 RQ3 的回答。</strong> 在单通道机械实验中，相同的更新规则对不同训练起点可以产生方向相反的收益。具体是哪些方向出现反号，随种子组合和批量而变。严格限定为多种物理模态、源域选模、专门 DG 训练和相同在线适应器时，所核研究尚不足以判断专门训练能否稳定放大后续收益。若某种适应器依赖训练时生成的原型或特定分类头，需说明常规训练组能否在相同源数据权限下取得兼容的状态。若只有一个起点可以运行该适应器，可比较两套系统交付的诊断结果，训练与更新各自的作用仍需专门对照。</p>
+<h2 id="讨论研究建议与结论">8 讨论、研究建议与结论</h2>
+<h3 id="在同一批诊断记录上回答三个问题">8.1 在同一批诊断记录上回答三个问题</h3>
+<p>同一对模型即使召回率相同，也可能漏掉不同的故障片段。要把传感器、训练和更新三项决策放回同一次运行，首先要对齐样本编号。</p>
+<p>沿用第 3.2 节的共同样本集 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>c</mi><mo>,</mo><mi>d</mi></mrow></msub><annotation encoding="application/x-tex">S_{c,d}</annotation></semantics></math>，在每个工况 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> 和真实类别 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> 上重复第 7.1 节的比较。以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>a</mi></msub><annotation encoding="application/x-tex">R_a</annotation></semantics></math> 表示事先选定的单模态冻结基线的该类召回率，以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>0</mn></msub><mo>,</mo><msub><mi>F</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">F_0,F_1</annotation></semantics></math> 表示常规与专门训练的多模态冻结召回率，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>0</mn></msub><mo>,</mo><msub><mi>T</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">T_0,T_1</annotation></semantics></math> 表示各自采用同一适应器后的召回率。为简洁起见，省略各项共同的类别与工况下标。相对单模态基线，最终变化可以写为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>1</mn></msub><mo>−</mo><msub><mi>R</mi><mi>a</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>F</mi><mn>0</mn></msub><mo>−</mo><msub><mi>R</mi><mi>a</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>F</mi><mn>1</mn></msub><mo>−</mo><msub><mi>F</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mn>1</mn></msub><mo>−</mo><msub><mi>F</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T_1-R_a=(F_0-R_a)+(F_1-F_0)+(T_1-F_1).
+</annotation></semantics></math></p>
+<p>三项依次对应配置、源训练和更新的净差。第一步若增加了容量，第二步若增加了监督，差值也包含这些变动。仅沿这条路径观察不到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mn>0</mn></msub><annotation encoding="application/x-tex">T_0</annotation></semantics></math>。必须再扣除常规起点的更新增益 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>0</mn></msub><mo>−</mo><msub><mi>F</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">T_0-F_0</annotation></semantics></math>，才能回答 RQ3。</p>
+<div class="sheet"><table id="tab-7"><caption>表 7　从同一目标流到三项研究判断的最小对照</caption>
+
+<thead>
+<tr class="header">
+<th scope="col">研究问题</th>
+<th scope="col">需要保留的结果</th>
+<th scope="col">首先检查</th>
+<th scope="col">什么结果会改变判断</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RQ1　如何选用传感器</td>
+<td>各工况的独立振动、独立声学与融合预测，另保留去掉一路后重训的结果</td>
+<td>固定故障后比较两路召回率差，核对融合纠正和新增的错误</td>
+<td>两路排序改变但融合没有净纠错时，排序变化不足以支持新增传感器</td>
+</tr>
+<tr class="even">
+<td>RQ2　是否启用更新</td>
+<td>同一源模型在同一流上的冻结和更新输出，附样本时间、批次与复位记录</td>
+<td>先比较总体表现，再区分正常误报、故障漏报与故障间错分</td>
+<td>总分提高而关键故障漏报增多时，应按现场代价重新评价更新规则</td>
+</tr>
+<tr class="odd">
+<td>RQ3　源端方案是否有利于更新</td>
+<td>常规和专门训练各自的冻结与适应预测，使用相同数据权限、计分时点和预算</td>
+<td>同时报告冻结差、两组收益、终点差及逐类交互差</td>
+<td>若终点优势已在冻结时存在，且交互差接近零，则改进主要体现在初始诊断</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　每行以同一工况、同一目标流和可匹配窗口为前提。逐类召回率的分母为该类真实样本数。没有该类样本时记为不可估计。</p>
+<p>同一批预测还可以反过来核验报告结果。若四条路径在同一闭集测试流上覆盖全部样本，以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>c</mi></msub><annotation encoding="application/x-tex">n_c</annotation></semantics></math> 表示真实类别 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> 的支持数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>c</mi></msub><annotation encoding="application/x-tex">I_c</annotation></semantics></math> 表示用该类召回计算的交互差，则准确率交互差为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>c</mi><mo>:</mo><msub><mi>n</mi><mi>c</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><mfrac><msub><mi>n</mi><mi>c</mi></msub><mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>n</mi><mi>k</mi></msub></mrow></mfrac><msub><mi>I</mi><mi>c</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+I_{\mathrm{Acc}}=\sum_{c:n_c&gt;0} \frac{n_c}{\sum_k n_k} I_c .
+</annotation></semantics></math></p>
+<p>这是将第 3.2 节的类别分母代入第 7.1 节的四组差值所得的恒等式。若重算结果与总体值之差超过舍入误差，应先核对筛除样本、批次平均、类别支持和计分时点。即使等式成立，仍要回到第 6.2 节检查错分去向。某类召回降低可以全部来自故障间错分，此时合并漏报率可保持不变。宏平均 F1 还涉及精确率，有拒识的系统还要报告覆盖率，两者均不能直接套用上式。</p>
+<h3 id="最能改变现有判断的三组实验">8.2 最能改变现有判断的三组实验</h3>
+<p><strong>第一组实验应保留同一故障换速前后的多模态预测。</strong> 优先在同一设备上同步记录振动、声学和工况轨迹，先按独立运行记录划分数据，再切分时间窗。用固定的独立模型与融合模型观察至少两个工作点，另列重新选择源域并训练的留一结果。若同一故障的优势模态只在重训后发生变化，应进一步检查源域组成和训练差异。对于三种以上物理信号，除完整输入外，还应比较成对组合及逐一去掉某路后重训的结果。这样可以检验某个信号在第三路已经可用时是否仍提供额外信息。</p>
+<p><strong>第二组实验应把更新收益定位到故障发生前后。</strong> 对有真实时间顺序的记录，保留原序作为部署评价，并用相同样本构造随机混合和类别集中两种对照。沿用同一源检查点，分别运行冻结、仅更新归一化统计量和进一步更新参数的路径。稳态切换应记录工况切换前后各段的表现。连续加减速还需对齐瞬时转速、加减速方向与告警时间，单独考察过渡段和重新稳定后的表现。若没有真实的连续过程，结论应限于稳态任务或人工构造顺序。</p>
+<p>对维护决策尤其有用的结果包括故障出现至首次正确告警的时间、持续漏报时长，以及恢复正常后误报延续的时间。这些指标需要可信的故障起止标记和事先规定的告警规则。若记录仅有片段级类别标签，应报告片段识别效果，并明确告警时延无法估计。对跨工况保留状态的模型，还可安排原工况再次出现，检查新工况的改善是否伴随原任务性能下降。</p>
+<p><strong>第三组实验应让两种源训练方式接受相同的部署检验。</strong> 固定物理输入、骨干网络、源侧验证方式及训练预算，在各自的检查点上分别运行冻结与相同的适应规则。保存每个训练种子、目标顺序及迁移方向的成组结果。先比较完整系统，再将归一化统计量、分支参数和融合模块的更新分开。若收益差在只更换统计量时已经出现，就应优先核对源域统计量与目标批次构成。若差异只在允许某一分支更新后出现，可进一步检查该分支对不同故障的纠错与损害。上述实验均为研究建议，实际机制仍需受控消融验证。</p>
+<h3 id="证据范围与不确定性">8.3 证据范围与不确定性</h3>
+<p>已核查材料中，缺少对照至少有三种含义。Liu 等的齿轮箱消融表缺少常规训练配同一适应器的结果 <span class="citation" data-cites="Liu2026CGSA">(<a href="#ref-Liu2026CGSA" role="doc-biblioref">Jiaming Liu et al. 2026</a>, 表 VI)</span>。Goodarzi 等报告的适应前准确率与适应后 AUROC 则无法相减 <span class="citation" data-cites="Goodarzi2025NC">(<a href="#ref-Goodarzi2025NC" role="doc-biblioref">Goodarzi and Schütze 2025</a>, 表 5)</span>。对于只取得摘要或预览的工作，尚不能判断正文是否给出所需对照。表 8 按具体主张分级。复算可以否定某些由总分直接推及类别或机制的解释，不能估计这类问题在全部论文中的比例。</p>
+<div class="sheet"><table id="tab-8"><caption>表 8　三项研究问题的结论分级与适用范围</caption>
+
+<thead>
+<tr class="header">
+<th scope="col">研究问题</th>
+<th scope="col">限定实验观察</th>
+<th scope="col">部分支持结论</th>
+<th scope="col">待验证假设</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RQ1 模态差异</td>
+<td><strong>任务级。</strong> 在所核电机冻结试验中，独立识别与遮挡损失可以给出相反的模态排序（<a href="#fig-3">图 3</a>）</td>
+<td>融合收益随工况变化，部分模型可定位类别混淆。同类跨工况的独立模态排序仍不清楚</td>
+<td>固定单模态模型后，同一故障的优势模态随工况反转</td>
+</tr>
+<tr class="even">
+<td>RQ2 适应可靠性</td>
+<td><strong>工况级。</strong> 电流与振动联合诊断的初始校准可使平均漏报率下降而部分工况上升（§6.3）</td>
+<td>在线更新可使总分上升而特定故障场景受损，混合段损失尚不能分配到各真实类别（§6.1）</td>
+<td>多物理混合类别流上，在线更新提高总体得分的同时使某一故障的漏报率上升</td>
+</tr>
+<tr class="odd">
+<td>RQ3 跨阶段收益</td>
+<td><strong>单通道协议级。</strong> 轴承训练增强可改变同一规则的平均收益方向。具体组合随种子和批量变化（表 6b 及附表）</td>
+<td>专门训练的冻结优势和单一起点的更新收益分别可测，部分场景可限定增益排序（表 6a）</td>
+<td>在固定输入、适应器和预算后，专门多模态域泛化训练稳定放大更新收益</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>注</strong>　观察的适用范围止于所列任务、工况或协议。部分支持结论标明尚缺的比较。假设需按<a href="#tab-7">表 7</a> 另行检验。单项证据按 §2.3 的直接、部分、相邻、待核四类判断。§8.1 的恒等式用于核对分母和差值，不能补出缺测结果或证明因果来源。</p>
+<p>重复使用公开数据还限制了结论的独立性。同一设备的一条记录可以产生许多相邻窗口，多组迁移任务可以共享源工况和目标工况，多个算法也可能使用同一预训练模型。建议同时报告独立设备数、运行记录数、每类样本数与种子间波动。具备足够独立记录时，可在设备或运行记录层面进行配对重采样，保留同一记录内的时间关系。仅有单次运行时，增加窗口或重复训练可以考察模型波动，对设备间差异仍缺乏估计。</p>
+<p>最后，报告最高准确率、使用目标标签选择阈值、只展示有利的迁移方向，都可能改变读者对部署收益的判断。应区分依据源域验证预先确定的配置、仅利用无标签流作出的在线选择和利用目标真值进行的事后分析。对于未报告的负向任务与缺失类别，现有资料无法确定偏倚大小。本文保留了可核查的下降实例，也保留了更新有效、不同训练起点均可获益的情形。</p>
+<h3 id="结论">8.4 结论</h3>
+<p><strong>RQ1　哪些信号值得保留？</strong> 在引言的 30 Hz 电机试验中，相对振动基线，拼接声学特征使准确率下降 9.00 个百分点，完整方法则提高 9.81 个百分点。后一差值包含训练与融合设计的变化。选择传感器要比较更换配置后重新训练的结果，预判传感器临时失效要考察固定模型的遮挡损失。两种比较均无法判定同一故障的优势模态是否随转速反转。</p>
+<p><strong>RQ2　平均改善保护了哪些故障？</strong> 电流与振动联合诊断的初始校准降低了四工况的等权平均漏报率，改善由低速工况主导。其余三个工况均受损。工况均值和其他研究中的混合故障段得分，都无法确定持续在线更新后哪一类故障更容易被判为正常。需要在同一评分流上逐类比较冻结与更新的漏报、故障间错分及正常误报。</p>
+<p><strong>RQ3　训练优势能否转化为更新收益？</strong> 单通道轴承实验中，适应后得分更高的系统可能从更新中获益更少。改变训练增强后，部分组合的平均收益反号，但固定三种目标流顺序和批量后，三种子和五种子分析分别检出的 12 组中只有 7 组重合。该算例不足以判定专门的多模态域泛化训练能否稳定放大更新收益。</p>
+<p>要在同一设备上检验这三项判断，最有用的公开材料是能够逐窗匹配的预测。记录独立模态与融合配置，用常规训练和专门域泛化训练分别配对冻结与同一更新器，保留相同目标流、更新预算、计分时点和事后真实类别。借助这些记录，才能分别判断应选哪套系统、是否开启更新，以及哪些故障更容易漏报。</p>
+<h2 id="附录-a-检索范围文献版本与复算材料">附录 A　检索范围、文献版本与复算材料</h2>
+<h3 id="a.1-扩展检索的可见范围">A.1 扩展检索的可见范围</h3>
+<p>截至 2026 年 12 月 22 日，IEEE Xplore 的两式均在 All Metadata 中检索。共同词组为 fault diagnosis、fault classification、fault detection，组内用 OR。第一式用 AND 连接 domain generalization、domain generalisation、unseen domain、out-of-distribution generalization 的并集。第二式改接 test-time adaptation、test time adaptation、test-time training、online adaptation、continual test-time adaptation、test-time domain adaptation 的并集。各词组按短语检索，按检索结果的显示年份筛选。两式共有 3 个重复编号。</p>
+<p>arXiv 另以 fault diagnosis 为共同短语，组合检索以下四组词。每组最多请求 24 条相关全文片段，仅登记返回片段中可辨认的编号。</p>
+<ol type="1">
+<li>test-time adaptation、multimodal 与 motor、bearing、gearbox 中的任一种。</li>
+<li>test-time adaptation、domain generalization 与 machinery。</li>
+<li>test-time adaptation、vibration、current 与 motor。</li>
+<li>online adaptation、vibration、acoustic 与 machinery。</li>
+</ol>
+<p>前期 107 项与补查 40 项重合 26 项。由此得到 121 项，再依次加入 254、23 和 2 项（<a href="#fig-2">图 2</a>）。未取得 Web of Science 或 Scopus 的检索结果。400 个编号用于解释选例范围，不能估计领域内各类实验的比例。参考文献仅列文中引用的工作。</p>
+<h3 id="a.2-引用版本与原表位置">A.2 引用版本与原表位置</h3>
+<p>文末 arXiv 条目按所读预印本或作者稿引用。正式题录与所读稿本并存时，实验定位以实际提取的版本为准。Xu 等的融合综述于 2026 年 12 月 5 日在线发表。Lin 等的综述于 2026 年 9 月 28 日在线发表，卷年为 2027 年（第 60 卷，第 19 号文章）。检索截止日按可获取时间判断。</p>
+<ul>
+<li><a href="#fig-3">图 3</a> 的任务划分与两组准确率来自 <a href="https://arxiv.org/abs/2512.24679v2">Xia 等作者稿 v2</a> 表 3–4 和表 6–7。类别对照见 <a href="https://arxiv.org/abs/2510.15547v1">Ali 等作者稿 v1</a> 图 5–6 及 <a href="https://doi.org/10.3390/app16094310">Wang 等期刊版</a> 表 10–12。</li>
+<li>表 5a 和表 6a 的电机故障注入结果来自 <a href="https://arxiv.org/abs/2605.22028v1">Wang 等作者稿 v1</a> 表 I。表 6a 的冻结比较来自 <a href="https://arxiv.org/abs/2605.06643v1">Dong 等作者稿 v1</a> 表 2、10。电机分段与齿轮箱消融分别取 <a href="https://arxiv.org/abs/2608.21302v1">Liu 等作者稿 v1</a> 表 IV 和 VI，未以<a href="https://doi.org/10.1109/TII.2026.3727134">期刊题录</a>替换实验数值。</li>
+<li>表 6c 中 TAST 的冻结与适应结果按 <a href="https://arxiv.org/abs/2207.10792v2">Jang 等作者稿 v2</a> 表 1 及附录表 5 的 ResNet-18 配置核对。</li>
+</ul>
+<h3 id="a.3-从公开记录恢复配对单位">A.3 从公开记录恢复配对单位</h3>
+<p><strong>初始校准。</strong> <a href="https://www.mdpi.com/article/10.3390/s26165065/s1">Bian 等补充材料 S1</a> 中，顺序方案取 <code>paderborn_ordered_calibration_fold_results.csv</code>，按留出工况匹配全输入模型。随机方案取 <code>paderborn_calibrated_policy_probe.csv</code>，按 HeldOutCondition、BufferWindows 和 Repeat 配对 Source policy 与 Calibrated confirmation policy。<a href="#tab-5a-s">表 5a 附表</a>取 BufferWindows = 24。其余预算仅用于敏感性分析。</p>
+<p><strong>单通道轴承。</strong> Simhaa 公开数据固定为 v1.0.0（提交 76b7f768）。<a href="https://github.com/Simhaatt/domain-adaption/blob/76b7f768d788e8085b267efd7c5a0ddbb9cee83b/results/part6/p6_streams/tta.csv">Part 6</a> 取 FD、CNN、NO_ADAPT、源域标准化、默认超参数和批量 16。十个方向 × 四种顺序 × 三个种子 × 两种训练配置 × 三条部署规则共 720 条宏平均 F1 记录。<a href="#fig-4">图 4</a> 仅用冻结和 Tent 两条路径。<a href="#tab-6b-s">表 6b 附表</a>另按共同顺序匹配 Part 7 短流的<a href="https://github.com/Simhaatt/domain-adaption/blob/76b7f768d788e8085b267efd7c5a0ddbb9cee83b/results/part7_seed0-1-2/p7_streams_a/tta.csv">种子 0–2</a>与<a href="https://github.com/Simhaatt/domain-adaption/blob/76b7f768d788e8085b267efd7c5a0ddbb9cee83b/results/part7_seed3-4/p7_streams_a/tta.csv">种子 3–4</a>，保留测试集 901 窗的 f1 列。共有记录不重复计数。</p>
+<h2 id="bibliography">参考文献</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-Ali2026Hypergraph" class="csl-entry" role="listitem">
+Ali, Usman, Ali Zia, Waqas Ali, Umer Ramzan, Abdul Rehman, Muhammad Tayyab Chaudhry, and Wei Xiang. 2026. <span>“<span class="nocase">Hypergraph Contrastive Sensor Fusion for Multimodal Fault Diagnosis in Induction Motors</span>.”</span> <em>IEEE Sensors Journal</em> 26 (4): 5829–40. <a href="https://doi.org/10.1109/JSEN.2025.3648413">https://doi.org/10.1109/JSEN.2025.3648413</a>.
+</div>
+<div id="ref-Bhusare2026Fusion" class="csl-entry" role="listitem">
+Bhusare, Chetan, and Sameer Sayyad. 2026. <span>“<span class="nocase">Explainable Multimodal Data Fusion for Fault Diagnosis in Rotating Machinery Using Sensor and Vision Data—A Systematic Literature Review</span>.”</span> <em>Machines</em> 14 (12): 1509. <a href="https://doi.org/10.3390/machines14121509">https://doi.org/10.3390/machines14121509</a>.
+</div>
+<div id="ref-Bian2026Acquisition" class="csl-entry" role="listitem">
+Bian, Yanbo, Hengrui Yu, Dengyuan Liu, Weiye Cai, and Zhihai Wang. 2026. <span>“<span class="nocase">Resource-Aware Safety-First Active Sensor Acquisition with Few-Shot Commissioning for Edge Fault Warning</span>.”</span> <em>Sensors</em> 26 (16): 5065. <a href="https://doi.org/10.3390/s26165065">https://doi.org/10.3390/s26165065</a>.
+</div>
+<div id="ref-Chen2026DiagConTA" class="csl-entry" role="listitem">
+Chen, Bojian, Jingde Li, Qi Li, Jinchuan Qian, Xinmin Zhang, Changqing Shen, and Zhihuan Song. 2026. <span>“<span class="nocase">DiagConTA: Continual Test-Time Domain Adaptation for Industrial Fault Diagnosis Under Dynamic Working Conditions</span>.”</span> <em>IEEE Transactions on Industrial Informatics</em> 22 (9): 8210–21. <a href="https://doi.org/10.1109/TII.2026.3691586">https://doi.org/10.1109/TII.2026.3691586</a>.
+</div>
+<div id="ref-Chen2025Selective" class="csl-entry" role="listitem">
+Chen, Mingcai, Baoming Zhang, Zongbo Han, Wenyu Jiang, Yanmeng Wang, Shuai Feng, Yuntao Du, and Bingkun Bao. 2025. <span>“<span class="nocase">Test-Time Selective Adaptation for Uni-Modal Distribution Shift in Multi-Modal Data</span>.”</span> In <em>Proceedings of the 42nd International Conference on Machine Learning</em>, 267:9711–27. <a href="https://proceedings.mlr.press/v267/chen25ch.html">https://proceedings.mlr.press/v267/chen25ch.html</a>.
+</div>
+<div id="ref-Chen2025DG" class="csl-entry" role="listitem">
+Chen, Yongyi, Dan Zhang, Ruqiang Yan, and Min Xie. 2025. <span>“<span class="nocase">Applications of Domain Generalization to Machine Fault Diagnosis: A Survey</span>.”</span> <em>IEEE/CAA Journal of Automatica Sinica</em> 12 (10): 1963–84. <a href="https://doi.org/10.1109/JAS.2025.125120">https://doi.org/10.1109/JAS.2025.125120</a>.
+</div>
+<div id="ref-Chen2025CDODF" class="csl-entry" role="listitem">
+Chen, Zuoshuang, Dongdong Zhang, Zuoyi Chen, Jun Wu, and Hong-Zhong Huang. 2025. <span>“<span>A Cross-Domain Online Diagnosis Framework Under Small Fault Sample</span>.”</span> <em>IEEE Transactions on Instrumentation and Measurement</em> 74. <a href="https://doi.org/10.1109/TIM.2025.3606021">https://doi.org/10.1109/TIM.2025.3606021</a>.
+</div>
+<div id="ref-Dong2026MMDGBench" class="csl-entry" role="listitem">
+Dong, Hao, Hongzhao Li, Shupan Li, Muhammad Haris Khan, Eleni Chatzi, and Olga Fink. 2026. <span>“<span class="nocase">Are We Making Progress in Multimodal Domain Generalization? A Comprehensive Benchmark Study</span>.”</span> <a href="https://arxiv.org/abs/2605.06643">https://arxiv.org/abs/2605.06643</a>. <small>〔arXiv 预印本〕</small>
+</div>
+<div id="ref-Dong2026MM" class="csl-entry" role="listitem">
+Dong, Hao, Moru Liu, Kaiyang Zhou, Eleni Chatzi, Juho Kannala, Cyrill Stachniss, and Olga Fink. 2026. <span>“<span class="nocase">Advances in Multimodal Adaptation and Generalization: From Traditional Approaches to Foundation Models</span>.”</span> <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> 48 (5): 5672–91. <a href="https://doi.org/10.1109/TPAMI.2026.3651319">https://doi.org/10.1109/TPAMI.2026.3651319</a>.
+</div>
+<div id="ref-Dong2023SimMMDG" class="csl-entry" role="listitem">
+Dong, Hao, Ismail Nejjar, Han Sun, Eleni Chatzi, and Olga Fink. 2023. <span>“<span class="nocase">SimMMDG: A Simple and Effective Framework for Multi-modal Domain Generalization</span>.”</span> In <em>NeurIPS</em>. <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/f88bec15cc4cb56b432ee040bb63f94f-Abstract-Conference.html">https://proceedings.neurips.cc/paper_files/paper/2023/hash/f88bec15cc4cb56b432ee040bb63f94f-Abstract-Conference.html</a>.
+</div>
+<div id="ref-Goodarzi2025NC" class="csl-entry" role="listitem">
+Goodarzi, Payman, and Andreas Schütze. 2025. <span>“<span class="nocase">Practical Test-Time Domain Adaptation for Industrial Condition Monitoring by Leveraging Normal-Class Data</span>.”</span> <em>Sensors</em>. <a href="https://doi.org/10.3390/s25247614">https://doi.org/10.3390/s25247614</a>.
+</div>
+<div id="ref-Guo2025STraTA" class="csl-entry" role="listitem">
+Guo, Yuwei. 2025. <span>“<span class="nocase">STraTA-Factory: A Dual-Domain Fusion Method for Industrial Time-Series Fault Detection</span>.”</span> In <em>2025 5th International Conference on Electrical Engineering and Mechatronics Technology (ICEEMT)</em>. <a href="https://doi.org/10.1109/ICEEMT66565.2025.11281134">https://doi.org/10.1109/ICEEMT66565.2025.11281134</a>.
+</div>
+<div id="ref-Han2026DSDA" class="csl-entry" role="listitem">
+Han, Pengyu, Zeyi Liu, Jiaming Liu, and Xiao He. 2026. <span>“<span class="nocase">Dual-Stage Dynamic Adaptation for Fault Diagnosis With Time-Varying Operating Conditions</span>.”</span> <em>IEEE/ASME Transactions on Mechatronics</em>. <a href="https://doi.org/10.1109/TMECH.2026.3698965">https://doi.org/10.1109/TMECH.2026.3698965</a>.
+</div>
+<div id="ref-Han2026MCCDA" class="csl-entry" role="listitem">
+Han, Pengyu, Zeyi Liu, Yakun Wang, Jiaming Liu, and Xiao He. 2026. <span>“<span class="nocase">Credibility-Guided Test-Time Adaptation for Fault Diagnosis Under Unknown Operating Conditions</span>.”</span> <em>IEEE Transactions on Industrial Electronics</em>. <a href="https://doi.org/10.1109/TIE.2026.3753362">https://doi.org/10.1109/TIE.2026.3753362</a>.
+</div>
+<div id="ref-Horvath2026Audit" class="csl-entry" role="listitem">
+Horvath, Krisztian. 2026. <span>“<span class="nocase">From Benchmark Accuracy to Industrial Evidence: A Registered Systematic Map and Nested Experiment-Level Audit of Validation Credibility in AI-Based Rotating-Machinery Fault Diagnosis</span>.”</span> <em>Vibration</em> 9 (4): 62. <a href="https://doi.org/10.3390/vibration9040062">https://doi.org/10.3390/vibration9040062</a>.
+</div>
+<div id="ref-Huang2026Distill" class="csl-entry" role="listitem">
+Huang, Jing, and Jiaen Tong. 2026. <span>“<span class="nocase">Rolling Bearing Acoustic-Vibration Fusion Fault Diagnosis Based on Heterogeneous Modal Perception and Knowledge Distillation</span>.”</span> <em>Electronics</em> 15 (8): 1631. <a href="https://doi.org/10.3390/electronics15081631">https://doi.org/10.3390/electronics15081631</a>.
+</div>
+<div id="ref-Iwasawa2021T3A" class="csl-entry" role="listitem">
+Iwasawa, Yusuke, and Yutaka Matsuo. 2021. <span>“<span class="nocase">Test-Time Classifier Adjustment Module for Model-Agnostic Domain Generalization</span>.”</span> In <em>NeurIPS</em>. <a href="https://papers.nips.cc/paper_files/paper/2021/file/1415fe9fea0fa1e45dddcff5682239a0-Paper.pdf">https://papers.nips.cc/paper_files/paper/2021/file/1415fe9fea0fa1e45dddcff5682239a0-Paper.pdf</a>.
+</div>
+<div id="ref-Jang2023TAST" class="csl-entry" role="listitem">
+Jang, Minguk, Sae-Young Chung, and Hye Won Chung. 2023. <span>“<span class="nocase">Test-Time Adaptation via Self-Training with Nearest Neighbor Information</span>.”</span> In <em>ICLR</em>. <a href="https://openreview.net/forum?id=EzLtB4M1SbM">https://openreview.net/forum?id=EzLtB4M1SbM</a>.
+</div>
+<div id="ref-Jensen2026Reconstruction" class="csl-entry" role="listitem">
+Jensen, Magnus Munk, Dorte Hammershøi, Rafał Wiśniewski, and Olga Fink. 2026. <span>“<span class="nocase">Robust Fault Detection in Mechanical Multimodal Time Series via Self-Supervised Cross-Modal Reconstruction</span>.”</span> <a href="https://arxiv.org/abs/2609.16314">https://arxiv.org/abs/2609.16314</a>. <small>〔arXiv 预印本〕</small>
+</div>
+<div id="ref-Kaya2026IoT" class="csl-entry" role="listitem">
+Kaya, Şükrü Mustafa, and Alireza Esmaeili Jobani. 2026. <span>“<span class="nocase">IoT-Driven Robust Bearing Fault Diagnosis for Induction Motors Under Operating-Condition Shift</span>.”</span> <em>Sensors</em> 26 (12): 3829. <a href="https://doi.org/10.3390/s26123829">https://doi.org/10.3390/s26123829</a>.
+</div>
+<div id="ref-Kibrete2024Sensor" class="csl-entry" role="listitem">
+Kibrete, Fasikaw, Dereje Engida Woldemichael, and Hailu Shimels Gebremedhen. 2024. <span>“<span class="nocase">Multi-Sensor data fusion in intelligent fault diagnosis of rotating machines: A comprehensive review</span>.”</span> <em>Measurement</em> 232: 114658. <a href="https://doi.org/10.1016/j.measurement.2024.114658">https://doi.org/10.1016/j.measurement.2024.114658</a>.
+</div>
+<div id="ref-Li2026AGTN" class="csl-entry" role="listitem">
+Li, Gongwen, Na Xia, Xu Liu, Jinhua Wu, and Haoyu Ping. 2026. <span>“<span class="nocase">Physics-Guided Adaptive Graph Transformer for Multi-Modal Bearing Fault Diagnosis Under Variable Working Conditions</span>.”</span> <em>Machines</em>. <a href="https://doi.org/10.3390/machines14020251">https://doi.org/10.3390/machines14020251</a>.
+</div>
+<div id="ref-Li2026GMP" class="csl-entry" role="listitem">
+Li, Hongzhao, Guohao Shen, Shupan Li, Mingliang Xu, and Muhammad Haris Khan. 2026. <span>“<span class="nocase">Balancing Multimodal Domain Generalization via Gradient Modulation and Projection</span>.”</span> <a href="https://arxiv.org/abs/2603.14175v1">https://arxiv.org/abs/2603.14175v1</a>. <small>〔arXiv 预印本〕</small>
+</div>
+<div id="ref-Liang2025TTA" class="csl-entry" role="listitem">
+Liang, Jian, Ran He, and Tieniu Tan. 2025. <span>“<span class="nocase">A Comprehensive Survey on Test-Time Adaptation Under Distribution Shifts</span>.”</span> <em>International Journal of Computer Vision</em> 133: 31–64. <a href="https://doi.org/10.1007/s11263-024-02181-w">https://doi.org/10.1007/s11263-024-02181-w</a>.
+</div>
+<div id="ref-Lin2027OOD" class="csl-entry" role="listitem">
+Lin, Fanwei, Longfei Zhang, Chang Guo, Zhibin Zhao, Xingwu Zhang, and Xuefeng Chen. 2027. <span>“<span class="nocase">Out-of-distribution challenges in intelligent fault diagnosis: a survey of generalization and detection</span>.”</span> <em>Artificial Intelligence Review</em> 60: 19. <a href="https://doi.org/10.1007/s10462-026-11722-3">https://doi.org/10.1007/s10462-026-11722-3</a>. <small>〔在线发表于 2026-09-28，卷年 2027〕</small>
+</div>
+<div id="ref-Liu2026CGSA" class="csl-entry" role="listitem">
+Liu, Jiaming, Zeyi Liu, Hongshuo Zhao, Pengyu Han, and Xiao He. 2026. <span>“<span class="nocase">Fault Diagnosis of Dynamic Systems Under Unknown Operating Conditions: A Condition-Guided Selective Adaptation Approach</span>.”</span> <a href="https://arxiv.org/abs/2608.21302">https://arxiv.org/abs/2608.21302</a>. <small>〔arXiv 作者稿〕</small>
+</div>
+<div id="ref-Liu2026Deployment" class="csl-entry" role="listitem">
+Liu, Jindong, Chao Ma, Bingyan Liu, Xiang Li, Jianguo Ju, Ziyu Guan, and Pengfei Xu. 2026. <span>“<span class="nocase">Domain adaptation under deployment constraints: A unified four-axis space, evolutionary paradigms, and system-level crises</span>.”</span> <em>Neurocomputing</em> 705: 134960. <a href="https://doi.org/10.1016/j.neucom.2026.134960">https://doi.org/10.1016/j.neucom.2026.134960</a>.
+</div>
+<div id="ref-Mou2026Prior" class="csl-entry" role="listitem">
+Mou, Zhixian. 2026. <span>“<span class="nocase">Class-Prior-Constrained Online Adaptation for Machinery Fault Diagnosis Under Operating-Condition Shifts</span>.”</span> In <em>2026 8th International Symposium on Robotics and Intelligent Manufacturing Technology (ISRIMT)</em>. <a href="https://doi.org/10.1109/ISRIMT72363.2026.11808281">https://doi.org/10.1109/ISRIMT72363.2026.11808281</a>.
+</div>
+<div id="ref-Qiao2026Robots" class="csl-entry" role="listitem">
+Qiao, Yuting, Hongbo Wang, Naipeng Li, Shuo Wang, Yaguo Lei, Tonghai Wu, and Junyi Cao. 2026. <span>“<span class="nocase">Intelligent Maintenance Review for Robots: Multimodal Information, Deep Diagnosis and Embodied Artificial Intelligence</span>.”</span> <em>Advanced Robotics Research</em>, e202500205. <a href="https://doi.org/10.1002/adrr.202500205">https://doi.org/10.1002/adrr.202500205</a>.
+</div>
+<div id="ref-Ren2026UCF" class="csl-entry" role="listitem">
+Ren, He, Manman Bian, Weifeng Lian, Chaoyang Wu, Qiuyu Song, and Yi Zhang. 2026. <span>“<span class="nocase">An Uncertainty-Aware Cross-Modal Fusion Network for Domain Generalization in Mechanical Fault Diagnosis</span>.”</span> <em>Machines</em>. <a href="https://doi.org/10.3390/machines14111285">https://doi.org/10.3390/machines14111285</a>.
+</div>
+<div id="ref-Shao2025Progress" class="csl-entry" role="listitem">
+Shao, Haidong, Yiming Xiao, Shen Yan, Jie Wang, and Ying Peng. 2025. <span>“<span class="nocase">Progress and prospects of domain generalization mechanical fault diagnosis research</span>.”</span> <em>Scientia Sinica Technologica</em> 55 (1): 14–32. <a href="https://doi.org/10.1360/SST-2024-0149">https://doi.org/10.1360/SST-2024-0149</a>.
+</div>
+<div id="ref-Simhaa2026Hidden" class="csl-entry" role="listitem">
+Simhaa T T. 2026. <span>“<span class="nocase">The Hidden Adapter: Transductive Standardisation in Time Series Domain Adaptation</span>.”</span> <a href="https://arxiv.org/abs/2612.03549">https://arxiv.org/abs/2612.03549</a>. <small>〔arXiv 预印本〕</small>
+</div>
+<div id="ref-Sowmya2025Sound" class="csl-entry" role="listitem">
+Sowmya, S., M. Saimurugan, and Naveen Venkatesh. 2025. <span>“<span class="nocase">Distinctive Contribution of Sound Spectral Features in Enhancing Vibration-Based Multi-Component Fault Classification Under Non-Stationary Speed Conditions</span>.”</span> <em>IEEE Access</em> 13. <a href="https://doi.org/10.1109/ACCESS.2025.3587652">https://doi.org/10.1109/ACCESS.2025.3587652</a>.
+</div>
+<div id="ref-Sun2024TAAD" class="csl-entry" role="listitem">
+Sun, Han, Kevin Ammann, Stylianos Giannoulakis, and Olga Fink. 2024. <span>“<span class="nocase">Continuous Test-time Domain Adaptation for Efficient Fault Detection under Evolving Operating Conditions</span>.”</span> <em>PHM Society European Conference</em> 8 (1). <a href="https://doi.org/10.36001/phme.2024.v8i1.4021">https://doi.org/10.36001/phme.2024.v8i1.4021</a>.
+</div>
+<div id="ref-Tian2026CTDA" class="csl-entry" role="listitem">
+Tian, Jinghui, Yue Yu, Hamid Reza Karimi, Fei Gao, and Jing Lin. 2026. <span>“<span class="nocase">A continual test-time domain adaptation method for online machinery fault diagnosis under dynamic operating conditions</span>.”</span> <em>Neural Networks</em>, 108192. <a href="https://doi.org/10.1016/j.neunet.2025.108192">https://doi.org/10.1016/j.neunet.2025.108192</a>.
+</div>
+<div id="ref-Wang2021Tent" class="csl-entry" role="listitem">
+Wang, Dequan, Evan Shelhamer, Shaoteng Liu, Bruno Olshausen, and Trevor Darrell. 2021. <span>“<span class="nocase">Tent: Fully Test-time Adaptation by Entropy Minimization</span>.”</span> In <em>ICLR</em>. <a href="https://openreview.net/forum?id=uXl3bZLkr3c">https://openreview.net/forum?id=uXl3bZLkr3c</a>.
+</div>
+<div id="ref-Wang2026PADG" class="csl-entry" role="listitem">
+Wang, Hong, Lechang Yang, and Zijun Zhang. 2026. <span>“<span class="nocase">Robust machinery fault diagnosis via prototype-guided domain generalization and imbalance-aware test-time adaptation</span>.”</span> <em>Journal of Industrial Information Integration</em> 54: 101237. <a href="https://doi.org/10.1016/j.jii.2026.101237">https://doi.org/10.1016/j.jii.2026.101237</a>.
+</div>
+<div id="ref-Wang2022CoTTA" class="csl-entry" role="listitem">
+Wang, Qin, Olga Fink, Luc Van Gool, and Dengxin Dai. 2022. <span>“<span>Continual Test-Time Domain Adaptation</span>.”</span> In <em>CVPR</em>. <a href="https://openaccess.thecvf.com/content/CVPR2022/papers/Wang_Continual_Test-Time_Domain_Adaptation_CVPR_2022_paper.pdf">https://openaccess.thecvf.com/content/CVPR2022/papers/Wang_Continual_Test-Time_Domain_Adaptation_CVPR_2022_paper.pdf</a>.
+</div>
+<div id="ref-Wang2026MSDF" class="csl-entry" role="listitem">
+Wang, Qi, Haohao Zhu, Peitao Gao, Jianbin Xiong, Jianxiang Yang, Rui Huang, and Yi Li. 2026. <span>“<span class="nocase">A review on the application of multi-source data fusion in fault diagnosis of rotating machinery</span>.”</span> <em>Measurement Science and Technology</em> 37: 222001. <a href="https://doi.org/10.1088/1361-6501/ae6fd6">https://doi.org/10.1088/1361-6501/ae6fd6</a>.
+</div>
+<div id="ref-Wang2026MTMAG" class="csl-entry" role="listitem">
+Wang, Tong, Yuanyuan Tang, Yibo He, and Yinghao Li. 2026. <span>“<span class="nocase">A Multi-Task Multimodal Attention Graph Convolutional Network for Acoustic–Vibration Fusion-Based Rolling Bearing Fault Diagnosis</span>.”</span> <em>Applied Sciences</em>. <a href="https://doi.org/10.3390/app16094310">https://doi.org/10.3390/app16094310</a>.
+</div>
+<div id="ref-Wang2026Replay" class="csl-entry" role="listitem">
+Wang, Yakun, Pengyu Han, Zeyi Liu, Xiao He, Dongming Cai, and Hongshuo Zhao. 2026. <span>“<span class="nocase">Replay-guided Test-time Adaptation for Fault Diagnosis Under Unseen Operating Conditions</span>.”</span> <a href="https://arxiv.org/abs/2605.22028">https://arxiv.org/abs/2605.22028</a>. <small>〔arXiv 预印本〕</small>
+</div>
+<div id="ref-Wang2026Industrial" class="csl-entry" role="listitem">
+Wang, Yangfeng, Wenyong Yu, Changyang Yu, Hui Shi, and Wenlong Li. 2026. <span>“<span class="nocase">A survey on multimodal learning for industrial diagnostics: a data dimensionality perspective</span>.”</span> <em>Artificial Intelligence Review</em> 59: 126. <a href="https://doi.org/10.1007/s10462-026-11527-4">https://doi.org/10.1007/s10462-026-11527-4</a>.
+</div>
+<div id="ref-Wang2025OTTA" class="csl-entry" role="listitem">
+Wang, Zixin, Yadan Luo, Liang Zheng, Zhuoxiao Chen, Sen Wang, and Zi Huang. 2025. <span>“<span class="nocase">In Search of Lost Online Test-Time Adaptation: A Survey</span>.”</span> <em>International Journal of Computer Vision</em> 133: 1106–39. <a href="https://doi.org/10.1007/s11263-024-02213-5">https://doi.org/10.1007/s11263-024-02213-5</a>.
+</div>
+<div id="ref-Wu2025Online" class="csl-entry" role="listitem">
+Wu, Kangkai, Jingjing Li, Lichao Meng, Fengling Li, and Ke Lu. 2025. <span>“<span>Online Adaptive Fault Diagnosis With Test-Time Domain Adaptation</span>.”</span> <em>IEEE Transactions on Industrial Informatics</em>. <a href="https://doi.org/10.1109/TII.2024.3438240">https://doi.org/10.1109/TII.2024.3438240</a>.
+</div>
+<div id="ref-Xia2026Dual" class="csl-entry" role="listitem">
+Xia, Pengcheng, Yixiang Huang, Chengjin Qin, and Chengliang Liu. 2026. <span>“<span class="nocase">Multi-modal cross-domain mixed fusion model with dual disentanglement for fault diagnosis under unseen working conditions</span>.”</span> <em>Mechanical Systems and Signal Processing</em>. <a href="https://doi.org/10.1016/j.ymssp.2026.114693">https://doi.org/10.1016/j.ymssp.2026.114693</a>.
+</div>
+<div id="ref-Xiao2025DG" class="csl-entry" role="listitem">
+Xiao, Yiming, Haidong Shao, Shen Yan, Jie Wang, Ying Peng, and Bin Liu. 2025. <span>“<span class="nocase">Domain generalization for rotating machinery fault diagnosis: A survey</span>.”</span> <em>Advanced Engineering Informatics</em> 64: 103063. <a href="https://doi.org/10.1016/j.aei.2024.103063">https://doi.org/10.1016/j.aei.2024.103063</a>.
+</div>
+<div id="ref-Xiao2024Beyond" class="csl-entry" role="listitem">
+Xiao, Zehao, and Cees G. M. Snoek. 2024. <span>“<span class="nocase">Beyond Model Adaptation at Test Time: A Survey</span>.”</span> <a href="https://arxiv.org/abs/2411.03687">https://arxiv.org/abs/2411.03687</a>. <small>〔arXiv 预印本〕</small>
+</div>
+<div id="ref-Xu2026Fusion" class="csl-entry" role="listitem">
+Xu, Xiao, Dongli Song, Ping He, Zejun Zheng, Yuhan Zhang, and Weihua Zhang. 2026. <span>“<span class="nocase">Review of Multi-Source Information Fusion and Its Applications in Rotating Machinery Fault Diagnosis</span>.”</span> <em>Journal of Southwest Jiaotong University</em>. <a href="https://doi.org/10.3969/j.issn.0258-2724.20250435">https://doi.org/10.3969/j.issn.0258-2724.20250435</a>. <small>〔在线发表于 2026-12-05〕</small>
+</div>
+<div id="ref-Yang2024READ" class="csl-entry" role="listitem">
+Yang, Mouxing, Yunfan Li, Changqing Zhang, Peng Hu, and Xi Peng. 2024. <span>“<span>Test-Time Adaptation Against Multi-Modal Reliability Bias</span>.”</span> In <em>International Conference on Learning Representations</em>. <a href="https://openreview.net/forum?id=TPZRq4FALB">https://openreview.net/forum?id=TPZRq4FALB</a>.
+</div>
+<div id="ref-Zhang2023DA" class="csl-entry" role="listitem">
+Zhang, Siyu, Lei Su, Jiefei Gu, Ke Li, Lang Zhou, and Michael Pecht. 2023. <span>“<span class="nocase">Rotating machinery fault detection and diagnosis based on deep domain adaptation: A survey</span>.”</span> <em>Chinese Journal of Aeronautics</em> 36 (1): 45–74. <a href="https://doi.org/10.1016/j.cja.2021.10.006">https://doi.org/10.1016/j.cja.2021.10.006</a>.
+</div>
+<div id="ref-Zhao2025MUGTN" class="csl-entry" role="listitem">
+Zhao, Chao, Weiming Shen, Enrico Zio, and Hui Ma. 2025. <span>“<span class="nocase">Multimodal unified generalization and translation network for intelligent fault diagnosis under dynamic environments</span>.”</span> <em>Engineering Applications of Artificial Intelligence</em>. <a href="https://doi.org/10.1016/j.engappai.2025.112559">https://doi.org/10.1016/j.engappai.2025.112559</a>.
+</div>
+<div id="ref-Zhao2026SGTA" class="csl-entry" role="listitem">
+———. 2026. <span>“<span class="nocase">Adaptive generalization: An active perception framework for robust intelligent fault diagnosis under dynamic environments</span>.”</span> <em>Engineering Applications of Artificial Intelligence</em> 184: 116303. <a href="https://doi.org/10.1016/j.engappai.2026.116303">https://doi.org/10.1016/j.engappai.2026.116303</a>.
+</div>
+<div id="ref-Zhao2024DGFD" class="csl-entry" role="listitem">
+Zhao, Chao, Enrico Zio, and Weiming Shen. 2024. <span>“<span class="nocase">Domain generalization for cross-domain fault diagnosis: An application-oriented perspective and a benchmark study</span>.”</span> <em>Reliability Engineering &amp; System Safety</em> 245: 109964. <a href="https://doi.org/10.1016/j.ress.2024.109964">https://doi.org/10.1016/j.ress.2024.109964</a>.
+</div>
+<div id="ref-Zhu2026TFCTA" class="csl-entry" role="listitem">
+Zhu, Jian, Bairui Long, Lunke Fei, Yutang Xiao, Boyu Wang, and Ruichu Cai. 2026. <span>“<span class="nocase">Test-Time Domain Adaptation With Time-Frequency Consistency and Instance-Aware Batch Renormalization for Online Machinery Fault Diagnosis</span>.”</span> <em>IEEE Transactions on Automation Science and Engineering</em> 23: 8762–75. <a href="https://doi.org/10.1109/TASE.2026.3688249">https://doi.org/10.1109/TASE.2026.3688249</a>.
+</div>
+<div id="ref-Zhu2024Cloud" class="csl-entry" role="listitem">
+Zhu, Mengliang, Jie Liu, Zhongxu Hu, Jiawei Liu, Xingxing Jiang, and Tielin Shi. 2024. <span>“<span class="nocase">Cloud-Edge Test-Time Adaptation for Cross-Domain Online Machinery Fault Diagnosis via Customized Contrastive Learning</span>.”</span> <em>Advanced Engineering Informatics</em>. <a href="https://doi.org/10.1016/j.aei.2024.102514">https://doi.org/10.1016/j.aei.2024.102514</a>.
+</div>
+</div>
+</main></body></html>

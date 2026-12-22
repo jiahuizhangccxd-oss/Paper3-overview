@@ -1,6 +1,7 @@
 """Stage 3C. Run with Python 3.9+ and the original C09 tta.csv as sole argument.
 The input URI and version are recorded in reproduce_stage2c.py. No training.
-Print derived contrasts to stdout. Write the draft figure with --figure.
+Print derived contrasts to stdout. Write the historical figure to the working directory with --figure.
+Use reproduce_stage6e.py --fd for the current manuscript.
 """
 import csv
 import io
@@ -125,7 +126,7 @@ def figure():
         label(mid, 536, "交互差   " + format(D(r["interaction"]), "+.2f"), bold=600)
     label(29, 590, "差值均按增强组减常规组计算。每个点为 10 个迁移方向、各 3 个种子的均值。数据来自 C09 公开结果。", size=18, anchor="start")
     svg.append("</g></svg>")
-    target = ROOT/"paper/figures/fig4_tent.svg"
+    target = Path("fig4_stage3c.svg")
     target.parent.mkdir(exist_ok=True)
     target.write_text("\n".join(svg)+"\n", encoding="utf-8")
 

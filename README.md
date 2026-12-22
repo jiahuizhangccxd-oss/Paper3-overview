@@ -8,8 +8,10 @@
 
 | 文档 | 用途 |
 | --- | --- |
+| [Stage 6E 离线阅读稿](paper/draft/review.html) | 下载原文件，用支持 MathML 的浏览器打开。含摘要、八章、附录 A、内嵌图表和参考文献 |
+| [四项 P2 逐项回应](analysis/stage6e.md) | [图 1](paper/figures/fig1_framework.svg)、[图 3](paper/figures/fig3_modalities.svg)、[图 4](paper/figures/fig4_tent.svg)及[生成与检查脚本](analysis/reproduce_stage6e.py) |
 | [Stage 6D 六项修订与原始证据](analysis/stage6d.md) | [模态与配置](analysis/stage6d.md#a02)、[召回界](analysis/stage6d.md#a16)、[校准分母](analysis/stage6d.md#g01)、[部署算例](analysis/stage6d.md#c09)与[复核脚本](analysis/reproduce_stage6d.py) |
-| [Stage 6D 八章修订稿](paper/draft/main.md) | [中文摘要](paper/draft/main.md#摘要)及[英文摘要](paper/draft/main.md#abstract)、[图 2](paper/figures/fig2_screening.svg)、表 6b 附表及结论 |
+| [Stage 6E 八章修订稿](paper/draft/main.md) | [中文摘要](paper/draft/main.md#摘要)及[英文摘要](paper/draft/main.md#abstract)、[图 2](paper/figures/fig2_screening.svg)、表 6b 附表及结论 |
 | [三项重大意见的修订与验证](analysis/stage6c.md) | [400 项筛选台账](tables/stage6c_screening.csv)、[筛选规则](literature/search_strategy.md#stage-6c)与[复算脚本](analysis/reproduce_stage6c.py) |
 | [Stage 6B 模拟审稿与修改清单](analysis/stage6b.md) | 五项质量判断、按严重程度排列的 13 项意见、验收条件及[种子与批量敏感性复核](analysis/reproduce_stage6b.py) |
 | [Stage 6A 逐篇比较与独立贡献](literature/review_comparison.md) | [审查范围](literature/search_strategy.md#stage-6a)、[八章大纲](paper/outline.md)和[工况权重与流顺序复算](analysis/reproduce_stage6a.py) |
@@ -42,7 +44,9 @@
 
 ## 当前进度
 
-**Stage 6D 已修订六项 P1 意见。** [主稿](paper/draft/main.md)表 1 对照已有综述与三组复算。§6.2 给出条件召回界，§6.3 对照工况等权和故障窗次加权，§7.1 在定义交互差后解释表 5c。证据限制和复现方法见[本轮索引](analysis/stage6d.md)。以下为历史记录。
+**Stage 6E 已逐项修订四项 P2 意见。** [主稿](paper/draft/main.md)保留研究证据链接。[单文件阅读稿](paper/draft/review.html)不依赖仓库路径。图 4 给出三种子终点差范围，表 6a 区分实验缺列与材料可得性，表 8 将限定实验观察、部分支持结论和待验证假设分列。已检查 175 mm 通栏、灰度及离线阅读。目标期刊版式另行适配。以下为历史记录。
+
+**Stage 6D 已修订六项 P1 意见。** [主稿](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/a4d1df6414070c0b40e4570d0df6dcfa1ca384f5/paper/draft/main.md)表 1 对照已有综述与三组复算。§6.2 给出条件召回界，§6.3 对照工况等权和故障窗次加权，§7.1 在定义交互差后解释表 5c。证据限制和复现方法见[本轮索引](analysis/stage6d.md)。
 
 **Stage 6C 已修订三项重大意见。** [本轮稿件](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/a44f117dacc9f9f75cef6844b9a992e2923a3900/paper/draft/main.md)区分冻结任务、初始校准和单通道部署算例。400 个工作编号均有处理记录，31 项重点核查，其中 10 项限题录、摘要或预览。对同一批 60 组比较，从五个种子中遍取三个，收益反号数为 4–12 组。详见[核验与限制](analysis/stage6c.md)。台账只覆盖已取得的记录，未做全量全文筛选。
 

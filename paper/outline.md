@@ -1,6 +1,6 @@
 # 综述大纲 V1.1
 
-2026-12-22 · Stage 6D · [Stage 6C 存档](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/a44f117dacc9f9f75cef6844b9a992e2923a3900/paper/outline.md) · [Stage 6A 存档](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/afd08b23257ed190f2ae7702a36642cf34b0e6aa/paper/outline.md) · [Stage 3A 存档](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/701000a9ccafc5edebaf5b7aa15cc5b1802778e7/paper/outline.md) · [V1.0 原稿](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/b0204f15b6e5b0837077344222532629afac98b4/paper/outline.md) · [八章修订稿](draft/main.md) · [综述对照](../literature/review_comparison.md) · [研究问题与实例](../analysis/research_gaps.md)
+2026-12-22 · Stage 6E · [Stage 6D 存档](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/a4d1df6414070c0b40e4570d0df6dcfa1ca384f5/paper/outline.md) · [Stage 6C 存档](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/a44f117dacc9f9f75cef6844b9a992e2923a3900/paper/outline.md) · [Stage 6A 存档](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/afd08b23257ed190f2ae7702a36642cf34b0e6aa/paper/outline.md) · [Stage 3A 存档](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/701000a9ccafc5edebaf5b7aa15cc5b1802778e7/paper/outline.md) · [V1.0 原稿](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/b0204f15b6e5b0837077344222532629afac98b4/paper/outline.md) · [八章修订稿](draft/main.md) · [综述对照](../literature/review_comparison.md) · [研究问题与实例](../analysis/research_gaps.md)
 
 **中文工作题名**　跨工况多模态机械故障诊断的收益来自哪里？传感器配置、源域训练与部署适应的证据综述
 
@@ -28,7 +28,7 @@
 
 按[逐篇对照](../literature/review_comparison.md)承认既有多模态 DG 与 TTA、源端准备、模态消融与验证独立性工作。用三个能改变判断的研究内比较界定本文贡献，明确每项判断所缺的观测。
 
-**图 1**　同一设备从源域训练到冻结推理、无标签更新与事后评估的时间线。画出模态分支、融合点、首次接触目标数据的位置及三个比较点，分开在线可用信息与事后标签。
+**图 1**　每种传感器配置单独比较。常规训练与域泛化训练各自分为冻结和更新两条路径，先预测后更新，真值仅用于事后评价，回放权限单列。
 
 ## 2 综述方法与任务边界
 
@@ -64,7 +64,7 @@
 
 区分独立表现、逐样本错误重合、融合后的净纠错和失去输入后的性能变化。扩展到三模态时增加两两组合及去掉一路重训的结果。用 A02 展示独立能力与遮挡敏感性排序不同。
 
-**图 3**　按工况和类别排列单模态召回率差，标明缺类与未报告。缺少成对结果时改画证据覆盖表，避免填入假设数值。
+**图 3**　上图比较九项任务的独立识别与遮挡损失，下表列出工况和类别结果的配对范围。未取得的逐类召回率不作数值推断。
 
 ## 4 源域训练怎样改善未知工况诊断
 
@@ -124,11 +124,11 @@ G01 分开顺序和随机校准。核查同窗、同记录与同设备的区别�
 
 ### 7.1 哪些实验能够分离训练与部署的贡献
 
-常规训练与专门 DG 各自搭配冻结和同一 TTA。表 5c 移至交互差定义后。表 6a 分开仅在线库与双库回放，列出常规起点可运行同一规则的假设。按[四格判据](../analysis/research_gaps.md)分别报告冻结起点差、两组适应增益、最终分差和交互差。优先限定同一物理输入、骨干与适应预算。部分对照明确可回答的子问题。
+常规训练与专门 DG 各自搭配冻结和同一 TTA。表 5c 移至交互差定义后。表 6a 分开仅在线库与双库回放，区分原表缺列、口径待核、仅代码、指标不匹配和未获全文，列出常规起点可运行同一规则的假设。按[四格判据](../analysis/research_gaps.md)分别报告冻结起点差、两组适应增益、最终分差和交互差。优先限定同一物理输入、骨干与适应预算。部分对照明确可回答的子问题。
 
 ### 7.2 更换训练起点后，是否仍应开启更新
 
-用图 4 和表 6b 区分两种适应收益异号、终点差与交互差异号。固定方向 3→2 观察四种顺序，分列逐种子复验。C09 属单通道训练增强。表 6b 附表按顺序交集比较种子集合和批量，补充全部十种三种子子集的敏感性。
+图 4 并列三种子的终点均差与范围，标明近零均差。用表 6b 区分两种适应收益异号、终点差与交互差异号。固定方向 3→2 观察四种顺序，分列逐种子复验。C09 属单通道训练增强。表 6b 附表按顺序交集比较种子集合和批量，补充全部十种三种子子集的敏感性。
 
 ### 7.3 交互差的方向与适用范围
 
@@ -146,7 +146,7 @@ G01 分开顺序和随机校准。核查同窗、同记录与同设备的区别�
 
 ### 8.3 证据范围与不确定性
 
-表 8 区分已证实结论、部分支持结论与待验证假设。分别说明读取不到、所查表格中缺失和指标不兼容。
+表 8 区分限定实验观察、部分支持结论与待验证假设。分别说明读取不到、所查表格中缺失和指标不兼容。
 
 ### 8.4 结论
 
@@ -161,3 +161,4 @@ G01 分开顺序和随机校准。核查同窗、同记录与同设备的区别�
 | V1.1 · Stage 6A | 保留题名、三个研究问题与八章结构，按综述对照复核贡献，统一主稿的章节任务、复算位置和结论边界 |
 | V1.1 · Stage 6C | 修改中英文题名，补入图 2 与表 6b 附表。保留八章和三问，明确任务、工况与单通道实验各自的推断边界 |
 | V1.1 · Stage 6D | 对照六项 P1 意见修订贡献、证据定位与条件界，按问题分配单通道贯穿算例。[证据索引](../analysis/stage6d.md) |
+| V1.1 · Stage 6E | 完成四项 P2 图表与表达修订，补充附录 A 和[独立阅读稿](draft/review.html)。[复核记录](../analysis/stage6e.md) |

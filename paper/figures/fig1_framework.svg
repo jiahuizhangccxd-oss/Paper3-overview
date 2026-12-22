@@ -1,73 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="670" viewBox="0 0 1260 670">
-<title>跨工况机械故障诊断的三组对照与可用信息</title>
-<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#47657b"/></marker></defs>
-<rect width="1260" height="670" fill="#fff"/>
-<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-<text x="30" y="45" font-size="31" fill="#142f49" font-weight="700" text-anchor="start">跨工况诊断的三组对照</text>
-<text x="1225" y="43" font-size="19" fill="#47657b" font-weight="400" text-anchor="end">已知故障分类   /   先预测、后更新的示例协议</text>
-<rect x="30" y="77" width="451" height="46" rx="4" fill="#142f49" stroke="none" stroke-width="1.5"/>
-<text x="48" y="108" font-size="21" fill="white" font-weight="600" text-anchor="start">01   源工况训练</text>
-<rect x="502" y="77" width="450" height="46" rx="4" fill="#006e75" stroke="none" stroke-width="1.5"/>
-<text x="520" y="108" font-size="21" fill="white" font-weight="600" text-anchor="start">02   新工况部署</text>
-<rect x="973" y="77" width="255" height="46" rx="4" fill="#ae461e" stroke="none" stroke-width="1.5"/>
-<text x="991" y="108" font-size="21" fill="white" font-weight="600" text-anchor="start">03   事后评价</text>
-<path d="M492 135V443" fill="none" stroke="#9fb3c3" stroke-width="2" stroke-dasharray="5 6" />
-<path d="M962 135V443" fill="none" stroke="#9fb3c3" stroke-width="2" stroke-dasharray="5 6" />
-<text x="255" y="165" font-size="20" fill="#47657b" font-weight="400" text-anchor="middle">有标签样本  ·  源域验证选模</text>
-<text x="727" y="165" font-size="20" fill="#006e75" font-weight="600" text-anchor="middle">首次接触目标批次  ·  无标签</text>
-<text x="1100" y="165" font-size="20" fill="#ae461e" font-weight="600" text-anchor="middle">真实标签仅用于核验</text>
-<rect x="40" y="200" width="132" height="54" rx="8" fill="#eaf1f7" stroke="none" stroke-width="1.5"/>
-<text x="106" y="235" font-size="20" fill="#142f49" font-weight="600" text-anchor="middle">振动分支</text>
-<rect x="40" y="280" width="132" height="54" rx="8" fill="#eaf1f7" stroke="none" stroke-width="1.5"/>
-<text x="106" y="315" font-size="20" fill="#142f49" font-weight="600" text-anchor="middle">声学分支</text>
-<path d="M172 227H192V267H214" fill="none" stroke="#47657b" stroke-width="2" stroke-dasharray="none" marker-end="url(#tip)"/>
-<path d="M172 307H192V267" fill="none" stroke="#47657b" stroke-width="2" stroke-dasharray="none" />
-<rect x="216" y="232" width="82" height="70" rx="8" fill="#eaf1f7" stroke="none" stroke-width="1.5"/>
-<text x="257" y="275" font-size="21" fill="#142f49" font-weight="600" text-anchor="middle">融合</text>
-<path d="M298 267H319V227H337" fill="none" stroke="#47657b" stroke-width="2" stroke-dasharray="none" marker-end="url(#tip)"/>
-<path d="M319 267V307H337" fill="none" stroke="#47657b" stroke-width="2" stroke-dasharray="none" marker-end="url(#tip)"/>
-<rect x="339" y="200" width="132" height="54" rx="8" fill="#fff" stroke="#7799b1" stroke-width="1.5"/>
-<text x="405" y="235" font-size="20" fill="#142f49" font-weight="600" text-anchor="middle">常规训练</text>
-<rect x="339" y="280" width="132" height="54" rx="8" fill="#fff" stroke="#7799b1" stroke-width="1.5"/>
-<text x="405" y="315" font-size="20" fill="#142f49" font-weight="600" text-anchor="middle">专门 DG</text>
-<text x="255" y="386" font-size="19" fill="#47657b" font-weight="400" text-anchor="middle">同一划分另训独立单模态基线</text>
-<text x="255" y="417" font-size="19" fill="#47657b" font-weight="400" text-anchor="middle">每个训练起点分别运行两条路径</text>
-<path d="M471 227H517" fill="none" stroke="#47657b" stroke-width="2" stroke-dasharray="none" marker-end="url(#tip)"/>
-<path d="M471 307H517" fill="none" stroke="#47657b" stroke-width="2" stroke-dasharray="none" marker-end="url(#tip)"/>
-<rect x="519" y="199" width="122" height="136" rx="8" fill="#e0f3f1" stroke="none" stroke-width="1.5"/>
-<text x="580" y="247" font-size="19" fill="#006e75" font-weight="600" text-anchor="middle">复制各自</text>
-<text x="580" y="279" font-size="20" fill="#006e75" font-weight="600" text-anchor="middle">检查点</text>
-<text x="580" y="309" font-size="16" fill="#006e75" font-weight="400" text-anchor="middle">同一目标流</text>
-<path d="M641 227H690" fill="none" stroke="#47657b" stroke-width="2" stroke-dasharray="none" marker-end="url(#tip)"/>
-<path d="M641 307H690" fill="none" stroke="#47657b" stroke-width="2" stroke-dasharray="none" marker-end="url(#tip)"/>
-<rect x="692" y="195" width="243" height="64" rx="8" fill="#fff" stroke="#388986" stroke-width="1.5"/>
-<text x="814" y="235" font-size="20" fill="#006e75" font-weight="600" text-anchor="middle">冻结预测  ·  不更新</text>
-<rect x="692" y="275" width="243" height="64" rx="8" fill="#fff" stroke="#388986" stroke-width="1.5"/>
-<text x="814" y="315" font-size="20" fill="#006e75" font-weight="600" text-anchor="middle">适应路径  ·  先预测</text>
-<path d="M815 339V366" fill="none" stroke="#47657b" stroke-width="2" stroke-dasharray="none" marker-end="url(#tip)"/>
-<rect x="692" y="368" width="243" height="60" rx="8" fill="#e0f3f1" stroke="none" stroke-width="1.5"/>
-<text x="814" y="393" font-size="19" fill="#006e75" font-weight="600" text-anchor="middle">无标签更新</text>
-<text x="814" y="416" font-size="17" fill="#006e75" font-weight="400" text-anchor="middle">影响下一批预测</text>
-<path d="M692 398H666V329H690" fill="none" stroke="#47657b" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#tip)"/>
-<path d="M935 227H989" fill="none" stroke="#47657b" stroke-width="2" stroke-dasharray="none" marker-end="url(#tip)"/>
-<path d="M935 307H989" fill="none" stroke="#47657b" stroke-width="2" stroke-dasharray="none" marker-end="url(#tip)"/>
-<rect x="991" y="195" width="222" height="144" rx="8" fill="#fff2e9" stroke="none" stroke-width="1.5"/>
-<text x="1102" y="232" font-size="21" fill="#ae461e" font-weight="600" text-anchor="middle">配对两条预测</text>
-<text x="1102" y="271" font-size="20" fill="#142f49" font-weight="400" text-anchor="middle">先看整体得分</text>
-<text x="1102" y="307" font-size="20" fill="#142f49" font-weight="400" text-anchor="middle">再查各类召回</text>
-<path d="M1102 339V365" fill="none" stroke="#47657b" stroke-width="2" stroke-dasharray="none" marker-end="url(#tip)"/>
-<rect x="991" y="368" width="222" height="60" rx="8" fill="#fff2e9" stroke="none" stroke-width="1.5"/>
-<text x="1102" y="393" font-size="19" fill="#ae461e" font-weight="600" text-anchor="middle">误报  ·  漏报</text>
-<text x="1102" y="416" font-size="17" fill="#ae461e" font-weight="400" text-anchor="middle">故障间错分</text>
-<path d="M30 470H1228" fill="none" stroke="#c6d5df" stroke-width="2" stroke-dasharray="none" />
-<text x="40" y="519" font-size="23" fill="#142f49" font-weight="700" text-anchor="start">RQ1   模态贡献</text>
-<text x="40" y="563" font-size="20" fill="#142f49" font-weight="400" text-anchor="start">固定故障类别，跨工况比较</text>
-<text x="40" y="596" font-size="20" fill="#142f49" font-weight="400" text-anchor="start">独立模态表现和融合净收益</text>
-<text x="445" y="519" font-size="23" fill="#006e75" font-weight="700" text-anchor="start">RQ2   更新损益</text>
-<text x="445" y="563" font-size="20" fill="#142f49" font-weight="400" text-anchor="start">固定训练起点、样本和计分时点</text>
-<text x="445" y="596" font-size="20" fill="#142f49" font-weight="400" text-anchor="start">比较适应与冻结的差值</text>
-<text x="850" y="519" font-size="23" fill="#ae461e" font-weight="700" text-anchor="start">RQ3   训练与适应的交互</text>
-<text x="850" y="563" font-size="20" fill="#142f49" font-weight="400" text-anchor="start">固定适应器、数据权限和预算</text>
-<text x="850" y="596" font-size="20" fill="#142f49" font-weight="400" text-anchor="start">比较两个训练起点的适应增益</text>
-<text x="40" y="648" font-size="18" fill="#47657b" font-weight="400" text-anchor="start">若使用当前批统计量、更新后再计分或重置模型，应分别记录并分组比较。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660" role="img" aria-labelledby="title desc">
+<title id="title">图 1　训练起点与无标签部署的交叉对照</title><desc id="desc">同一训练起点分出冻结和更新两份副本。更新只影响后续批次，真值只用于事后评价。</desc>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<rect x="0" y="0" width="1000" height="660" fill="#ffffff" stroke="none" rx="0"/>
+<rect x="12" y="10" width="976" height="85" fill="#122e46" stroke="none" rx="8"/>
+<text x="34" y="45" text-anchor="start" font-size="24" font-weight="700" fill="#ffffff">RQ1   固定传感器配置</text>
+<text x="34" y="77" text-anchor="start" font-size="21" font-weight="400" fill="#ffffff">振动、声学、声振联合分别重复下图。固定目标样本、批次顺序和评分窗口。</text>
+<text x="29" y="139" text-anchor="start" font-size="23" font-weight="700" fill="#122e46">源域训练</text>
+<text x="282" y="139" text-anchor="start" font-size="23" font-weight="700" fill="#122e46">冻结路径</text>
+<text x="569" y="139" text-anchor="start" font-size="23" font-weight="700" fill="#122e46">更新路径　·　先预测后更新</text>
+<rect x="12" y="158" width="174" height="116" fill="#edf3f7" stroke="#b9cbd4" rx="6"/>
+<rect x="260" y="158" width="219" height="116" fill="#edf3f7" stroke="#b9cbd4" rx="6"/>
+<rect x="554" y="158" width="434" height="116" fill="#e3f3ef" stroke="#b9cbd4" rx="6"/>
+<text x="99" y="204" text-anchor="middle" font-size="23" font-weight="700" fill="#122e46">常规训练</text>
+<text x="99" y="241" text-anchor="middle" font-size="21" font-weight="400" fill="#43586a">起点 0</text>
+<line x1="186" y1="216" x2="215" y2="216" stroke="#122e46" stroke-width="3"/>
+<line x1="215" y1="216" x2="249" y2="216" stroke="#122e46" stroke-width="3"/>
+<path d="M257 216l-12 -7v14Z" fill="#122e46"/>
+<line x1="215" y1="216" x2="215" y2="286" stroke="#006e70" stroke-width="3"/>
+<line x1="215" y1="286" x2="515" y2="286" stroke="#006e70" stroke-width="3"/>
+<line x1="515" y1="286" x2="515" y2="216" stroke="#006e70" stroke-width="3"/>
+<line x1="515" y1="216" x2="543" y2="216" stroke="#006e70" stroke-width="3"/>
+<path d="M551 216l-12 -7v14Z" fill="#006e70"/>
+<text x="369" y="204" text-anchor="middle" font-size="23" font-weight="700" fill="#122e46">F₀   逐批预测</text>
+<text x="369" y="241" text-anchor="middle" font-size="20" font-weight="400" fill="#43586a">保留源模型状态</text>
+<text x="575" y="200" text-anchor="start" font-size="23" font-weight="700" fill="#006e70">T₀   本批预测并记录</text>
+<text x="575" y="243" text-anchor="start" font-size="21" font-weight="700" fill="#006e70">无标签更新</text>
+<line x1="696" y1="236" x2="772" y2="236" stroke="#006e70" stroke-width="3"/>
+<path d="M780 236l-12 -7v14Z" fill="#006e70"/>
+<text x="796" y="243" text-anchor="start" font-size="21" font-weight="700" fill="#006e70">下一批预测</text>
+<rect x="12" y="300" width="174" height="116" fill="#edf3f7" stroke="#b9cbd4" rx="6"/>
+<rect x="260" y="300" width="219" height="116" fill="#edf3f7" stroke="#b9cbd4" rx="6"/>
+<rect x="554" y="300" width="434" height="116" fill="#e3f3ef" stroke="#b9cbd4" rx="6"/>
+<text x="99" y="346" text-anchor="middle" font-size="23" font-weight="700" fill="#122e46">域泛化训练</text>
+<text x="99" y="383" text-anchor="middle" font-size="21" font-weight="400" fill="#43586a">起点 1</text>
+<line x1="186" y1="358" x2="215" y2="358" stroke="#122e46" stroke-width="3"/>
+<line x1="215" y1="358" x2="249" y2="358" stroke="#122e46" stroke-width="3"/>
+<path d="M257 358l-12 -7v14Z" fill="#122e46"/>
+<line x1="215" y1="358" x2="215" y2="428" stroke="#006e70" stroke-width="3"/>
+<line x1="215" y1="428" x2="515" y2="428" stroke="#006e70" stroke-width="3"/>
+<line x1="515" y1="428" x2="515" y2="358" stroke="#006e70" stroke-width="3"/>
+<line x1="515" y1="358" x2="543" y2="358" stroke="#006e70" stroke-width="3"/>
+<path d="M551 358l-12 -7v14Z" fill="#006e70"/>
+<text x="369" y="346" text-anchor="middle" font-size="23" font-weight="700" fill="#122e46">F₁   逐批预测</text>
+<text x="369" y="383" text-anchor="middle" font-size="20" font-weight="400" fill="#43586a">保留源模型状态</text>
+<text x="575" y="342" text-anchor="start" font-size="23" font-weight="700" fill="#006e70">T₁   本批预测并记录</text>
+<text x="575" y="385" text-anchor="start" font-size="21" font-weight="700" fill="#006e70">无标签更新</text>
+<line x1="696" y1="378" x2="772" y2="378" stroke="#006e70" stroke-width="3"/>
+<path d="M780 378l-12 -7v14Z" fill="#006e70"/>
+<text x="796" y="385" text-anchor="start" font-size="21" font-weight="700" fill="#006e70">下一批预测</text>
+<text x="24" y="469" text-anchor="start" font-size="21" font-weight="700" fill="#a84319">回放权限</text>
+<text x="151" y="469" text-anchor="start" font-size="19" font-weight="400" fill="#122e46">分别注明能否保留目标历史、能否调用离线样本及其标签。不同权限分开比较。</text>
+<line x1="12" y1="489" x2="988" y2="489" stroke="#b9cbd4" stroke-width="1"/>
+<rect x="13" y="513" width="167" height="48" fill="#edf3f7" stroke="none" rx="4"/>
+<text x="96" y="545" text-anchor="middle" font-size="20" font-weight="700" fill="#122e46">目标真实标签</text>
+<line x1="180" y1="537" x2="226" y2="537" stroke="#122e46" stroke-width="3"/>
+<path d="M234 537l-12 -7v14Z" fill="#122e46"/>
+<text x="249" y="545" text-anchor="start" font-size="22" font-weight="700" fill="#122e46">事后评分</text>
+<text x="367" y="545" text-anchor="start" font-size="20" font-weight="400" fill="#122e46">四条路径使用同一批样本的预测记录，按工况和类别配对。</text>
+<rect x="12" y="585" width="480" height="64" fill="#122e46" stroke="none" rx="6"/>
+<rect x="506" y="585" width="482" height="64" fill="#006e70" stroke="none" rx="6"/>
+<text x="252" y="625" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">RQ2   逐类比较冻结与更新的漏报和误报</text>
+<text x="747" y="625" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">RQ3   比较两行增益  (T₁ − F₁) − (T₀ − F₀)</text>
 </g></svg>
