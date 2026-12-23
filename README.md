@@ -8,6 +8,7 @@
 
 | 文档 | 用途 |
 | --- | --- |
+| [Stage 6F 第二轮模拟审稿](analysis/stage6f.md) | [送审稿](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/7b81a2db8acdacb60f3cc164daffe720d40cd471/paper/draft/main.md)、13 项复核、三项敏感性分析、英文写作建议和[复算脚本](analysis/reproduce_stage6f.py) |
 | [Stage 6E 离线阅读稿](paper/draft/review.html) | 下载原文件，用支持 MathML 的浏览器打开。含摘要、八章、附录 A、内嵌图表和参考文献 |
 | [四项 P2 逐项回应](analysis/stage6e.md) | [图 1](paper/figures/fig1_framework.svg)、[图 3](paper/figures/fig3_modalities.svg)、[图 4](paper/figures/fig4_tent.svg)及[生成与检查脚本](analysis/reproduce_stage6e.py) |
 | [Stage 6D 六项修订与原始证据](analysis/stage6d.md) | [模态与配置](analysis/stage6d.md#a02)、[召回界](analysis/stage6d.md#a16)、[校准分母](analysis/stage6d.md#g01)、[部署算例](analysis/stage6d.md#c09)与[复核脚本](analysis/reproduce_stage6d.py) |
@@ -43,6 +44,8 @@
 | [参考文献库](references/references.bib) | 保存核对过的题录 |
 
 ## 当前进度
+
+**Stage 6F 第二轮模拟审稿建议启动英文初稿，暂缓正式投稿。** 13 项意见中 10 项通过，3 项有条件通过。[复审报告](analysis/stage6f.md)补充了删去单项转速后的均差、校准前的零漏报与不重叠种子复算。报告中的英文表述为建议稿。中文主稿与离线稿保留 Stage 6E 送审版本。
 
 **Stage 6E 已逐项修订四项 P2 意见。** [主稿](paper/draft/main.md)保留研究证据链接。[单文件阅读稿](paper/draft/review.html)不依赖仓库路径。图 4 给出三种子终点差范围，表 6a 区分实验缺列与材料可得性，表 8 将限定实验观察、部分支持结论和待验证假设分列。已检查 175 mm 通栏、灰度及离线阅读。目标期刊版式另行适配。以下为历史记录。
 
