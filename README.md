@@ -8,6 +8,7 @@
 
 | 文档 | 用途 |
 | --- | --- |
+| [Stage 7A 选刊与英文写作方案](analysis/stage7a.md) | 四刊比较、英文摘要与亮点、八章篇幅和图表分配、投稿前核对事项 |
 | [Stage 6F 第二轮模拟审稿](analysis/stage6f.md) | [送审稿](https://github.com/jiahuizhangccxd-oss/Paper3-overview/blob/7b81a2db8acdacb60f3cc164daffe720d40cd471/paper/draft/main.md)、13 项复核、三项敏感性分析、英文写作建议和[复算脚本](analysis/reproduce_stage6f.py) |
 | [Stage 6E 离线阅读稿](paper/draft/review.html) | 下载原文件，用支持 MathML 的浏览器打开。含摘要、八章、附录 A、内嵌图表和参考文献 |
 | [四项 P2 逐项回应](analysis/stage6e.md) | [图 1](paper/figures/fig1_framework.svg)、[图 3](paper/figures/fig3_modalities.svg)、[图 4](paper/figures/fig4_tent.svg)及[生成与检查脚本](analysis/reproduce_stage6e.py) |
@@ -44,6 +45,8 @@
 | [参考文献库](references/references.bib) | 保存核对过的题录 |
 
 ## 当前进度
+
+**Stage 7A 建议按 EAAI 综述稿型准备英文初稿。** [写作方案](analysis/stage7a.md)保留批判性综述定位，计划将 4 图、11 表放入主文，另 5 表列入补充材料。TIM 为需补强测量分析的备选。下一步先写英文引言与方法，试排单栏版式。尚未投稿。
 
 **Stage 6F 第二轮模拟审稿建议启动英文初稿，暂缓正式投稿。** 13 项意见中 10 项通过，3 项有条件通过。[复审报告](analysis/stage6f.md)补充了删去单项转速后的均差、校准前的零漏报与不重叠种子复算。报告中的英文表述为建议稿。中文主稿与离线稿保留 Stage 6E 送审版本。
 
