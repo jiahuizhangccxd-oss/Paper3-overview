@@ -1,0 +1,401 @@
+study_id,early_key,ieee_id,arxiv_id,directed,queue,disposition,basis,units,locator,rationale,cited_sections,review_link,title
+Ali2026Hypergraph,Ali2026Hypergraph,11333957,,,P,前轮机械参照,前轮表图,,作者稿 v1 §IV 图5–6，期刊DOI见题录,定子和转子任务不可拼为同故障跨工况。正式版图号待核。,3.2|3.3,,Hypergraph Contrastive Sensor Fusion for Multimodal Fault Diagnosis in Induction Motors
+Bian2026Acquisition,,,,5A,,实验核查,全文,G01-buffer|G01-random,§4.3、§5.6、图7及S1 ordered|S1 probe及策略结果表,G01-buffer 整记录分离，缺相同后缀逐类输出，非在线连续更新 / G01-random 能核工况损益，不能分内外圈，记录跨集合,4.2|5.1|6.3,,Resource-Aware Safety-First Active Sensor Acquisition with Few-Shot Commissioning for Edge Fault Warning
+Chan2026Motor,Chan2026Motor,,,,,实验核查,全文,A15,表3–4，图4–5,A15 类别支持数可核，同类两路固定模型跨工况仍待配对,,,Induction motor fault classification using multimodal fusion and contrastive learning
+Chen2023ITTA,Chen2023ITTA,,,,,边界参照,作者稿 arXiv:2304.04494 表3–4,,作者稿 arXiv:2304.04494 表3–4,跨领域方法参照，非机械多物理故障诊断主样本。,,,Improved Test-Time Adaptation for Domain Generalization
+Chen2025CDODF,,11151301,,,A,重点待核,摘要或预览,H02,摘要,H02 先核少样本标签所属域及可用时点,5.3,,A Cross-Domain Online Diagnosis Framework Under Small Fault Sample
+Chen2025Selective,Chen2025Selective,,,,,方法参照,PMLR 267，摘要，9711–9727,,PMLR 267，摘要，9711–9727,仅作通用方法参考，待核实验任务与同步偏移条件,5.2,,Test-Time Selective Adaptation for Uni-Modal Distribution Shift in Multi-Modal Data
+Chen2026DiagConTA,Chen2026DiagConTA,11538045,,,A,实验核查,前轮全文记录,C07,表III及图6(a)，Stage 3B-2,C07 85.88与91.10只能比较终点，需同口径冻结值,2.2|5.1|7.1,,DiagConTA: Continual Test-Time Domain Adaptation for Industrial Fault Diagnosis Under Dynamic Working Conditions
+Ding2026CCD,Ding2026CCD,11846217,,,P,协议待核,摘要,,IEEE 相关摘要，X01.4,查是否同一物理量多测点,,,Causal Contrastive Disentanglement for Domain Generalization in Multi-Sensor Fault Diagnosis
+Dong2023SimMMDG,Dong2023SimMMDG,,,,,方法参照,NeurIPS 摘要,,NeurIPS 摘要,将模态特有与共享特征拆开，并借助跨模态翻译保留互补信息。,1.1|4.1,,SimMMDG: A Simple and Effective Framework for Multi-modal Domain Generalization
+Dong2026MMDGBench,Dong2026MMDGBench,,,,,实验核查,全文,D01-3S|D01-1S,表2|表10,D01-3S 69.90与78.23，仅检验冻结差 / D01-1S 42.63与47.49，不能拿三源冻结值补格,1.1|2.2|4.1|4.3|7.1,,Are We Making Progress in Multimodal Domain Generalization? A Comprehensive Benchmark Study
+Feng2025Hybrid,Feng2025Hybrid,,,,,边界参照,IOP 摘要，115119,,IOP 摘要，115119,波形及谱图与域对抗，未确认独立物理输入。,,,A dual-branch hybrid transformer framework for multimodal contrastive fusion in cross-domain fault diagnosis
+Gong2022NOTE,Gong2022NOTE,,,,,边界参照,NeurIPS 摘要,,NeurIPS 摘要,跨领域方法参照，非机械多物理故障诊断主样本。,,,NOTE: Robust Continual Test-time Adaptation Against Temporal Correlation
+Goodarzi2025NC,Goodarzi2025NC,,,,,实验核查,全文,A24,图4及表4–5,A24 两种集成都不能直接相减，须同指标同测试集,7.1|8.3,,Practical Test-Time Domain Adaptation for Industrial Condition Monitoring by Leveraging Normal-Class Data
+Guo2025STraTA,Guo2025STraTA,11281134,,,A,重点待核,摘要,E03,IEEE 11281134 摘要,E03 摘要。时频特征与轻量更新可定位，待核实测物理输入、评分先后及同流冻结对照,5.2,,STraTA-Factory: A Dual-Domain Fusion Method for Industrial Time-Series Fault Detection
+Han2026DSDA,,11574909,,,A,实现核查,代码,G02,dsda_trainer.py 242–341及gearbox_data.py 140–204,G02 所查演示无独立同流冻结输出，需完整试验,5.1,,Dual-Stage Dynamic Adaptation for Fault Diagnosis With Time-Varying Operating Conditions
+Han2026MCCDA,,11806864,,,A,重点待核,摘要或预览,G03,摘要,G03 核实际通道、计分时点与同流逐类预测,5.3,,Credibility-Guided Test-Time Adaptation for Fault Diagnosis Under Unknown Operating Conditions
+He2026DASP,He2026DASP,,,,,边界参照,CVPR 作者版及 arXiv:2603.00574 摘要,,CVPR 作者版及 arXiv:2603.00574 摘要,跨领域方法参照，非机械多物理故障诊断主样本。,,,Decoupling Stability and Plasticity for Multi-Modal Test-Time Adaptation
+Huang2025Unified,Huang2025Unified,,,,,边界参照,引言与实验段,,引言与实验段,跨领域方法参照，非机械多物理故障诊断主样本。,,,Bridging Domain Generalization to Multimodal Domain Generalization via Unified Representations
+Huang2026Distill,Huang2026Distill,,,,,实验核查,全文,C01,表6–8，图9,C01 独立模型的六方向准确率可比，矩阵不能替代S1和S2，目标验证限制DG解释,2.2,,Rolling Bearing Acoustic-Vibration Fusion Fault Diagnosis Based on Heterogeneous Modal Perception and Knowledge Distillation
+IEEE10018483,,10018483,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Relationship Transfer Domain Generalization Network for Rotating Machinery Fault Diagnosis Under Different Working Conditions
+IEEE10025983,,10025983,,,Q,边界参照,摘要,,,摘要以无故障测量作仿真到实物映射，换相角误差预测与混合故障分类分列,,,Simulation-assisted Training of Neural Networks for Condition Monitoring of Electrical Drives: Enhanced Domain Adaptation Methods
+IEEE10047970,,10047970,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Deep Mixed Domain Generalization Network for Intelligent Fault Diagnosis Under Unseen Conditions
+IEEE10058437,,10058437,,,Q,协议待核,摘要,,,摘要描述无源迁移，待查是否预取整个目标集及同流冻结对照,,,Source-free Unsupervised Domain Adaptation for Privacy-Preserving Intelligent Fault Diagnosis
+IEEE10091197,,10091197,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Meta-learning Based Domain Generalization Framework for Fault Diagnosis With Gradient Aligning and Semantic Matching
+IEEE10106579,IEEE10106579,10106579,,,P,边界参照,IEEE 摘要及 DOI · Chao Liu,,,工况变化下的小波散射表征，未确认独立物理模态对照,,,Wavelet Scattering Cyclostationarity Representation for Machine Intelligent Fault Diagnosis
+IEEE10121353,,10121353,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Adaptive Class Center Generalization Network: A Sparse Domain-Regressive Framework for Bearing Fault Diagnosis Under Unknown Working Conditions
+IEEE10152676,,10152676,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,An Application-oriented Perspective of Domain Generalization for Cross-Domain Fault Diagnosis
+IEEE10196327,,10196327,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Federated Domain Generalization: A Secure and Robust Framework for Intelligent Fault Diagnosis
+IEEE10214856,,10214856,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Fault Diagnosis for Time Series Signal based on Transfer Learning in Time-Frequency Domain
+IEEE10216370,,10216370,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,VIT-GADG: A Generative Domain-Generalized Framework for Chillers Fault Diagnosis Under Unseen Working Conditions
+IEEE10243035,,10243035,,,Q,协议待核,摘要,,,摘要描述无源模型的目标聚类，待查流式评分时点与输入通道,,,Source-Free Cluster Adaptation for Privacy-Preserving Machinery Fault Diagnosis
+IEEE10243087,,10243087,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Intelligent Fault Diagnosis of Bearings With Both Working Condition Variation and Target Data Scarcity
+IEEE10243718,,10243718,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Method for generating gas leakage data based on Generative Adversarial Networks
+IEEE10260536,,10260536,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,HC-OFD Net: Heterogeneity-Captured Network Towards Out-of-Distribution Generalization in Fault Diagnosis
+IEEE10295607,IEEE10295607,10295607,,,P,边界参照,IEEE Xplore 摘要 · Jiaohao Geng,,,声学信号频域与时频特征，不能据此算两种物理输入。,,,Motor equipment fault diagnostics via multi-feature acoustic signal fusion
+IEEE10371381,,10371381,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Meta-Learning With Distributional Similarity Preference for Few-Shot Fault Diagnosis Under Varying Working Conditions
+IEEE10382502,,10382502,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Novel Multidomain Contrastive-Coding-Based Open-Set Domain Generalization Framework for Machinery Fault Diagnosis
+IEEE10384769,,10384769,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,"Support-Sample-Assisted Domain Generalization via Attacks and Defenses: Concepts, Algorithms, and Applications to Pipeline Fault Diagnosis"
+IEEE10417861,,10417861,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,HmmSeNet: A Novel Single Domain Generalization Equipment Fault Diagnosis Under Unknown Working Speed Using Histogram Matching Mixup
+IEEE10426717,,10426717,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Rolling bearing cross-domain fault diagnosis based on transfer learning domain generalization
+IEEE10436117,IEEE10436117,10436117,,,P,边界参照,IEEE Xplore 摘要 · Yining Xie,,,一维相位与二维时频输入，未说明独立物理源。,,,Rolling Bearing Fault Diagnosis Method Based On Dual Invariant Feature Domain Generalization
+IEEE10443638,,10443638,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Life-Stage Domain Aware Network for Bearing Health Prognosis Under Unseen Temporal Distribution Shift
+IEEE10443913,,10443913,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Domain Generalization Network Exploiting Causal Representations and Non-Causal Representations for Three-Phase Converter Fault Diagnosis
+IEEE10465665,,10465665,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,ProbSparse Attention-Based Fault Diagnosis for Industrial Robots Under Different Working Conditions
+IEEE10473208,,10473208,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,PhysiCausalNet: A Causal- and Physics-Driven Domain Generalization Network for Cross-Machine Fault Diagnosis of Unseen Domain
+IEEE10473210,,10473210,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Zero-Shot Fault Diagnosis for Smart Process Manufacturing via Tensor Prototype Alignment
+IEEE10477388,,10477388,,,Q,协议待核,摘要,,,摘要提出类别分布对齐，待核不同设置下的训练权限与推理通道,,,Adaptive Intermediate Class-Wise Distribution Alignment: A Universal Domain Adaptation and Generalization Method for Machine Fault Diagnosis
+IEEE10478588,,10478588,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Dynamic Balanced Dual Prototypical Domain Generalization for Cross-Machine Fault Diagnosis
+IEEE10482562,,10482562,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Agent-Based Contrastive Domain Generalization for Fault Diagnosis
+IEEE10495144,,10495144,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Contrast-Assisted Domain-Specificity-Removal Network for Semi-Supervised Generalization Fault Diagnosis
+IEEE10495728,IEEE10495728,10495728,,,P,协议待核,IEEE 摘要及 DOI · Zhi Tang,,,未知工况泛化，Adaptive 指权重优化，物理输入及部署时序待核,,,Fault Diagnosis of Rotating Machinery Toward Unseen Working Condition: A Regularized Domain Adaptive Weight Optimization
+IEEE10495760,,10495760,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Stochastic Embedding Domain Generalization Network for Rotating Machinery Fault Diagnosis Under Unseen Operating Conditions
+IEEE10507084,,10507084,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Cross-Domain Compound Fault Diagnosis of Machine-Level Motors via Time–Frequency Self-Contrastive Learning
+IEEE10509661,,10509661,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Operating Condition Generalization Network for Fault Diagnosis of Brushless DC Motors
+IEEE10529501,,10529501,,,Q,任务不符,题名,,,剩余寿命预测，不作机械类别诊断证据,,,Feature-Enhanced Multisource Subdomain Adaptation on Robust Remaining Useful Life Prediction
+IEEE10555257,,10555257,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,"Multi-Domain Long-Tailed Learning: Challenges, Progress, and Prospects"
+IEEE10555403,,10555403,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Sharpness-Aware Gradient Alignment for Domain Generalization With Noisy Labels in Intelligent Fault Diagnosis
+IEEE10571357,,10571357,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Heterogeneous Federated Domain Generalization Network With Common Representation Learning for Cross-Load Machinery Fault Diagnosis
+IEEE10577994,,10577994,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Single-Source Cross-Domain Bearing Fault Diagnosis via Multipseudo-Domain-Augmented Adversarial Domain-Invariant Learning
+IEEE10587439,,10587439,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Generative Domain Generalization Network based on Local Maximum Mean Discrepancy for Bearing Fault Diagnosis of Wind Turbine
+IEEE10598467,,10598467,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Fault diagnosis of unknown device based on dynamic model and domain generalization
+IEEE10601528,,10601528,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Feature Adaptive Modulation and Prototype Learning for Domain Generalization Intelligent Fault Diagnosis
+IEEE10606303,,10606303,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Multidomain Class-Imbalance Generalization With Fault Relationship-Induced Augmentation for Intelligent Fault Diagnosis
+IEEE10632096,,10632096,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Distance-Aware Risk Minimization for Domain Generalization in Machine Fault Diagnosis
+IEEE10643738,,10643738,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Domain Generalization Combining Covariance Loss With Graph Convolutional Networks for Intelligent Fault Diagnosis of Rolling Bearings
+IEEE10664604,,10664604,,,Q,协议待核,摘要,,,摘要见事件相机与接触测振，待查推理时是否同时输入及工况划分,,,Dynamic Vision-Based Machinery Fault Diagnosis with Cross-Modality Feature Alignment
+IEEE10667177,,10667177,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Industrial Large Model: Toward A Generative AI for Industry
+IEEE10680356,,10680356,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Fully Simulated Data-Driven Domain Generalized Method for Multiphase Converters Fault Diagnosis
+IEEE10734664,,10734664,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,"Diffusion Partition Consensus: Diffusion-Aided Time-of-Flight Estimates, Anomaly Detection, and Localization for Ultrasonic Nondestructive Evaluation Data"
+IEEE10735114,IEEE10735114,10735114,,,P,协议待核,摘要,,IEEE 10735114 摘要,核原始输入，不能将源端伪标签当成 TTA,,,An Auxiliary Branch Semisupervised Domain Generalization Network for Unseen Working Conditions Bearing Fault Diagnosis
+IEEE10749208,,10749208,,,Q,边界参照,摘要,,,摘要将声音可视化后分类，图像源自声音,,,Fault Detection in Electric Motors using Acoustic Signals and Image Classification
+IEEE10766901,,10766901,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Invariant Feature Exploration Generalization Network for High-Speed Train Brake Pad State Recognition under Variable Speeds
+IEEE10774306,IEEE10774306,10774306,,,P,协议待核,摘要,,IEEE 10774306 摘要,核生成前信号和目标工况划分,,,Enhancing Domain Generalization in Rotating Machinery Fault Diagnosis Through Diffusion Model-Based Data Augmentation
+IEEE10774359,,10774359,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Multi-Source Domain Generalization Network for Rotating Machinery Fault Diagnosis under Unseen Operating Conditions
+IEEE10785570,,10785570,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Unsupervised Contrastive Learning-Based Single Domain Generalization Method for Intelligent Bearing Fault Diagnosis
+IEEE10810435,,10810435,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Contextual Knowledge-Informed Deep Domain Generalization for Bearing Fault Diagnosis
+IEEE10812673,,10812673,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,FCDG: A Central Dogma-Inspired Approach for Cross-Domain Fault Diagnosis
+IEEE10816046,IEEE10816046,10816046,,,P,边界参照,IEEE Xplore 摘要 · Yining Xie,,,振动诊断 DG，可作泛化方法背景。,,,Invariant Feature Purification Method for Domain Generalization of Rolling Bearing Fault Diagnosis
+IEEE10847739,,10847739,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,An Adaptive Federated Domain Generalization Framework for Consumer Electronics Manufacturing Equipment Cross-Factory Fault Detection
+IEEE10873284,,10873284,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Extended Invariant Risk Minimization for Machine Fault Diagnosis With Label Noise and Data Shift
+IEEE10874183,,10874183,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Learning to Imbalanced Open Set Generalize: A Meta-Learning Framework for Enhanced Mechanical Diagnosis
+IEEE10874761,,10874761,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Domain Generalization Using Pseudo Triplet Network Learning for Vibration Signal-Based Fault Diagnosis
+IEEE10874793,,10874793,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Domain Generalization Network via Meta-Learning for Motor Fault Diagnosis Under Unseen Working Conditions
+IEEE10891912,,10891912,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Dual-Contrastive Multiview Graph Attention Network for Industrial Fault Diagnosis Under Domain and Label Shift
+IEEE10900604,,10900604,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Adversarial Domain Generalization Network for New Enabled Hard Disk Drive Failure Prediction
+IEEE10902465,,10902465,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Deep Causal Disentanglement Network With Domain Generalization for Cross-Machine Bearing Fault Diagnosis
+IEEE10902562,,10902562,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Fault Diagnosis in Rolling Bearings Using Multi-Gaussian Attention and Covariance Loss for Single Domain Generalization
+IEEE10920500,,10920500,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Single-Source Domain Generalization Fault Diagnosis of Wheel-Set Bearings Based on Flow Model and Contrastive Learning
+IEEE10920557,,10920557,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,An Improved Causal Disentanglement Single-Source Domain Generalization Method for Bearing Fault Diagnosis
+IEEE10920583,,10920583,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Domain Generalization Network with Discriminant Domain-Common Features for Fault Diagnosis Under Unseen Working Conditions
+IEEE10926881,,10926881,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Federated Domain Generalization for Fault Diagnosis: Cross-Client Style Integration and Dual Alignment Representation
+IEEE10929665,,10929665,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Domain Generalization Method for Fault Diagnosis: Integrating Causal Learning and Distributionally Robust Optimization
+IEEE10930619,,10930619,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Mutual Information-Guided Domain-Shared Feature Learning for Bearing Fault Diagnosis Under Unknown Conditions
+IEEE10938387,,10938387,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Imbalanced Multidomain Generalization Method for Electromechanical Actuator Fault Diagnosis Under Variable Working Conditions
+IEEE10945862,,10945862,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Domain Generalized Open-Set Fault Detection and Diagnosis for Belt Conveyor Systems With Prototype Learning
+IEEE10949604,,10949604,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Gradient Alignment Federated Domain Generalization Framework for Rotating Machinery Fault Diagnosis
+IEEE10955333,IEEE10955333,10955333,,,P,协议待核,摘要,,IEEE 10955333 摘要,核混合域构造和每个样本实际模态,,,Enhancing Bearing Fault Diagnosis in Real Damages: A Hybrid Multidomain Generalization Network for Feature Comparison
+IEEE10962449,,10962449,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,UDDGN: Domain-Independent Compact Boundary Learning Method for Universal Diagnosis Domain Generation
+IEEE10965284,,10965284,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,CRASDG: Clustering and Reconstruction-based Adversarial Single Domain Generalization Network for Die Casting Defect Detection
+IEEE10965929,,10965929,,,T,综述线索,题名、作者、刊源,,,同 Chen2025DG，综述层只计一次,,Chen2025DG,Applications of Domain Generalization to Machine Fault Diagnosis: A Survey
+IEEE10969799,,10969799,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Robust Cross-Chamber One-Class Fault Detection in Semiconductor Manufacturing
+IEEE10980326,,10980326,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Anomaly Detection in Industrial Machine Sounds Using High-Frequency Features and Gate Recurrent Unit Networks
+IEEE10981655,,10981655,,,Q,协议待核,摘要,,,摘要定位于电梯工况评估，待核类别定义、目标访问和同流评分,,,Operation Condition Assessment for Elevators Based on Multidomain Generalization and Adaptation
+IEEE10994374,,10994374,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Fault Diagnosis of Unseen Modes in Chemical Process via Fusing Invariance and Specificity
+IEEE11004069,,11004069,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Causality-Inspired Capsule Network for Domain Generalization in Cross-Domain Fault Diagnosis of Rolling Bearing
+IEEE11007102,,11007102,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Specific Task-Guided Collaborative Domain Generalization Network for Intelligent Fault Diagnosis Under Unseen Conditions
+IEEE11007216,IEEE11007216,11007216,2412.19497,,P,综述线索,IEEE Xplore 摘要 · Pengyu Han,,,独立于原始实验，供追引,,,"Multi-Condition Fault Diagnosis of Dynamic Systems: A Survey, Insights, and Prospects"
+IEEE11009887,,11009887,,,Q,协议待核,摘要,,,摘要说明多目标域对抗训练，待核目标预访问和冻结对照,,,Adversarial Multi-Target Domain Adaptation with Multi-Scale Convolutional Neural Networks for Cross-Domain Fault Diagnosis
+IEEE11015920,,11015920,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Generic Single-Source Domain Generalization Framework for Fault Diagnosis via Wavelet Packet Augmentation and Pseudo-Domain Generation
+IEEE11023233,,11023233,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Few-Shot Diffusion Domain Generalization for Diagnosing Joint Reducer Faults in Industrial Robots
+IEEE11026321,,11026321,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Semi Supervised Domain Generalized Fault Diagnosis Network Based on a Small Amount of Labeled Data
+IEEE11026426,,11026426,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Novel Multi-Source Domain Knowledge Joint Transfer Network for Aero-Engine Bearing Fault Diagnosis
+IEEE11037765,IEEE11037765,11037765,,,P,协议待核,IEEE 摘要及 DOI · Yuhan Huang,,,跨速 DG 和等角重采样，待核转速是否只作预处理及实际输入数,,,OAIFAN: A Noise-Robust Discriminative Feature Unification Framework for Cross-Speed Fault Transfer Diagnosis
+IEEE11052882,,11052882,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Lifeisgood: Learning Invariant Features via In-Label Swapping for Generalizing Out-of-Distribution in Machine Fault Diagnosis
+IEEE11071975,,11071975,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Domain Perturbation With Uncertainty for Bearing Fault Diagnosis Under Unseen Conditions
+IEEE11073476,,11073476,,,T,任务不符,题名,,,光伏电池故障，不作机械类别诊断证据,,,Spatial Attention Mechanism Derived from Diffusion Model for Photovoltaic Cell Fault Diagnosis
+IEEE11076159,,11076159,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Balancing Discrepancy and Consistency: Adversarial Single Domain Generalization in Fault Diagnosis
+IEEE11080199,,11080199,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Domain-Independent Gear Pitting Fault Diagnosis Using Transformer Encoder and LinSoftmax
+IEEE11087220,,11087220,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Lightweight Federated Domain Generalization With Global–Local Contrastive Learning for Machine Fault Diagnosis
+IEEE11090100,,11090100,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Fault diagnosis of external gear pumps based on residual domain generalization network
+IEEE11090714,,11090714,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Design and Lightweight for Series Arc Detection Algorithm Model in Low Voltage Power Supply
+IEEE11099002,,11099002,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Physics-Informed Uncertainty-Aware Dynamic Balancing Learning Framework for Unsupervised Universal Domain Generalization Diagnosis Scenario
+IEEE11107314,,11107314,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Lightweight Network With Dual-Mixup Data Augmentation for Fault Diagnosis of Rotating Machinery Under Unknown Operating Conditions
+IEEE11108708,,11108708,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Adversarial Contrastive Learning-Enabled Domain Extension Method for Time-Varying Cross-Domain Fault Diagnosis
+IEEE11127188,,11127188,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Domain Adversarial Generalized Networks for Real-Time Fault Diagnosis of Rolling Bearings Without the Need for Target Domain Samples
+IEEE11135457,,11135457,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,SiamSpecNet: One-Shot Bearing Fault Diagnosis Using Siamese Networks and Gabor Spectrograms
+IEEE11144410,,11144410,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Multi-Scale Invariant Feature Alignment Framework for Domain Generalization in Rotating Machinery Fault Diagnosis
+IEEE11153556,,11153556,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,IBN-MixStyle Network With Dynamic Weighted Invariant Risk Minimization for Domain-Generalized Bearing Fault Diagnosis
+IEEE11159595,,11159595,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Causal Counterfactual Faithfulness Generation for Open-Set Fault Diagnosis of Complex Industrial Processes
+IEEE11162694,,11162694,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Condition Monitoring Method for Rotary Mechanism of Rotational Inertial Navigation System Based on Dual-Channel CNN IMU Information Fusion
+IEEE11164871,,11164871,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Semantics-Consistent Representation Learning for Industrial Fault Diagnosis in Unseen Domains
+IEEE11172360,,11172360,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Domain Adversarial and Causal Trend Alignment Transformer: A Domain Generalization Architecture for Planetary Gearbox Cross-Working Fault Diagnosis
+IEEE11182527,,11182527,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Domain Generalization Network with Multi-domain Feature Extractors for Running Rail Fault Localization under Unseen Working Conditions in Urban Rail Transit
+IEEE11184491,,11184491,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Adversarial Sim2Real Transfer via Cross-Domain Coupling Networks: A Single-Source Generalization Approach for Bearing Fault Diagnosis
+IEEE11200475,,11200475,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Actuator Fault Cross-Domain Detection Method for UAVs Based on Improved DSAN
+IEEE11201047,,11201047,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Novel Generative Domain Generalization Network for Intelligent Fault Diagnosis Under Unknown Operating Conditions
+IEEE11202593,,11202593,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Invariant Feature Learning and Open-Space Feature Synthesis for Open-Set Domain Generalization Fault Diagnosis of Rotating Machinery
+IEEE11208682,,11208682,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Continuously Indexed Domain Generalization for Fault Diagnosis Under Continuously Varying Working Conditions
+IEEE11212733,,11212733,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,LLM Meet Graph Attention: A Novel Knowledge Graph Completion Framework
+IEEE11218231,,11218231,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Few-Shot Cross-Domain Fault Diagnosis of Transportation Motor Bearings Using MAML-GA
+IEEE11221242,,11221242,,,Q,边界参照,摘要,,,摘要的两路为声谱中谐波与打击成分，不能据此计作双传感器,,,Acoustic Feature-Driven Cross-Domain Fault Diagnosis of Industrial Equipment: An Adaptive Feature Fusion Approach
+IEEE11222809,,11222809,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Remaining Useful Life Prediction of Machinery Based on Graph Augmented Single Domain Generalization Under Coupled Degradation
+IEEE11230678,,11230678,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Hybrid Normalization-Enhanced Ensemble Learning Framework for Inverter Fault Diagnosis Under Variable Working Conditions
+IEEE11230810,,11230810,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Novel Open-Set Domain Generalization Approach via Metalearning-Based Dual-Level Gradient Alignment for Intelligent Fault Diagnosis
+IEEE11233248,,11233248,,,Q,边界参照,摘要,,,摘要描述振动实时检测与显示，不能由实时显示推断无标签更新,,,Real-Time Bearing Fault Detection and Visualization Using 1D CNN: A Simulated Deployment with the CWRU Dataset
+IEEE11239685,,11239685,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Domain-Generalized Prognostics of Rotating Machinery via Multi-Task Foundation Model with Sparse Experts
+IEEE11239785,,11239785,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Data Augmentation and Generation in Small Sample Industrial Defect Detection Method
+IEEE11250834,,11250834,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Integrated-Dispersion Manifold Distance: A New Distribution Discrepancy Metric for Machine Fault Transfer Diagnosis Under Time-Varying Conditions
+IEEE11262773,,11262773,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Novel Consistent Regularized Domain Smoothing Generalized Networks for Cross-Domain Fault Diagnosis
+IEEE11267383,IEEE11267383,11267383,,,P,综述线索,IEEE Xplore 摘要 · Tales Moreira Tavares,,,独立于原始实验，供追引,,,"Deep Learning-Based Fault Diagnosis in Wind Turbine Bearings and Gearboxes Using Vibration Signals: Survey, Challenges, and Recommendations"
+IEEE11268033,,11268033,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Domain Generalization with Adaptive Invariant Representations for Industrial Concept Drift
+IEEE11268179,,11268179,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Rethinking the Role of Operating Conditions for Learning-Based Multi-Condition Fault Diagnosis
+IEEE11268385,,11268385,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Meta-Learning and Multikernel MMD-Based Decoupled Diagnosis Method for Compound Faults Under Varying Operating Conditions
+IEEE11272893,,11272893,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Causality-Inspired Multiscale Deconfounder Network for Cross-Domain Fault Diagnosis
+IEEE11279189,,11279189,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Domain Generalized Neuromorphic Computing for Cross-Domain Machinery Fault Diagnosis with Dynamic Vision
+IEEE11296756,,11296756,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Domain Information Removal With Decision Region Enlargement for Unseen Conditions Fault Diagnosis
+IEEE11297799,,11297799,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Two-Stage Hybrid Deep Learning Architecture for Cross-Domain Anomaly Detection and Failure Prediction
+IEEE11298342,,11298342,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Angular Margin Consistency-Based Physical Transformer for Planetary Gearboxes Cross-Condition Fault Diagnosis Under Noisy Environments
+IEEE11298360,,11298360,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Domain Generalization Insulation Failure-Detection Method for Running Rails Under Unknown Working Conditions
+IEEE11306676,,11306676,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Single Imbalanced Domain Generalization Method for Bearing Fault Diagnosis Based on Adaptive Dual-Focal Loss
+IEEE11314641,,11314641,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Trustworthy Open Set Domain Generalization Network for Unknown Fault Diagnosis Under Unseen Conditions
+IEEE11316358,IEEE11316358,11316358,,,P,边界参照,IEEE 摘要及 DOI · Yifei Ding,,,课程式 DA 使用无标签目标数据，暂不计作仅源训练或在线 TTA,,,Robust Weakly Supervised Bearing Fault Diagnosis via Dual Learning and Curriculum Strategies
+IEEE11318348,IEEE11318348,11318348,,,P,边界参照,IEEE 摘要及 DOI · Yifan Wu,,,零样本故障语义对齐，标签空间与输入定义不符,,,MCSANet: Cross-Modal Semantic Alignment in Multi-Attribute Learning for Zero-Shot Bearing Fault Diagnosis
+IEEE11339145,,11339145,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,DGNSCA: A Domain Generalized Network Leveraging Similarity and Class-Conditional Contrast for Robust Fault Diagnosis of Rotating Machinery Under Unseen Operating Conditions
+IEEE11341114,,11341114,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Health State Identification Method of High Voltage Power Grid Circuit Breaker Based on Adaptive Adversarial Transfer Network
+IEEE11342818,,11342818,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,FedPAC: A Federated Semi-Supervised Learning Approach for Non-IID Data with Feature Shift
+IEEE11343753,IEEE11343753,11343753,,,P,边界参照,IEEE 摘要及 DOI · Junwei Hu,,,统一处理异质振动信号，未确认同一推理输入含第二种物理量,,,A Rotating Machinery Health Management Framework Based on Unified Vibration Signal Representation via Input Spatial Overparameterized Convolutional Model
+IEEE11347633,,11347633,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Federated bearing fault diagnosis based on global-local contrastive learning
+IEEE11347712,,11347712,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Research on Fault Diagnosis Method for Adaptive Hybrid Feature Planetary Gearbox
+IEEE11348710,IEEE11348710,11348710,,,P,协议待核,IEEE 摘要及 DOI · Ao Li,,,摘要提振动与电流、CWRU 及数控机床，需分数据集核查实际输入、迁移训练和目标访问,,,Research on the Optimization and Extension of Deep Learning Fault Diagnosis Model Based on Electromechanical System
+IEEE11349660,,11349660,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,CFDNet: An Interpretable Causal Filtering Disentanglement Domain Generalization Network for Fault Diagnosis Under Unseen Conditions
+IEEE11357353,,11357353,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Generalization Network with Two-Stage Contrastive Learning for Engine Fault Diagnosis under Unknown Operating Conditions
+IEEE11359349,,11359349,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Self-Distillation-Based Domain Weighted Generalization Method for Fault Diagnosis Under Actual Unseen Working Conditions
+IEEE11363287,,11363287,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Cross-Domain Fault Diagnosis Method of Rotating Machinery Based on Classifier Prediction Consistency and Domain Generalization
+IEEE11365316,,11365316,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Cross-Source Domain Contrastive Learning-Guided Invariant Adversarial Network for Mechanical Fault Diagnosis Under Unseen Conditions
+IEEE11386845,,11386845,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Fault Diagnosis of Complex System via Quantification of Complexity With Lossless Compression
+IEEE11386937,,11386937,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Causal Meta-Learning Framework: A Co-Evolutionary Approach to Disentanglement and Generalization for Fault Diagnosis of Rotating Machinery
+IEEE11393723,,11393723,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Transfer Learning in Cross-Domain Fault Diagnosis: an Application to Gearbox Faults
+IEEE11399269,,11399269,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Working Condition-Decoupled and Invariant-Feature Fusion Transformer for Domain Generalization Intelligent Fault Diagnosis
+IEEE11408018,,11408018,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Federated Domain Generalization Based on Gaussian Mapping and Constrained Quadratic Programming for Rotating Machinery Fault Diagnosis
+IEEE11408109,,11408109,,,Q,协议待核,摘要,,,摘要含轴承和泵的成分匹配，待分任务核对传感器及更新时点,,,CDAAN: A Component Domain Adaptation Adversarial Network With Antinegative Transfer Property for Mechanical Fault Diagnosis
+IEEE11417951,IEEE11417951,11417951,,,P,边界参照,IEEE 摘要及 DOI · Daxuan Lin,,,源目标梯度对齐的 UDA，未确认测试阶段才访问目标流,,,Adaptive Time-Leaping Gradient Aligned Based Unsupervised Domain Adaptation for Bearing Fault Diagnosis Under Imbalanced Samples
+IEEE11421902,,11421902,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Learning Category-Invariant Disentangled Features for Domain Generalization in Machine Fault Diagnosis
+IEEE11424406,IEEE11424406,11424406,,,P,边界参照,编号及二次索引，另核作者上传正文 · Rohullah Rahmatullah,,,正文 Data Description 以 CWRU 振动构建不同分段和时频表示，未据此确认多物理输入,,,Hybrid Learning Framework for Motor Fault Diagnosis via Optimized Wavelet-Based Time–Frequency Analysis and Deep Feature Classification
+IEEE11425457,,11425457,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Towards Data-Scarce Scenarios: Self supervised and Transfer Learning Method for Voiceprint based Fault Detection of Power Equipment
+IEEE11426739,,11426739,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Few-Shot Adversarial Domain Generalization: An Out-of-Distribution Generalization Method for Fault Diagnosis Based on Lightweight Models
+IEEE11427383,IEEE11427383,11427383,,,P,边界参照,IEEE Xplore 摘要 · Ying Pu,,,振动信号小波变换，按单物理信号处理。,,,A Domain Generalization Method with Contrastive Learning and Centroid Entropy Regularization for Motor Fault Diagnosis
+IEEE11427600,,11427600,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Prior-knowledge-embedded Causal-aware Adaptive Regulation Network for Open-set Domain Generalization in Fault Diagnosis
+IEEE11427724,,11427724,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Disentangled Causal and Non-Causal Feature Learning via Adversarial Networks for Cross-Domain Fault Diagnosis
+IEEE11430185,,11430185,2506.16225,,T,协议待核,摘要,,,AeroGPT 同题名同作者。音频预训练不能确定推理传感器及在线更新,,,AeroGPT: Leveraging Large-Scale Audio Model for Aero-Engine Bearing Fault Diagnosis
+IEEE11449848,,11449848,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Cross-Domain HVAC Fault Detection Using Attention-Based Temporal Modeling
+IEEE11482118,,11482118,,,B,边界参照,IEEE 摘要,,,麦克风阵列故障下的声源定位，目标为角度,,,Confidence-Aware Test-Time Adaptation for Fault-Resilient Sound Source Localization Guided by Lightweight Diagnosis
+IEEE11486882,,11486882,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Bayesian Inference-Based Adversarial Attack for Domain Generalization
+IEEE11495219,,11495219,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Outshining the Origin: A Pseudo Sources Fusion Approach via Knowledge Distillation With Feature Decoupling for Domain Generalization in Fault Diagnosis
+IEEE11498876,,11498876,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Machine Learning Fault Classification Integrating Simulation and Field Data to Support Energy Management in Isolated Distribution Systems: The Case of Bawean Island
+IEEE11510483,,11510483,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Pseudo-Gradient Perturbation Guided Meta-Adaptive Orthogonal Network for Fault Diagnosis Under Unseen Conditions
+IEEE11512068,,11512068,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Targeted Augmentation Domain-Mixed Network for Single-Source Domain Generalization Fault Diagnosis
+IEEE11520391,,11520391,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Prompt-Guided Disentanglement and Fusion Framework for Cross-Domain Fault Diagnosis With Class Mismatch
+IEEE11526634,,11526634,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Rolling Bearing Domain Generalization Fault Diagnosis Method Based on CWT-MTNet
+IEEE11531009,,11531009,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Physics-Informed Complex-Valued Networks for Robust High-Impedance Fault Diagnosis
+IEEE11536821,IEEE11536821,11536821,,,P,边界参照,IEEE 摘要及 DOI · Haotian Peng,,,振动与状态参数对齐，未见传感器位置与方向的碰摩检测，在线监测尚不能证明测试时更新,,,A Domain Generalization Framework for Online Aero-Engine Rub-Impact Detection Using Adversarial Learning and Multisource Label Aggregation
+IEEE11542132,,11542132,,,Q,任务不符,题名,,,物联网漏洞检测，不作机械类别诊断证据,,,AI-Enabled Domain Adaptation Technique for Automated IoT Vulnerability Detection and Mitigation
+IEEE11552144,,11552144,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Transformer Fault Diagnosis Method Based on Multi-Source Domain Generalization
+IEEE11559111,IEEE11559111,11559111,,,P,边界参照,IEEE Xplore 摘要 · He Bing,,,时域、频域和时频域均由同一定子电流产生。,,,Multimodal Domain Generalization for Inter-Turn Short-Circuit Fault Diagnosis of Permanent Magnet Synchronous Motors
+IEEE11560075,,11560075,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Leveraging Domain-Specific Knowledge: A Novel Fault Diagnosis Domain Generalization Framework via Mixture-of-Experts
+IEEE11561005,,11561005,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,PurifyFD: Mining Latent Domains for Trustworthy Single-Domain Fault Diagnosis Under Open-World Shifts
+IEEE11561550,,11561550,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,MC-DT: Mechanism Compensation-Digital Twin Based Zero-Shot Diagnostic Scheme
+IEEE11567385,IEEE11567385,11567385,,,P,边界参照,IEEE Xplore 摘要 · Mehdi Tanzadeh Mojarad,,,振动时序工作流，未确认多模态跨域比较。,,,Rotary Insight: A Framework for Deep Learning Driven Fault Diagnosis and Health Monitoring of Rotary Machinery
+IEEE11568579,,11568579,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Novel Intraclass Similarity Spectrum for Multidomain Generalization Fault Diagnosis in Rotating Machinery
+IEEE11570076,,11570076,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Motor Resolver Eccentricity Detection Based on Improved Lightweight Feature Fusion Model
+IEEE11570109,,11570109,,,B,边界参照,IEEE 摘要,,,机械臂抓取策略与失败恢复,,,Adaptive Closed-Loop Robotic Grasping via Causal Reasoning and Hierarchical Meta-Reinforcement Learning
+IEEE11576032,,11576032,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Physics-Informed Single-Source Domain Generalization Framework for Bearing Fault Diagnosis Under Unseen Operating Conditions
+IEEE11577150,,11577150,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Causal Feature Graph Learning for Axial Piston Pump Fault Diagnosis Under Variable Operating Conditions
+IEEE11582604,,11582604,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Fault Diagnosis Model for Variable-Speed Gearboxes Based on Adaptive Wavelet Packet Transform and Bidirectional Gated Mamba
+IEEE11589230,IEEE11589230,11589230,,,P,边界参照,IEEE 摘要及作者上传正文 · Jiale Hou,,,CWRU 实验为驱动端 12 kHz 振动，TEP 为流程数据，图增强视图不能增加物理来源,,,Fault Diagnosis Under Unknown Operating Conditions Based on Adaptive Graph Learning and Dual-Weighted Contrastive Mechanism
+IEEE11590519,,11590519,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,An Electrical Motor Bearing Fault Diagnosis Method based on Physics-prior Constrained Semi-supervised Domain Generalization
+IEEE11595533,IEEE11595533,11595533,,,P,边界参照,IEEE 摘要及 DOI · Yining Xu,,,虚拟影视制作质量控制，超出机械设备闭集诊断,,,CineFault-DG: Domain-Generalized Multimodal Fault Diagnosis for Quality Control in Virtual Film Production
+IEEE11605931,IEEE11605931,11605931,,,P,边界参照,IEEE Xplore 摘要 · Yongze Jin,,,开放集未知故障识别，拒识分母与主问题不同。,,,AFIAN: An Open-Set Cross-Domain Intelligent Fault Diagnosis Method Based on Multimodal Signals
+IEEE11606304,,11606304,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Learnable Center Domain Generalization Module for Rotating Machinery Fault Diagnosis Under Cross-Working Conditions
+IEEE11606591,,11606591,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Feature Disentanglement Augmented Network for Vibration-Based Fault Diagnosis of Rotating Machinery Under Unknown Operating Conditions
+IEEE11609974,,11609974,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Multi-Scale Feature-Domain Adversarial Transfer Network for Open-Circuit Fault Diagnosis of Three-Phase Inverters
+IEEE11610101,,11610101,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Ensemble Learning-Based Domain Generalization for Bearing Fault Diagnosis
+IEEE11615637,,11615637,,,T,综述线索,题名,,,独立于原始实验，供追引,,,A Review of Data-Driven Methods for Hybrid-Variable Modeling and Fault Detection in Industrial Processes
+IEEE11618913,,11618913,,,Q,协议待核,摘要,,,摘要确认跨域声学，未据此确认同步第二物理量,,,CIFA: A Causal-Informed Feature Alignment Framework for Cross-Domain Acoustic Fault Diagnosis
+IEEE11631678,,11631678,,,Q,任务不符,题名,,,变流器开路，不作机械类别诊断证据,,,Domain Generalization-Guided Power Converter Open-Circuit Fault Diagnosis: A Dynamic Decision Boundary Adaptation Strategy
+IEEE11633408,IEEE11633408,11633408,,,P,边界参照,IEEE 摘要及 DOI · Xiaojian Zhang,,,通信设备图文知识抽取，无机械工况分类,,,A Multimodal Transfer Learning-Based Method for Constructing Knowledge Graphs of Wireless Communication Devices
+IEEE11635374,,11635374,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Learnable Wavelet Mixing Network for Multi-Source Domain Generalization in Fault Diagnosis
+IEEE11635698,,11635698,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Domain-Adaptive Dynamic Spiking Neural Network for Energy-Efficient Cross-Condition Bearing Fault Diagnosis
+IEEE11648198,,11648198,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Beyond Reweighting: A Discriminative Contrastive Learning Framework for Long-Tailed Multidomain Generalization in Intelligent Fault Diagnosis
+IEEE11656261,,11656261,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Fault Diagnosis Under Unseen Conditions via Suppressing Domain-Sensitive Feature
+IEEE11658733,,11658733,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,SASP-Net: Topology-Aware Domain Generalization for Fault Diagnosis in Cloud--Edge IIoT
+IEEE11661639,,11661639,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Manifold-Aware Temperature-Free Prototypical Networks for Few-Shot Open-Set Cross-Domain Fault Diagnosis
+IEEE11664268,,11664268,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,An Interactive Zero-Shot Compound Fault Diagnosis Framework Based on Fuzzy Semantics and Fuzzy Neural Networks
+IEEE11666440,,11666440,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Physics-Informed Residuals for Domain-Generalized PV Fault Diagnosis and Criticality Detection
+IEEE11666906,IEEE11666906,11666906,,,P,协议待核,摘要,,IEEE 11666906 摘要,核每个客户端同一推理样本的物理输入,,,A Novel Sensor Heterogeneous Federated Domain Generalization Method Based on Prototype Contrastive Learning for Intelligent Fault Diagnosis
+IEEE11666937,,11666937,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Novel Dual-Task Learning-Driven and Prototype-Guided Federated Open-Set Domain Generalization Method for Intelligent Fault Diagnosis
+IEEE11672655,,11672655,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Fine-Grained Fault Diagnosis of Motors Under Cross-Domain and Limited Samples Scenarios
+IEEE11677294,,11677294,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Physics-Guided Invariant Causal Representation Learning for Blind Domain Generalization in Bearing Fault Diagnosis
+IEEE11691009,,11691009,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Physics-Encoded Neuromorphic Learning for Arc Fault Detection at Low-Voltage Grid Edge
+IEEE11694575,,11694575,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Semantic-Augmented Multi-Source Domain Generalization for Rolling Bearing Fault Diagnosis Under Complex Operating Conditions
+IEEE11694821,,11694821,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Offset Entropy Set Guided Consistency-Gated Transformer for Cross-Load Bearing Fault Diagnosis
+IEEE11703767,IEEE11703767,11703767,,,A,重点待核,摘要或预览,WENA,IEEE摘要,WENA 核两种起点和相同更新器，保留IEEE候选编号,,,Decoupling Physical and Statistical Shifts in Cross-Domain Fault Diagnosis Using a Wavelet Scale-Equivariant Network With Test-Time Adaptation
+IEEE11703920,,11703920,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Decoupled Adaptive Counterfactual Augmentation for Robust Fault Diagnosis Under Unknown Conditions
+IEEE11720340,,11720340,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Multiview Dual-Branch Learning for Single-Source Domain Generalization in Machinery Fault Diagnosis
+IEEE11721807,,11721807,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Moment-Wasserstein Distributionally Robust Virtual Domains for Reliable Single-Source Fault Diagnosis
+IEEE11732146,,11732146,,,B,边界参照,IEEE 摘要,,,分接开关触点检测，未建立同流多类模型更新,,,OLTC Online Diagnosis: A SWRM-Based Indicator for Contact Faults Detection
+IEEE11735031,,11735031,,,B,边界参照,IEEE 摘要,,,车辆故障补偿及控制，非同协议机械分类,,,A Hybrid Physics–Data Digital Twin With Robust MPC for Real-Time Fault Compensation in Autonomous Vehicles
+IEEE11746111,,11746111,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Diversity-Discriminability Balanced Single-Domain Generalization for Trustworthy Mechanical Fault Diagnosis
+IEEE11754981,IEEE11754981,11754981,,,P,边界参照,IEEE Xplore 摘要 · Ruixin Li,,,列车轴承异常检测，未确认多物理闭集分类。,,,A Discriminative Band-Feature Enhanced Empirical Wavelet Network for IIoT-Enabled Single-Domain Generalization Anomaly Detection of Heavy-Haul Freight Train Wheelsets
+IEEE11755929,IEEE11755929,11755929,2603.07054,,B,边界参照,IEEE Xplore 摘要 · Pengcheng Xia,,,数字孪生向实体迁移，目标少量有标签电流样本，不作无标签部署证据,,,Bidirectional Digital Twin Prototype Anchoring With Multiperiodicity Learning for Few-Shot Fault Diagnosis
+IEEE11759454,,11759454,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Domain-Generalized Deep Learning Using Frequency-Aware Feature Alignment for Cross-Environment Recognition
+IEEE11764989,,11764989,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Meta-Learning for Transfer of Knowledge in Domain-Specific Machine Learning Applications
+IEEE11775723,,11775723,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,VariableFormer-Domain Generalization: A Dynamic-Statistical Variable-Level Transformer for Multimode Fault Diagnosis in Industrial Processes
+IEEE11775728,IEEE11775728,11775728,,,P,协议待核,摘要,,IEEE 11775728 与 TU Dublin 题录摘要,核通道、完整工作点留出与同工况模态消融,,,Causality-Aware Multi-Sensor Fusion for Explainable Fault Diagnosis of IoT-Enabled Equipment Under Operating-Regime Shift
+IEEE11782597,IEEE11782597,11782597,,,P,边界参照,IEEE Xplore 摘要 · Tianwei Huang,,,仅 CWRU 数据构造五域，不能作为实测启闭机多物理验证。,,,Dynamic-Graph Domain Generalization for Fault Diagnosis of Lock Hoists Under Unknown Operating Conditions
+IEEE11788081,IEEE11788081,11788081,,,P,边界参照,IEEE 摘要及 DOI · Semin Ahn,,,诊断和预测任务分开，摘要的跨机体泛化结果不能转给多物理输入闭集诊断,,,AI-Based Fault Diagnosis and Prognosis for Jet Aircraft Fuel Supply Pumps Using Flight-Test and Rig-Test Data
+IEEE11788212,,11788212,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Trans-BearLLM: Transformer-Enhanced Fault Classification Network with Large Language Model Integration for Interpretable Bearing Health Management
+IEEE11788399,,11788399,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Physics-Informed Graph Learning with Uncertainty Awareness for Open-Set Domain Generalization in Fault Diagnosis
+IEEE11792761,,11792761,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Physics-Informed Residual Learning for Cross Domain Engine Fault Detection Using Long Short Term-Memory
+IEEE11802769,,11802769,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,FedSCAS: A Synergistic Framework for Communication-Efficient Domain Generalization in IIoT Federated Fault Diagnosis
+IEEE11804319,,11804319,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Decouple to Diagnose: A Novel Domain-Category Decoupling Framework for Cross-Domain Fault Diagnosis under Type Mismatch
+IEEE11810804,,11810804,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A multievidence based open-set domain generalization method for bearing fault diagnosis
+IEEE11811826,,11811826,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Residual-Transplant Fault Synthesis for Cross-Machine CNC Fault Detection Using Healthy-Only Target Data
+IEEE11812538,,11812538,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Domain Generalization Network Balancing Invariance and Diversity for Fault Diagnosis in Industrial IoT
+IEEE11817959,,11817959,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Mechanism-Guided Wavelet Convolutional Network for Interpretable and Robust Insulation Fault Diagnosis in Gas-Insulated Switchgear
+IEEE11829605,,11829605,,,T,综述线索,题名,,,独立于原始实验，供追引,,,Review on Artificial Intelligence based Power System Protection Technologies
+IEEE11829922,,11829922,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Progressive Generation Framework via Pseudo-Label Filtering for Fault Diagnosis Under Unknown Speeds
+IEEE11829944,IEEE11829944,11829944,,,P,边界参照,IEEE Xplore 摘要 · Biliang Lu,,,振动与语义提示，未确认第二物理测量。,,,Physics-Informed Semantic Alignment with a Time-Series Large Language Model for Few-Shot Domain Generalization in Intelligent Fault Diagnosis
+IEEE11831083,,11831083,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Prototype-Structured Class-Wise Acceptance for Open-Set Domain Generalization in Vibration-Based Fault Diagnosis
+IEEE11833584,,11833584,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Cross-Domain Axlebox Bearing Fault Diagnosis by Integrating Spectrum Normalization and Fourier Neural Operators
+IEEE11833657,,11833657,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,LDMR-Net: Language-Distilled Hierarchical Mechanism Reasoning for Cross-Domain Bearing Fault Diagnosis of the Beam Chopper
+IEEE11833680,,11833680,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Event-Augmented SEMPO for High-Accuracy Bearing Fault Diagnosis
+IEEE11833778,,11833778,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,RTS-Spiking Mamba: A Real Temporal Slice Spiking Mamba Framework for Cross-Condition Axle Box Bearing Fault Diagnosis
+IEEE11854349,,11854349,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Cross-Topology DC Series Arc Fault Detection in Photovoltaic Systems
+IEEE8643085,IEEE8643085,8643085,,,P,协议待核,摘要,,IEEE 8643085 摘要,补原始通道和工况定义,,,Intelligent Fault Identification Based on Multisource Domain Generalization Towards Actual Diagnosis Scenario
+IEEE9088148,,9088148,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Deep Semisupervised Domain Generalization Network for Rotary Machinery Fault Diagnosis Under Variable Speed
+IEEE9174912,,9174912,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Deep Domain Generalization Combining A Priori Diagnosis Knowledge Toward Cross-Domain Fault Diagnosis of Rolling Bearing
+IEEE9399341,,9399341,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Conditional Adversarial Domain Generalization With a Single Discriminator for Bearing Fault Diagnosis
+IEEE9411732,,9411732,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Whitening-Net: A Generalized Network to Diagnose the Faults Among Different Machines and Conditions
+IEEE9428592,,9428592,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Adversarial Domain-Invariant Generalization: A Generic Domain-Regressive Framework for Bearing Fault Diagnosis Under Unseen Conditions
+IEEE9452118,,9452118,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Hybrid Generalization Network for Intelligent Fault Diagnosis of Rotating Machinery Under Unseen Working Conditions
+IEEE9462528,,9462528,,,B,边界参照,IEEE 摘要,,,退化评估，非已知多类诊断,,,Mechatronics Equipment Performance Degradation Assessment Using Limited and Unlabeled Data
+IEEE9552620,,9552620,,,T,综述线索,题名,,,独立于原始实验，供追引,,,Applications of Unsupervised Deep Transfer Learning to Intelligent Fault Diagnosis: A Survey and Comparative Study
+IEEE9612839,,9612839,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Augmented Transfer CNN For Fault Diagnosis Of Roller Bearing Under Frequent Working Condition Variation
+IEEE9664454,,9664454,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Causal Disentanglement: A Generalized Bearing Fault Diagnostic Framework in Continuous Degradation Mode
+IEEE9715108,,9715108,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Generalization on Unseen Domains via Model-Agnostic Learning for Intelligent Fault Diagnosis
+IEEE9716291,,9716291,,,B,边界参照,IEEE 摘要,,,逆变器开路定位及调制控制,,,Multiple Device Open Circuit Fault Diagnosis for Modified Neutral-Point-Clamped Inverters
+IEEE9716854,,9716854,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Weighted Conditional Discriminant Analysis for Unseen Operating Modes Fault Diagnosis in Chemical Processes
+IEEE9721021,,9721021,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Conditional Contrastive Domain Generalization for Fault Diagnosis
+IEEE9745907,,9745907,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A New Adversarial Domain Generalization Network Based on Class Boundary Feature Detection for Bearing Fault Diagnosis
+IEEE9759507,,9759507,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Health Assessment of Rotating Equipment With Unseen Conditions Using Adversarial Domain Generalization Toward Self-Supervised Regularization Learning
+IEEE9774021,,9774021,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Causal Consistency Network: A Collaborative Multimachine Generalization Method for Bearing Fault Diagnosis
+IEEE9774938,,9774938,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Adversarial Mutual Information-Guided Single Domain Generalization Network for Intelligent Fault Diagnosis
+IEEE9853210,,9853210,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Research on a Multisource Domain Improved Fault Diagnosis Method of the Rotor System
+IEEE9892543,,9892543,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Bearing Fault Diagnosis Based on Improved DBN Combining Attention Mechanism
+IEEE9905947,,9905947,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Domain Transferability-Based Deep Domain Generalization Method Towards Actual Fault Diagnosis Scenarios
+IEEE9926497,,9926497,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Cross-Domain Fault Diagnosis via Meta-Learning-Based Domain Generalization
+IEEE9931147,,9931147,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Bit Bounce Detection and Alarm Optimization Based on Domain Generalization for Drilling Process
+IEEE9941970,,9941970,,,Q,边界参照,摘要,,,摘要中跨域轴承振动的多尺度对齐，不能当作多物理输入,,,Cross-Domain Fault Diagnosis for Rotating Machines with Multi-Scale Domain Adaptation
+IEEE9953193,,9953193,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Cross-Chamber Data Transferability Evaluation for Fault Detection and Classification in Semiconductor Manufacturing
+IEEE9976035,,9976035,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Sparsity-Constrained Invariant Risk Minimization for Domain Generalization With Application to Machinery Fault Diagnosis Modeling
+IEEE9989345,,9989345,,,T,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Fault Diagnosis of Unseen Modes in Chemical Processes Based on Labeling and Class Progressive Adversarial Learning
+Iwasawa2021T3A,Iwasawa2021T3A,,,,,方法参照,表1带†行与训练域验证说明,,表1带†行与训练域验证说明,CORAL 相对 ERM 的增益差为−0.90点，适应后均值仍高0.30点。Terra 上 CORAL 更新下降0.80点。,7.3,,Test-Time Classifier Adjustment Module for Model-Agnostic Domain Generalization
+Jang2023TAST,Jang2023TAST,,,,,方法参照,作者稿 v2 表1与附录表5，ResNet-18,,作者稿 v2 表1与附录表5，ResNet-18,TAST 相对 ERM 的增益差，CORAL −0.44点，MMD −0.36点，Mixup +0.13点。各基准方向有差异。,7.3,,Test-Time Adaptation via Self-Training with Nearest Neighbor Information
+Jensen2026Reconstruction,Jensen2026Reconstruction,,2609.16314,,,实验核查,全文,E04,§5.1.2、表5–7,E04 缺同模型同流固定阈值对照，不能归因于动态阈值,6.2,,Robust Fault Detection in Mechanical Multimodal Time Series via Self-Supervised Cross-Modal Reconstruction
+Jia2026ODFD,Jia2026ODFD,11737673,,,A,重点待核,摘要或预览,A26,摘要,A26 核目标类别空间与源端消融,,,Online Dynamic Fault Diagnosis for Rotating Machinery under Source-Free Streaming Test-Time Adaptation
+Karbowniczyn2026BLDC,Karbowniczyn2026BLDC,,,,,边界参照,结果段及图11,,结果段及图11,重复划分，未确认整工况留出。,,,Data Fusion and Machine Learning for Diagnosing Electrical and Mechanical Faults in BLDC Motors
+Karimi2025AdaPAC,Karimi2025AdaPAC,,,,,边界参照,出版社摘要,,出版社摘要,跨领域方法参照，非机械多物理故障诊断主样本。,,,AdaPAC: Prototypical anchored contrastive test time adaptation for domain generalization
+Karimi2025SATA,Karimi2025SATA,,,,,边界参照,摘要与引言,,摘要与引言,跨领域方法参照，非机械多物理故障诊断主样本。,,,SATA: Style Agnostic Test time Adaptation for domain generalization
+Kaya2026IoT,Kaya2026IoT,,,,,实验核查,全文,C02,表6及8,C02 N15_M07_F10融合相对振动由单次负变为三种子均值正，不能定位具体类,2.2|3.3|4.3,,IoT-Driven Robust Bearing Fault Diagnosis for Induction Motors Under Operating-Condition Shift
+Li2024LearnAdapt,Li2024LearnAdapt,,,,,实验核查,全文,A23,图2–3及表2,A23 需先确定正常属性，不能等同无筛选混合目标流,,,Learn Then Adapt: A Novel Test-Time Adaptation Method for Cross-Domain Fault Diagnosis of Rolling Bearings
+Li2025MASFD,Li2025MASFD,11298340,,,P,协议待核,摘要,,IEEE 11298340 摘要,核原始传感器和部署时是否更新,,,Multimodal Adaptive Signal Fusion for Domain Generalization in Imbalanced Few-Shot Rotating Machinery Fault Diagnosis
+Li2025Online,Li2025Online,,,,,实验核查,全文,A25,表3–4,A25 表3不能复原同一流冻结与更新的各类错分,,,An Online Learning Framework for Fault Diagnosis of Rolling Bearings Under Distribution Shifts
+Li2026AGTN,Li2026AGTN,,,,,前轮机械参照,前轮表图,,§3.4 图5–7、10及信号组合实验,跨工况结果与删信号的消融分列，未确认同一留出任务下的单模态增量。,3.1,,Physics-Guided Adaptive Graph Transformer for Multi-Modal Bearing Fault Diagnosis Under Variable Working Conditions
+Li2026AdaPGC,Li2026AdaPGC,,,,,边界参照,arXiv 摘要,,arXiv 摘要,跨领域方法参照，非机械多物理故障诊断主样本。,,,Calibrating Multimodal Test-Time Adaptation under Reliability and Availability Modality Shifts
+Li2026GMP,,,,4A,,方法参照,作者稿 v1 问题定义、梯度调制与投影、实验设置及表2,,作者稿 v1 问题定义、梯度调制与投影、实验设置及表2,调制分支梯度并处理分类与域不变目标冲突，本行不进入机械核心候选数。,4.1,,Balancing Multimodal Domain Generalization via Gradient Modulation and Projection
+Liu2026CGSA,Liu2026CGSA,11695071,2608.21302,,A,实验核查,全文,A18-motor|A18-gear,表II和IV、图5|表VI及表注,A18-motor 四种总分升且滚珠场景降，混合区间不能推断滚珠召回 / A18-gear 77.9与86.8到91.8，缺常规加同一策略，不能跨设备补格,2.2|5.1|5.3|6.1|7|7.1|8.3,,Fault Diagnosis of Dynamic Systems Under Unknown Operating Conditions: A Condition-Guided Selective Adaptation Approach
+Mou2026Prior,,11808281,,,A,重点待核,摘要或预览,H01,摘要,H01 需冻结对照及先验失配下的类别结果,5.3,,Class-Prior-Constrained Online Adaptation for Machinery Fault Diagnosis Under Operating-Condition Shifts
+Niu2022EATA,Niu2022EATA,,,,,边界参照,PMLR 摘要,,PMLR 摘要,跨领域方法参照，非机械多物理故障诊断主样本。,,,Efficient Test-Time Model Adaptation without Forgetting
+Niu2023SAR,Niu2023SAR,,,,,边界参照,作者稿 arXiv:2302.12400 摘要与方法,,作者稿 arXiv:2302.12400 摘要与方法,跨领域方法参照，非机械多物理故障诊断主样本。,,,Towards Stable Test-Time Adaptation in Dynamic Wild World
+Peng2026IMDGFD,Peng2026IMDGFD,11602046,,,P,协议待核,摘要,,IEEE 11602046 摘要,核每次推理输入和工况留出,,,A Unified Multimodal Domain Generalization Framework for Fault Diagnosis Under Class Imbalance and Distribution Shifts
+Qian2022CNN,Qian2022CNN,,,,,边界参照,全文,,§4.1 表3，§4.2.3 图10–13,未确认整档负载留出，不计跨负载 DG,,,CNN-Based Feature Fusion Motor Fault Diagnosis
+Ren2026UCF,Ren2026UCF,,,,,前轮机械参照,前轮表图,,§3.1 表3、6–7，图7–8,声发射与空气声分列。图7按任务比较模态，图8不能补出不同工况下两种单模态的逐类结果。,2.2|3.1|4.1,,An Uncertainty-Aware Cross-Modal Fusion Network for Domain Generalization in Mechanical Fault Diagnosis
+Shang2024Resformer,Shang2024Resformer,,,,,边界参照,摘要、5.1节表3,,§4.2.3、§5.1表3,§4样本构造将不同负载合类，按样本7:2:1划分，未确认整工况留出。,,,A New Cross-Domain Motor Fault Diagnosis Method Based on Bimodal Inputs
+Shi2026SCCTTA,Shi2026SCCTTA,,,,,重点待核,摘要或预览,A22,题录及索引,A22 核顺序、复位与逐类对照,,,A Subspace Collaborative Continual Test-time Adaptation Framework for Online Fault Diagnosis in Non-stationary Data Streams
+Shin2022MMTTA,Shin2022MMTTA,,,,,边界参照,作者项目页及 CVPR 摘要,,作者项目页及 CVPR 摘要,跨领域方法参照，非机械多物理故障诊断主样本。,,,MM-TTA: Multi-Modal Test-Time Adaptation for 3D Semantic Segmentation
+Simhaa2026Hidden,Simhaa2026Hidden,,,,,实验核查,全文,C09,作者稿表38及v1.0.0 Part 6，另核 Part 7 两组种子,C09 可反复核算交互差，输入和训练都不符合多物理专门DG,5.1|6.4|7.2,,The Hidden Adapter: Transductive Standardisation in Time Series Domain Adaptation
+Sowmya2025Sound,Sowmya2025Sound,,,,,前轮机械参照,前轮表图,,表4、6–9，跨速度CORAL段,表7–9对应不同任务。后续跨速分析为声学处理。,3.2,,Distinctive Contribution of Sound Spectral Features in Enhancing Vibration-Based Multi-Component Fault Classification Under Non-Stationary Speed Conditions
+Sun2024TAAD,Sun2024TAAD,,,,,实验核查,全文,C05,表3–4,C05 A-C泵误报率从0到0.07，告警提前，不能换算多分类召回,6.2,,Continuous Test-time Domain Adaptation for Efficient Fault Detection under Evolving Operating Conditions
+Sun2026TARD,Sun2026TARD,,,,,边界参照,出版社摘要与 Highlights,,出版社摘要与 Highlights,控制与测量过程检测，非已知机械故障多分类。,,,TARD: Test-time domain adaptation for robust fault detection under evolving operating conditions
+Tian2026CTDA,Tian2026CTDA,,,,,方法参照,PubMed PMID 41066996，摘要,,PubMed 41066996,待核实传感器、更新时点及逐类结果,1.1,,A continual test-time domain adaptation method for online machinery fault diagnosis under dynamic operating conditions
+Tian2026Evidence,Tian2026Evidence,,,,,边界参照,出版社摘要和 Experiments 预览，三套旋转机械数据,,出版社摘要和 Experiments 预览，三套旋转机械数据,开放环境新故障检测另列。,,,A test-time adaptation method using evidential deep learning for online machinery fault diagnosis
+Wan2026Evi,Wan2026Evi,,,,,协议待核,预览,,出版商引言及实验预览,引言信号描述不一，核实两个数据集的原始列与输入,,,Evidential deep learning-based multi-modal domain generalization for fault diagnosis of permanent magnet synchronous motors
+Wang2021Tent,Wang2021Tent,,,,,方法参照,ICLR 摘要与方法,,ICLR 摘要与方法,利用测试熵与归一化仿射参数更新，可对同一训练模型设置冻结和仅统计量对照。,1.1|5.1|5.2,,Tent: Fully Test-time Adaptation by Entropy Minimization
+Wang2022CoTTA,Wang2022CoTTA,,,,,方法参照,摘要与方法,,摘要与方法,教师平均与随机参数恢复用于抑制长期误差积累。,5.2,,Continual Test-Time Domain Adaptation
+Wang2025MSDA,Wang2025MSDA,,,,,边界参照,出版社摘要,,出版社摘要,多源离线 DA 对齐，实际通道另核。,,,A multi-sensor fusion and multi-source domain adaptive fault diagnosis method for rotating machinery
+Wang2025PTA,Wang2025PTA,,,,,边界参照,NeurIPS 摘要,,NeurIPS 摘要,跨领域方法参照，非机械多物理故障诊断主样本。,,,Partition-Then-Adapt: Combating Prediction Bias for Reliable Multi-Modal Test-Time Adaptation
+Wang2026MTMAG,Wang2026MTMAG,,,,,前轮机械参照,前轮表图,,§4.4 表10–12,表11逐速留出比较多模态模型，不能挪用表6常规单模态数值补齐。 表12各类召回与表11同转速留出总分无法对应。,3.2|3.3,,A Multi-Task Multimodal Attention Graph Convolutional Network for Acoustic–Vibration Fusion-Based Rolling Bearing Fault Diagnosis
+Wang2026PADG,Wang2026PADG,,,,,重点待核,摘要或预览,PADG,题名及预览,PADG 优先核常规训练加同适应器是否可运行,1.1|7.1,,Robust machinery fault diagnosis via prototype-guided domain generalization and imbalance-aware test-time adaptation
+Wang2026Replay,Wang2026Replay,,2605.22028,,,实验核查,全文,A16,表I及实验设置,A16 常规起点同策略缺格，确认实际输入、预测时间及逐类计数,2.2|5.1|5.2|6.1|6.2|7.1,,Replay-guided Test-time Adaptation for Fault Diagnosis Under Unseen Operating Conditions
+Weerasinghe2026Logit,Weerasinghe2026Logit,,,,,边界参照,第3.1节及表1–2,,第3.1节及表1–2,跨领域方法参照，非机械多物理故障诊断主样本。,,,Logit-Adjusted Test-Time Adaptation under Partial Class Imbalance
+Weihsbach2025DGTTA,Weihsbach2025DGTTA,,,,,边界参照,期刊 §2.6 和表1，BS与全参数+A,,期刊 §2.6 和表1，BS与全参数+A,跨领域方法参照，非机械多物理故障诊断主样本。,,,"DG-TTA: Out-of-Domain Medical Image Segmentation Through Augmentation, Descriptor-Driven Domain Generalization, and Test-Time Adaptation"
+Wu2025Online,Wu2025Online,10688394,,,A,重点待核,摘要,A19,OAFD 摘要,A19 摘要。预训练增强、权重平均与记忆库有描述，待核同一更新器配两种训练起点及逐类损益,7.1,,Online Adaptive Fault Diagnosis With Test-Time Domain Adaptation
+Xia2026Dual,Xia2026Dual,,2512.24679,,,实验核查,全文,A02,表6–7，T1–T9,A02 独立声优于电，遮电损失更大，补同类跨工况预测,1.1|1.2|2.2|3.1|3.3|4.1|4.3,,Multi-modal cross-domain mixed fusion model with dual disentanglement for fault diagnosis under unseen working conditions
+Xia2026Planet,Xia2026Planet,,,,,边界参照,图8及单分支比较,,图8及单分支比较,振动的多个表示，不满足两种物理量。,,,Adaptive Domain-Aligned Multi-Modal Feature Fusion Network for Cross-Speed Fault Diagnosis of Planetary Gearboxes
+Xiao2025Ensemble,Xiao2025Ensemble,11427594,,,P,协议待核,摘要,,IEEE 11427594 摘要,补单模态独立基线、划分、选模,,,Domain Generalization Fault Diagnosis of Rotating Machinery Based on Multimodal Ensemble Learning
+Yang2024READ,Yang2024READ,,,,,方法参照,ICLR 2024 论文第 3 节及第 4.1 节,,ICLR 2024 论文第 3 节及第 4.1 节,非机械任务，单轮遍历不直接推定每批更新次数,5.2,,Test-Time Adaptation Against Multi-Modal Reliability Bias
+Yin2026STA,Yin2026STA,,,,,边界参照,摘要、引言,,摘要、引言,跨领域方法参照，非机械多物理故障诊断主样本。,,,STA: Spatio-temporal alignment for multimodal test-time adaptation
+Yuan2023RoTTA,Yuan2023RoTTA,,,,,边界参照,摘要与方法,,摘要与方法,跨领域方法参照，非机械多物理故障诊断主样本。,,,Robust Test-Time Adaptation in Dynamic Scenarios
+Zhang2017WDCNN,Zhang2017WDCNN,,,,,实验核查,全文,C06,表3及图9,C06 不能等同逐批因果更新，其他分类器未成组,,,A New Deep Learning Model for Fault Diagnosis with Good Anti-Noise and Domain Adaptation Ability on Raw Vibration Signals
+Zhang2026ATF,Zhang2026ATF,,,,,边界参照,摘要与实验设置预览,,摘要与实验设置预览,跨领域方法参照，非机械多物理故障诊断主样本。,,,Adapt-then-fuse: Instance feature adaptation for multi-modal test-time adaptation
+Zhang2026AV,Zhang2026AV,,,,,协议待核,摘要,,IOP 摘要,补独立单模态逐类结果及选模依据,,,A multimodal domain generalization bearing fault diagnosis method based on acoustic–vibration fusion
+Zhao2023DELTA,Zhao2023DELTA,,,,,边界参照,作者稿 arXiv:2301.13018 第3节,,作者稿 arXiv:2301.13018 第3节,跨领域方法参照，非机械多物理故障诊断主样本。,,,DELTA: degradation-free fully test-time adaptation
+Zhao2023Pitfalls,Zhao2023Pitfalls,,,,,边界参照,表1–4,,表1–4,跨领域方法参照，非机械多物理故障诊断主样本。,,,On Pitfalls of Test-Time Adaptation
+Zhao2025MUGTN,Zhao2025MUGTN,,,,,实验核查,前轮全文记录,A03,表6–7及图10，Stage 3B-2,A03 源集合随任务变，不能从联合输出恢复独立逐类结果,1|1.2|3.3|4.1|4.2|4.3,,Multimodal unified generalization and translation network for intelligent fault diagnosis under dynamic environments
+Zhao2026Asymmetric,Zhao2026Asymmetric,11567749,2605.24457,,A,实验核查,全文,A17,表II及图3,A17 多测点同物理量，需另一训练起点及同流混淆矩阵,,,Asymmetric Adaptation-based Real-time Fault Diagnosis Under Transitional Operating Conditions
+Zhao2026CRG,Zhao2026CRG,,,,,边界参照,EBSCO 题录与摘要,,EBSCO 题录与摘要,振动多表示并用目标 DA。,,,Multimodal gated fusion and domain adaptation for cross-condition high-speed train bearing fault diagnosis
+Zhao2026SGTA,Zhao2026SGTA,,,,,实现核查,代码,C08,SGTA_Testing.py 81–145及184–210,C08 所查入口仅一个起点，须核正式版消融和选模,5.1|7.1,,Adaptive generalization: An active perception framework for robust intelligent fault diagnosis under dynamic environments
+Zhu2024Cloud,Zhu2024Cloud,,,,,实现核查,代码,A20,main_Tar.py 68–137及tta.py 62–86、153–158,A20 需同序索引和逐窗输出，不能外推论文全部设置,5.1,,Cloud-Edge Test-Time Adaptation for Cross-Domain Online Machinery Fault Diagnosis via Customized Contrastive Learning
+Zhu2026TFCTA,,11498374,,,A,重点待核,摘要或预览,G04,摘要,G04 时频不直接计多物理，核真实故障分列,5.2,,Test-Time Domain Adaptation With Time-Frequency Consistency and Instance-Aware Batch Renormalization for Online Machinery Fault Diagnosis
+arXiv2003.03315,,,2003.03315,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Deep Learning Algorithms for Rotating Machinery Intelligent Diagnosis: An Open Source Benchmark Study
+arXiv2007.12851,,,2007.12851,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Few-Shot Bearing Fault Diagnosis Based on Model-Agnostic Meta-Learning
+arXiv2011.08612,arXiv2011.08612,,,,,综述线索,arXiv 摘要,,,独立于原始实验，供追引,,,"Empowering Things with Intelligence: A Survey of the Progress, Challenges, and Opportunities in Artificial Intelligence of Things"
+arXiv2102.11848,arXiv2102.11848,,,,,边界参照,arXiv 摘要,,,可解释无监督检测，未确认目标多类协议。,,,An Explainable Artificial Intelligence Approach for Unsupervised Fault Detection and Diagnosis in Rotating Machinery
+arXiv2103.08889,,,2103.08889,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Quick Learning Mechanism with Cross-Domain Adaptation for Intelligent Fault Diagnosis
+arXiv2109.13479,arXiv2109.13479,,2109.13479,,,边界参照,arXiv 摘要,,,域适应与结构搜索，未确认多物理源域泛化。,,,Knowledge Transfer based Evolutionary Deep Neural Network for Intelligent Fault Diagnosis
+arXiv2208.06051,arXiv2208.06051,,,,,边界参照,arXiv 摘要,,,轴承振动低延迟方法。,,,A Hybrid Method for Condition Monitoring and Fault Diagnosis of Rolling Bearings With Low System Delay
+arXiv2306.01334,,,2306.01334,,,综述线索,题名,,,独立于原始实验，供追引,,,Federated Domain Generalization: A Survey
+arXiv2307.16891,,,2307.16891,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Foundational Models for Fault Diagnosis of Electrical Motors
+arXiv2308.03027,,,2308.03027,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Causal Disentanglement Hidden Markov Model for Fault Diagnosis
+arXiv2310.14796,arXiv2310.14796,,2310.14796,,,边界参照,全文 §3，表2–4,,,作者稿表2–4，在目标任务使用不同比例数据微调。,,,A Novel Transfer Learning Method Utilizing Acoustic and Vibration Signals for Rotating Machinery Fault Diagnosis
+arXiv2311.02282,arXiv2311.02282,,2311.02282,,,边界参照,arXiv 摘要,,,多模态缺失或省略，未确认未知工况协议。,,,Contrastive Multi-Modal Representation Learning for Spark Plug Fault Diagnosis
+arXiv2401.15417,,,2401.15417,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Fault Diagnosis on Induction Motor using Machine Learning and Signal Processing
+arXiv2405.08919,,,2405.08919,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Joint Instantaneous Amplitude-Frequency Analysis of Vibration Signals for Vibration-Based Condition Monitoring of Rolling Bearings
+arXiv2408.00516,,,2408.00516,,,综述线索,题名,,,独立于原始实验，供追引,,,Low-Power Vibration-Based Predictive Maintenance for Industry 4.0 using Neural Networks: A Survey
+arXiv2408.11281,,,2408.11281,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,BearLLM: A Prior Knowledge-Enhanced Bearing Health Management Framework with Unified Vibration Signal Representation
+arXiv2409.17604,,,2409.17604,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,RmGPT: A Foundation Model with Generative Pre-trained Transformer for Fault Diagnosis and Prognosis in Rotating Machinery
+arXiv2412.05901,,,2412.05901,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Thermal Image-based Fault Diagnosis in Induction Machines via Self-Organized Operational Neural Networks
+arXiv2502.00545,,,2502.00545,,,协议待核,摘要,,,摘要聚焦频域增强与重构，待查实际输入和独立分支,,,Integrating Frequency Guidance into Multi-source Domain Generalization for Bearing Fault Diagnosis
+arXiv2502.15481,arXiv2502.15481,,2502.15481,,,边界参照,arXiv 摘要,,,故障问答与报告生成，不是目标分类。,,,FaultGPT: Industrial Fault Diagnosis Question Answering System by Vision Language Models
+arXiv2502.17524,,,2502.17524,,,边界参照,前轮正文位置,,,第7页目标微调，标签使用待核。与2508.07536同作者不同编号，独立性未定,,,Multimodal Bearing Fault Classification Under Variable Conditions: A 1D CNN with Transfer Learning
+arXiv2503.08749,,,2503.08749,,,协议待核,摘要,,,摘要按伪标签可靠性分组，待查适应与评分时序,,,Source-free domain adaptation based on label reliability for cross-domain bearing fault diagnosis
+arXiv2504.07155,arXiv2504.07155,,,,,边界参照,全文,,作者稿 §III-B、IV-A、IV-C 表VI,不并入闭集工况留出,,,Compound Fault Diagnosis for Train Transmission Systems Using Deep Learning with Fourier-enhanced Representation
+arXiv2504.20756,arXiv2504.20756,,,,,边界参照,arXiv 摘要,,,振动时频和图结构，多表示。,,,Graph-Based Fault Diagnosis for Rotating Machinery: Adaptive Segmentation and Structural Feature Integration
+arXiv2506.22507,arXiv2506.22507,,,,,综述线索,arXiv 摘要,,,独立于原始实验，供追引,,,"Integrated Multimodal Sensing and Communication: Challenges, Technologies, and Architectures"
+arXiv2507.15026,arXiv2507.15026,,2507.15026,,,综述线索,arXiv 摘要,,,独立于原始实验，供追引,,,"Deep Generative Models in Condition and Structural Health Monitoring: Opportunities, Limitations and Future Outlook"
+arXiv2508.01208,arXiv2508.01208,,,,,边界参照,arXiv 摘要,,,检测风险控制，非目标多类协议。,,,Calibrated Prediction Set in Fault Detection with Risk Guarantees via Significance Tests
+arXiv2508.04714,arXiv2508.04714,,,,,边界参照,arXiv 摘要,,,维护建议及振动异常检测。,,,Prescriptive Agents based on RAG for Automated Maintenance (PARAM)
+arXiv2508.07536,arXiv2508.07536,,2508.07536,,,边界参照,前轮正文位置,,,§3.6.1 目标微调。与2502.17524独立性未定，均不用作在线证据,,,Physics-Informed Multimodal Bearing Fault Classification under Variable Operating Conditions using Transfer Learning
+arXiv2509.09251,,,2509.09251,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Unsupervised Multi-Attention Meta Transformer for Rotating Machinery Fault Diagnosis
+arXiv2509.16580,,,2509.16580,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Fusing Spectral Correlation Density Imaging with Deep Learning for Intelligent Fault Diagnosis in Rotating Machinery
+arXiv2509.21207,arXiv2509.21207,,,,,综述线索,arXiv 摘要,,,独立于原始实验，供追引,,,From Physics to Machine Learning and Back: Part II - Learning and Observational Bias in PHM
+arXiv2510.05733,,,2510.05733,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Syn-Diag: An LLM-based Synergistic Framework for Generalizable Few-shot Fault Diagnosis on the Edge
+arXiv2510.16033,,,2510.16033,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Global-focal Adaptation with Information Separation for Noise-robust Transfer Fault Diagnosis
+arXiv2511.15497,arXiv2511.15497,,,,,综述线索,arXiv 摘要,,,独立于原始实验，供追引,,,A Review of Machine Learning for Cavitation Intensity Recognition in Complex Industrial Systems
+arXiv2511.23177,,,2511.23177,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,Data-Efficient Motor Condition Monitoring with Time Series Foundation Models
+arXiv2609.38980,,,2609.38980,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,SCORE-LM: State-Space Radar Representations with Language Models for Fault Diagnosis
+arXiv2611.15051,arXiv2611.15051,,2611.15051,,,边界参照,全文,,作者稿局限性，single-channel vibration,工况标记不充当第二种故障观测,,,A Time-Frequency-Condition Multimodal Fusion Foundation Model for Universal Rotating-Machinery Fault Diagnosis under Multi-Element Heterogeneous Scenarios
+arXiv2612.18241,,,2612.18241,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,A Cycle-Consistent Generative Meta Learning Model Using Limited Data for Intelligent Fault Diagnosis
+arXiv2612.24409,,,2612.24409,,,题录留存,题名,,,仅据题录无法确认物理输入、同流更新或匹配消融，未取作数值证据,,,PhysFD: Synthesizing Signals from Physics for Fault Diagnosis Foundation Models
