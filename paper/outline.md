@@ -1,39 +1,25 @@
-# 综述大纲 V1.0
+# R01-MMFD Survey Outline (V1.2)
 
-*Multimodal Domain Generalization and Test-Time Adaptation for Industrial Fault Diagnosis: A Review of Methods, Modality Heterogeneity, and Reliability*
+- **Working Title**: Multimodal Mechanical Fault Diagnosis under Unseen Operating Conditions: A Critical Survey of Domain Generalization, Test-Time Adaptation, and Protocol Reliability
+- **Version**: V1.2 (synced to GitHub `main` on `2026-12-24`)
 
-## 1 引言
+## Planned Core Figures (4)
+1. **Fig. 1** (Ch. 1): PRISMA literature search & screening flowchart.
+2. **Fig. 2** (Ch. 2): Data-access & update-timing taxonomy diagram (DA / SFDA / DG / TTT / TTA / CTTA / DG+TTA).
+3. **Fig. 3** (Ch. 3–5): Modality heterogeneity & adaptation intervention point overview architecture.
+4. **Fig. 4** (Ch. 7): Distribution of included studies by year, equipment, modality pairs, and protocol quality risk (`Low`/`Medium`/`High`).
 
-从机械设备跨转速、跨负载诊断需求引出两个问题。源域训练能保留哪些模态的判别信息？部署时更新模型后，哪些故障类别获益，哪些受损？对照已有综述说明范围，列明检索日期、数据库、筛选流程与证据层级。
+## Chapter Outline
+1. **Introduction & Positioning** — Motivation, scope, **Table 1 (`literature/review_comparison_table1.md`)**, 5 research questions (`analysis/research_gaps.md`), Fig. 1.
+2. **Problem Formulation & Naming-Confusion Taxonomy** — Formal definitions of DA/SFDA/DG/TTT/TTA/CTTA, **naming-confusion audit cases** (e.g. `S002` offline SFDA labeled as TTT; `S003` replay-guided TTA retaining `M_off`), Fig. 2.
+3. **Modality Heterogeneity & Failure Modes** — Signal-level degradation vs. intrinsic modality–fault affinity; pseudo-multimodal screening rule (`S002` dual-axis X/Y vibration, `S007` 1D↔2D single-physics spectrogram).
+4. **Multimodal Domain Generalization (DG)** — Adversarial, causal, evidential (`S005`), hyperbolic prototype (`S004`), and physics-informed mechanisms.
+5. **Test-Time Adaptation & Continual Adaptation (Tiered Synthesis)** — Stratified analysis addressing the sparse strict `Tier1_Core` CTTA pool: (a) multimodal anomaly detection CTTA (`S001`), (b) multimodal SFDA (`S007`), (c) replay-guided DG+TTA (`S003`), and (d) unimodal mechanical CTTA mechanism benchmarks (`S009`–`S011`).
+6. **Class-Level Reliability & Degradation Auditing** — Aggregate metric masking vs. per-class recall shift $\Delta R_c = R_c^{\text{adapt}} - R_c^{\text{frozen}}$; imbalance vs. shift degradation.
+7. **Benchmark Datasets, DG×TTA 2×2 Framework & Future Directions** — KAIST/AMPERE/IMAD-DS benchmarking, protocol comparability & leakage risks (`Window_Random` vs. `Machine_Entity`), foundation model & physics-informed positioning, minimum reproducible reporting checklist, Fig. 4.
+8. **Conclusion**
 
-## 2 基础概念与任务定义
-
-区分多物理模态、同类传感器的多测点和单个信号的多种表示。梳理输入级、特征级和决策级融合。按训练和部署时可访问的数据、标签及状态划分 DA、DG、TTA 和 CTTA。
-
-**拟制表**　列出源数据可用性、目标数据首次可见时间、预测与更新先后顺序、状态重置条件。
-
-## 3 域偏移与模态异质性
-
-区分转速与负载变化、设备差异、传感器故障和模态缺失。比较同一工况下不同故障类别的单模态表现，再观察同一类别在不同工况下的模态排序。同步记录样本量和不确定性。
-
-## 4 多模态域泛化
-
-按干预位置比较数据增强、域不变表示、模态共享与特有特征分解、融合方式、梯度优化和不确定性建模。对照简单拼接和独立单模态基线。核查目标域是否参与调参或选模。
-
-## 5 多模态测试时适应
-
-分别讨论归一化统计量、可训练参数、熵与伪标签、可靠样本筛选、模态选择以及融合前后适应。记录每批更新次数、目标流类别构成、数据回放与状态延续。区分使用多模态输入和针对模态差异设计适应机制的研究。
-
-## 6 从整体性能到类别级可靠性
-
-对同一源模型和目标流，逐类比较适应前后的召回率。核查总体均值是否掩盖了某类故障漏报、正常样本误报或故障间混淆。考察无标签的可靠性判断、选择性更新与回退机制。真实类别只用于事后分析时，须说明其在线可用性限制。
-
-## 7 实验协议、开放问题与研究展望
-
-梳理数据集、划分单位、记录级泄漏风险、静态切换与连续变速的区别。讨论训练阶段泛化与部署阶段适应的协同证据、长期稳定性和推理成本。对不可比的协议分组叙述。
-
-**拟制表**　用常规训练与 DG 训练分别搭配冻结推理和相同 TTA 机制，核对文献是否提供四组可比结果。
-
-## 8 结论
-
-分别总结机械诊断中的直接证据、可借鉴的方法和尚待验证的假设，说明检索覆盖与结论的适用范围。
+## Version History
+- **V1.0** (`2026-12-18`): Initial outline and 30-column empty matrix.
+- **V1.1** (`2026-12-23`): Added Block E (SFDA), 37-column matrix, RQ5, and `REV-01`~`REV-04` tracking.
+- **V1.2** (`2026-12-24`): Added 4 core figures, `protocol_quality_risk` (38 cols), Ch. 2 naming-confusion cases, Ch. 5 tiered synthesis, expanded database queries, Table 1 draft, `S001`–`S003` pilot entries + `S004`–`S011` candidates.

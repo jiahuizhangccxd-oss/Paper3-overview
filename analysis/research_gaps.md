@@ -1,14 +1,7 @@
-# 待验证的研究问题
+# Research Questions & Falsifiable Gaps (R01-MMFD, V1.2)
 
-以下问题用于指导证据提取。缺少报告时记录为未知，避免据此断言领域空白。
-
-| 问题 | 需要提取的证据 | 可能改变判断的结果 |
-| --- | --- | --- |
-| 模态优势会随工况和类别变化吗？ | 同一数据划分下，各模态在不同工况、各类别的召回率与样本数 | 排序稳定，或差异可由抽样波动解释 |
-| 适应能否同时改善总体与各类别表现？ | 同一目标流上冻结与适应模型的逐类结果、混淆矩阵 | 多个工况下所有类别都稳定获益 |
-| DG 训练是否影响后续 TTA 收益？ | 常规训练与 DG 训练各自的冻结和适应结果，使用相同更新预算 | 适应增益相近，或 DG 模型适应后反而下降 |
-| 可靠性信号能否在线识别适应风险？ | 触发条件、无标签判据、阈值来源、回退前后结果与延迟 | 低熵也可能对应错误预测，回退后漏报或混淆增加 |
-
-## 类别级对照
-
-对类别 c，用适应后的召回率减去同一源模型冻结时的召回率，以百分点报告。同步记录类别样本数、下降类别数和最差类别表现。对目标流中没有出现的类别标注不可估计。预测时序或目标样本不同的结果分开列出。
+1. **RQ1 (Modality Heterogeneity)**: Under unseen operating conditions, does cross-modal fusion consistently outperform the strongest single physical modality, or does modality-specific degradation invert rankings across fault classes?
+2. **RQ2 (DG Mechanism Transferability)**: Which DG mechanisms (adversarial, causal, evidential, geometric/hyperbolic, physics-informed) best preserve cross-modal complementarity without suppressing modality-unique fault cues?
+3. **RQ3 (DG × TTA Interaction)**: Does combining offline DG source training with online TTA/CTTA yield additive gains in a controlled 2×2 design (`ERM/DG × Frozen/TTA`), or do replay/pseudo-label biases induce negative transfer?
+4. **RQ4 (Class-Level Reliability $\Delta R_c$)**: Do aggregate accuracy/F1 metrics mask class-level degradation measured by $\Delta R_c = R_c^{\text{adapt}} - R_c^{\text{frozen}}$ (e.g., minority or hard fault classes collapsing under adaptation)?
+5. **RQ5 (Protocol Comparability & Leakage Risk)**: How prevalent are evaluation confounders (random window splits, validation-set target tuning, hidden source replay, pseudo-multimodal labeling, and abstract–table metric mismatches) across 2020–2026 mechanical DG/TTA literature, and how do findings change when restricted to `Low`-risk protocols?
